@@ -290,13 +290,22 @@
 
 
                         <button
-                            type="button"
-                            class="nav-button"
-                            data-panel="testWithdrawalPanel"
-                        >
-                            <span class="nav-icon" aria-hidden="true">⇄</span>
-                            <span>Test Withdrawals</span>
-                        </button>
+    type="button"
+    class="nav-button"
+    data-panel="liveWithdrawalPanel"
+>
+    <span class="nav-icon" aria-hidden="true">⇄</span>
+    <span>Live Savings Withdrawal</span>
+</button>
+
+<button
+    type="button"
+    class="nav-button"
+    data-panel="testWithdrawalPanel"
+>
+    <span class="nav-icon" aria-hidden="true">◷</span>
+    <span>Test Withdrawals</span>
+</button>
 
 
                         <button
@@ -927,7 +936,429 @@
 
 </section>
 
+
                     
+<!-- =====================================
+     LIVE SAVINGS WITHDRAWALS
+====================================== -->
+
+<section
+    id="liveWithdrawalPanel"
+    class="dashboard-panel hidden"
+>
+
+    <div class="section-heading">
+        <div>
+            <h3>Live Savings Withdrawal</h3>
+            <p>
+                Process a member's actual savings withdrawal
+                and record the teller-confirmed payout.
+            </p>
+        </div>
+    </div>
+
+    <div class="deposit-warning">
+        <strong>IMPORTANT — REAL MONEY TRANSACTION</strong>
+        <p>
+            This facility deducts money from the member's
+            actual savings wallet. Confirm the member's
+            identity, amount and payment details before
+            proceeding.
+        </p>
+        <p>
+            For electronic payments, first complete the
+            transfer using your external MoMo or bank
+            application. Then enter the actual transaction
+            reference below.
+        </p>
+        <p>
+            NEXUS records the teller's confirmation. It
+            does not independently verify the external
+            payment with the payment provider.
+        </p>
+    </div>
+
+
+    <!-- MEMBER SEARCH -->
+
+    <div class="content-card">
+
+        <h4>1. Find Member</h4>
+
+        <form
+            id="liveMemberSearchForm"
+            class="search-form"
+        >
+
+            <input
+                type="text"
+                id="liveMemberSearchInput"
+                placeholder="Enter member ID or phone number"
+                aria-label="Live withdrawal member ID or phone number"
+                autocomplete="off"
+                required
+            >
+
+            <button
+                type="submit"
+                id="liveSearchMemberButton"
+                class="primary-button"
+            >
+                Search
+            </button>
+
+        </form>
+
+
+        <div
+            id="liveMemberSearchMessage"
+            class="message hidden"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+
+        <div
+            id="liveMemberResults"
+            class="member-results hidden"
+        ></div>
+
+
+        <!-- SELECTED MEMBER -->
+
+        <div
+            id="selectedLiveMemberCard"
+            class="selected-member hidden"
+        >
+
+            <div class="selected-heading">
+                <span class="success-dot"></span>
+                <strong>Selected Member</strong>
+            </div>
+
+
+            <div class="member-details">
+
+                <div>
+                    <span>Full Name</span>
+                    <strong id="liveMemberName">---</strong>
+                </div>
+
+                <div>
+                    <span>Member ID</span>
+                    <strong id="liveMemberId">---</strong>
+                </div>
+
+                <div>
+                    <span>Phone</span>
+                    <strong id="liveMemberPhone">---</strong>
+                </div>
+
+                <div>
+                    <span>Account Status</span>
+                    <strong id="liveMemberStatus">---</strong>
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="changeLiveMemberButton"
+                class="text-button"
+            >
+                Change Member
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- WITHDRAWAL DETAILS -->
+
+    <div class="content-card">
+
+        <h4>2. Withdrawal Details</h4>
+
+        <form id="liveWithdrawalForm">
+
+            <label for="liveWithdrawalAmount">
+                Withdrawal Amount (GH₵)
+            </label>
+
+            <input
+                type="number"
+                id="liveWithdrawalAmount"
+                min="0.01"
+                max="999999999999.99"
+                step="0.01"
+                placeholder="e.g. 100.00"
+                required
+            >
+
+
+            <label for="liveWithdrawalMethod">
+                Payout Method
+            </label>
+
+            <select
+                id="liveWithdrawalMethod"
+                required
+            >
+
+                <option value="">
+                    Select payout method
+                </option>
+
+                <option value="cash">
+                    Cash — Physical Handover
+                </option>
+
+                <option value="mtn_momo">
+                    MTN Mobile Money
+                </option>
+
+                <option value="telecel_cash">
+                    Telecel Cash
+                </option>
+
+                <option value="at_money">
+                    AT Money
+                </option>
+
+                <option value="bank">
+                    Bank Transfer
+                </option>
+
+            </select>
+
+
+            <!-- RECIPIENT DETAILS -->
+
+            <label for="livePaymentDetails">
+                Recipient Payment Details
+            </label>
+
+            <input
+                type="text"
+                id="livePaymentDetails"
+                minlength="5"
+                maxlength="120"
+                placeholder="Enter recipient phone number or bank account details"
+                required
+            >
+
+            <p class="muted small">
+                For cash withdrawals, enter a description such as
+                "Cash handover" or the recipient's details.
+            </p>
+
+
+            <!-- ELECTRONIC TRANSFER REFERENCE -->
+
+            <div
+                id="liveTransferReferenceGroup"
+                class="hidden"
+            >
+
+                <label for="liveTransferReference">
+                    Actual Transfer Transaction Reference
+                </label>
+
+                <input
+                    type="text"
+                    id="liveTransferReference"
+                    minlength="5"
+                    maxlength="150"
+                    placeholder="Enter the actual MoMo or bank transaction reference"
+                >
+
+                <p class="muted small">
+                    Complete the external payment first. Enter
+                    the actual transaction reference supplied
+                    by the payment provider or bank.
+                </p>
+
+            </div>
+
+
+            <!-- CASH NOTICE -->
+
+            <div
+                id="liveCashNotice"
+                class="deposit-warning hidden"
+            >
+
+                <strong>Physical Cash Withdrawal</strong>
+
+                <p>
+                    Only submit after physically handing the
+                    approved amount to the member or authorised
+                    recipient.
+                </p>
+
+            </div>
+
+
+            <!-- ELECTRONIC PAYMENT NOTICE -->
+
+            <div
+                id="liveElectronicPaymentNotice"
+                class="deposit-warning hidden"
+            >
+
+                <strong>External Electronic Transfer</strong>
+
+                <p>
+                    NEXUS does not send this withdrawal payment
+                    automatically. Complete the transfer through
+                    your external payment application before
+                    recording the withdrawal here.
+                </p>
+
+            </div>
+
+
+            <!-- FINAL CONFIRMATION -->
+
+            <div class="deposit-warning">
+
+                <strong>Final Payout Confirmation</strong>
+
+                <p>
+                    By checking the box below, you confirm that
+                    the physical cash has been handed over or
+                    the electronic transfer has actually been
+                    completed.
+                </p>
+
+                <label
+                    for="livePayoutConfirmed"
+                    style="display:flex;align-items:flex-start;gap:10px;"
+                >
+
+                    <input
+                        type="checkbox"
+                        id="livePayoutConfirmed"
+                        required
+                        style="width:auto;margin-top:4px;"
+                    >
+
+                    <span>
+                        I confirm that the member has received
+                        the withdrawal payment and that the
+                        details entered above are correct.
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <button
+                type="submit"
+                id="recordLiveWithdrawalButton"
+                class="primary-button full-width"
+                disabled
+            >
+                Confirm Live Withdrawal
+            </button>
+
+        </form>
+
+
+        <div
+            id="liveWithdrawalMessage"
+            class="message hidden"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+
+        <!-- SUCCESSFUL LIVE WITHDRAWAL RECEIPT -->
+
+        <div
+            id="liveWithdrawalReceipt"
+            class="receipt hidden"
+        >
+
+            <div class="receipt-icon">✓</div>
+
+            <h3>Withdrawal Recorded</h3>
+
+            <p id="liveReceiptMessage">
+                The withdrawal has been recorded successfully.
+            </p>
+
+
+            <div class="receipt-reference">
+                <span>Withdrawal Reference</span>
+                <strong id="liveReceiptReference">---</strong>
+            </div>
+
+
+            <div class="receipt-amount">
+                <span>Withdrawal Amount</span>
+                <strong id="liveReceiptAmount">GH₵0.00</strong>
+            </div>
+
+
+            <div class="member-details">
+
+                <div>
+                    <span>Member</span>
+                    <strong id="liveReceiptMember">---</strong>
+                </div>
+
+                <div>
+                    <span>Payment Method</span>
+                    <strong id="liveReceiptMethod">---</strong>
+                </div>
+
+                <div>
+                    <span>Balance Before</span>
+                    <strong id="liveReceiptBalanceBefore">GH₵0.00</strong>
+                </div>
+
+                <div>
+                    <span>Balance After</span>
+                    <strong id="liveReceiptBalanceAfter">GH₵0.00</strong>
+                </div>
+
+                <div>
+                    <span>Transaction Status</span>
+                    <strong>COMPLETED</strong>
+                </div>
+
+            </div>
+
+
+            <div class="deposit-warning">
+                <strong>Teller-confirmed payout</strong>
+                <p>
+                    This receipt confirms that the teller
+                    recorded the payout. Electronic payment
+                    references are not independently verified
+                    by the payment provider through NEXUS.
+                </p>
+            </div>
+
+
+            <button
+                type="button"
+                id="newLiveWithdrawalButton"
+                class="primary-button"
+            >
+                Record Another Withdrawal
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
 
 
                     <!-- =====================================
