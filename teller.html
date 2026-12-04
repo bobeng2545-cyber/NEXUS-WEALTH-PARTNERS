@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#102b46">
-
     <meta name="description" content="Nexus Wealth Partners Secure Teller Portal">
 
     <title>Teller Portal | Nexus Wealth Partners</title>
@@ -48,18 +47,15 @@
     <header class="topbar">
 
         <div class="brand">
-
             <div class="brand-icon">N</div>
 
             <div class="brand-text">
                 <h1>Nexus Wealth Partners</h1>
                 <p>Teller Portal</p>
             </div>
-
         </div>
 
         <div class="header-actions">
-
             <span
                 id="connectionStatus"
                 class="connection-status"
@@ -67,7 +63,6 @@
             >
                 Checking connection...
             </span>
-
         </div>
 
     </header>
@@ -78,7 +73,6 @@
     ====================================================== -->
 
     <main class="main-container">
-
 
         <!-- =================================================
              LOGIN SECTION
@@ -101,9 +95,7 @@
 
                 <form id="loginForm">
 
-                    <label for="loginEmail">
-                        Email Address
-                    </label>
+                    <label for="loginEmail">Email Address</label>
 
                     <input
                         type="email"
@@ -114,9 +106,7 @@
                         required
                     >
 
-                    <label for="loginPassword">
-                        Password
-                    </label>
+                    <label for="loginPassword">Password</label>
 
                     <input
                         type="password"
@@ -163,7 +153,6 @@
         >
 
             <div class="dashboard-layout">
-
 
                 <!-- MOBILE MENU BUTTON -->
 
@@ -212,9 +201,7 @@
 
                         <div class="sidebar-brand">
 
-                            <div class="sidebar-brand-icon">
-                                N
-                            </div>
+                            <div class="sidebar-brand-icon">N</div>
 
                             <div>
                                 <h2>NEXUS</h2>
@@ -226,28 +213,20 @@
 
                         <div class="sidebar-profile">
 
-                            <div class="sidebar-avatar">
-                                T
-                            </div>
+                            <div class="sidebar-avatar">T</div>
 
                             <div class="sidebar-profile-info">
 
-                                <strong id="sidebarTellerName">
-                                    Teller
-                                </strong>
+                                <strong id="sidebarTellerName">Teller</strong>
 
-                                <span>
-                                    Teller Account
-                                </span>
+                                <span>Teller Account</span>
 
                             </div>
 
                         </div>
 
 
-                        <div class="sidebar-label">
-                            TELLER MENU
-                        </div>
+                        <div class="sidebar-label">TELLER MENU</div>
 
                     </div>
 
@@ -290,22 +269,23 @@
 
 
                         <button
-    type="button"
-    class="nav-button"
-    data-panel="liveWithdrawalPanel"
->
-    <span class="nav-icon" aria-hidden="true">⇄</span>
-    <span>Live Savings Withdrawal</span>
-</button>
+                            type="button"
+                            class="nav-button"
+                            data-panel="liveWithdrawalPanel"
+                        >
+                            <span class="nav-icon" aria-hidden="true">⇄</span>
+                            <span>Live Savings Withdrawal</span>
+                        </button>
 
-<button
-    type="button"
-    class="nav-button"
-    data-panel="testWithdrawalPanel"
->
-    <span class="nav-icon" aria-hidden="true">◷</span>
-    <span>Test Withdrawals</span>
-</button>
+
+                        <button
+                            type="button"
+                            class="nav-button"
+                            data-panel="testWithdrawalPanel"
+                        >
+                            <span class="nav-icon" aria-hidden="true">◷</span>
+                            <span>Test Withdrawals</span>
+                        </button>
 
 
                         <button
@@ -317,8 +297,6 @@
                             <span>My Transactions</span>
                         </button>
 
-
-                        <!-- MEMBER STATEMENTS -->
 
                         <button
                             type="button"
@@ -387,7 +365,9 @@
                 </aside>
 
 
-                <!-- MAIN DASHBOARD CONTENT -->
+                <!-- =================================================
+                     MAIN DASHBOARD CONTENT
+                ================================================== -->
 
                 <div class="dashboard-main">
 
@@ -398,9 +378,7 @@
 
                         <div>
 
-                            <p class="eyebrow">
-                                TELLER WORKSPACE
-                            </p>
+                            <p class="eyebrow">TELLER WORKSPACE</p>
 
                             <h2>
                                 Welcome,
@@ -408,8 +386,8 @@
                             </h2>
 
                             <p class="muted">
-                                Manage member deposits, test withdrawal
-                                simulations, member registrations and
+                                Manage member deposits, savings withdrawals,
+                                test simulations, member registrations and
                                 customer support reports.
                             </p>
 
@@ -619,746 +597,747 @@
                     </section>
 
 
-                    
-<!-- =====================================
-     RECORD DEPOSIT
-====================================== -->
-
-<section
-    id="depositPanel"
-    class="dashboard-panel"
->
-
-    <div class="section-heading">
-        <div>
-            <h3>Record Member Deposit</h3>
-            <p>
-                Search for the member before initiating
-                or recording a deposit.
-            </p>
-        </div>
-    </div>
-
-    <div class="content-card">
-
-        <h4>1. Find Member</h4>
-
-        <form
-            id="memberSearchForm"
-            class="search-form"
-        >
-
-            <input
-                type="text"
-                id="memberSearchInput"
-                placeholder="Enter member ID or phone number"
-                aria-label="Member ID or phone number"
-                required
-            >
-
-            <button
-                type="submit"
-                id="searchMemberButton"
-                class="primary-button"
-            >
-                Search
-            </button>
-
-        </form>
-
-        <div
-            id="memberSearchMessage"
-            class="message hidden"
-            role="status"
-            aria-live="polite"
-        ></div>
-
-        <div
-            id="memberResults"
-            class="member-results hidden"
-        ></div>
-
-        <div
-            id="selectedMemberCard"
-            class="selected-member hidden"
-        >
-
-            <div class="selected-heading">
-                <span class="success-dot"></span>
-                <strong>Selected Member</strong>
-            </div>
-
-            <div class="member-details">
-
-                <div>
-                    <span>Full Name</span>
-                    <strong id="selectedMemberName">---</strong>
-                </div>
-
-                <div>
-                    <span>Member ID</span>
-                    <strong id="selectedMemberId">---</strong>
-                </div>
-
-                <div>
-                    <span>Phone</span>
-                    <strong id="selectedMemberPhone">---</strong>
-                </div>
-
-                <div>
-                    <span>Account Status</span>
-                    <strong id="selectedMemberStatus">---</strong>
-                </div>
-
-            </div>
-
-            <button
-                type="button"
-                id="changeMemberButton"
-                class="text-button"
-            >
-                Change Member
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <div class="content-card deposit-card">
-
-        <h4>2. Deposit Details</h4>
-
-        <p class="muted small">
-            Select the correct payment method. Paystack
-            deposits remain pending until payment is verified.
-        </p>
-
-        <form id="depositForm">
-
-            <label for="depositAmount">
-                Deposit Amount (GH₵)
-            </label>
-
-            <input
-                type="number"
-                id="depositAmount"
-                min="1"
-                max="100000"
-                step="0.01"
-                placeholder="e.g. 100.00"
-                required
-            >
-
-            <label for="depositMethod">
-                Payment Method
-            </label>
-
-            <select id="depositMethod" required>
-
-                <option value="">
-                    Select payment method
-                </option>
-
-                <option value="cash">
-                    Cash – Physical Payment
-                </option>
-
-                <option value="mobile_money">
-                    Mobile Money – Paystack
-                </option>
-
-                <option value="bank_transfer">
-                    Bank Transfer
-                </option>
-
-            </select>
-
-
-            <!-- MOBILE MONEY NETWORK -->
-
-            <div
-                id="paymentNetworkGroup"
-                class="hidden"
-            >
-
-                <label for="paymentNetwork">
-                    Mobile Money Network
-                </label>
-
-                <select id="paymentNetwork">
-
-                    <option value="">
-                        Select mobile money network
-                    </option>
-
-                    <option value="mtn">
-                        MTN Mobile Money
-                    </option>
-
-                    <option value="telecel">
-                        Telecel Cash
-                    </option>
-
-                    <option value="at">
-                        AT Money
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <!-- PAYMENT PHONE -->
-
-            <div
-                id="paymentPhoneGroup"
-                class="hidden"
-            >
-
-                <label for="paymentPhone">
-                    Mobile Money Phone Number
-                </label>
-
-                <input
-                    type="tel"
-                    id="paymentPhone"
-                    placeholder="0241234567 or +233241234567"
-                    maxlength="20"
-                    autocomplete="tel"
-                >
-
-                <p class="muted small">
-                    Enter the number that will be used
-                    for the Paystack mobile money payment.
-                </p>
-
-            </div>
-
-
-            <!-- CASH INFORMATION -->
-
-            <div
-                id="cashDepositNotice"
-                class="deposit-warning hidden"
-            >
-
-                <strong>Physical Cash Deposit</strong>
-
-                <p>
-                    Use this option only after physically
-                    receiving the cash from the member.
-                </p>
-
-            </div>
-
-
-            <!-- PAYSTACK INFORMATION -->
-
-            <div
-                id="paystackDepositNotice"
-                class="deposit-warning hidden"
-            >
-
-                <strong>Paystack Payment</strong>
-
-                <p>
-                    Selecting this option initializes a
-                    Paystack payment. The member's wallet
-                    must not be credited until Paystack
-                    confirms successful payment.
-                </p>
-
-                <p>
-                    Do not issue a successful deposit receipt
-                    merely because a payment link was created.
-                </p>
-
-            </div>
-
-
-            <button
-                type="submit"
-                id="recordDepositButton"
-                class="primary-button full-width"
-                disabled
-            >
-                Continue
-            </button>
-
-        </form>
-
-
-        <div
-            id="depositMessage"
-            class="message hidden"
-            role="status"
-            aria-live="polite"
-        ></div>
-
-
-        <!-- SUCCESSFUL DEPOSIT RECEIPT -->
-
-        <div
-            id="depositReceipt"
-            class="receipt hidden"
-        >
-
-            <div class="receipt-icon">✓</div>
-
-            <h3>Deposit Recorded</h3>
-
-            <p id="receiptMessage">
-                Deposit recorded successfully.
-            </p>
-
-            <div class="receipt-reference">
-                <span>Transaction Reference</span>
-                <strong id="receiptReference">---</strong>
-            </div>
-
-            <div class="receipt-amount">
-                <span>Amount</span>
-                <strong id="receiptAmount">GH₵0.00</strong>
-            </div>
-
-            <button
-                type="button"
-                id="newDepositButton"
-                class="primary-button"
-            >
-                Record Another Deposit
-            </button>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-                    
-<!-- =====================================
-     LIVE SAVINGS WITHDRAWALS
-====================================== -->
-
-<section
-    id="liveWithdrawalPanel"
-    class="dashboard-panel hidden"
->
-
-    <div class="section-heading">
-        <div>
-            <h3>Live Savings Withdrawal</h3>
-            <p>
-                Process a member's actual savings withdrawal
-                and record the teller-confirmed payout.
-            </p>
-        </div>
-    </div>
-
-    <div class="deposit-warning">
-        <strong>IMPORTANT — REAL MONEY TRANSACTION</strong>
-        <p>
-            This facility deducts money from the member's
-            actual savings wallet. Confirm the member's
-            identity, amount and payment details before
-            proceeding.
-        </p>
-        <p>
-            For electronic payments, first complete the
-            transfer using your external MoMo or bank
-            application. Then enter the actual transaction
-            reference below.
-        </p>
-        <p>
-            NEXUS records the teller's confirmation. It
-            does not independently verify the external
-            payment with the payment provider.
-        </p>
-    </div>
-
-
-    <!-- MEMBER SEARCH -->
-
-    <div class="content-card">
-
-        <h4>1. Find Member</h4>
-
-        <form
-            id="liveMemberSearchForm"
-            class="search-form"
-        >
-
-            <input
-                type="text"
-                id="liveMemberSearchInput"
-                placeholder="Enter member ID or phone number"
-                aria-label="Live withdrawal member ID or phone number"
-                autocomplete="off"
-                required
-            >
-
-            <button
-                type="submit"
-                id="liveSearchMemberButton"
-                class="primary-button"
-            >
-                Search
-            </button>
-
-        </form>
-
-
-        <div
-            id="liveMemberSearchMessage"
-            class="message hidden"
-            role="status"
-            aria-live="polite"
-        ></div>
-
-
-        <div
-            id="liveMemberResults"
-            class="member-results hidden"
-        ></div>
-
-
-        <!-- SELECTED MEMBER -->
-
-        <div
-            id="selectedLiveMemberCard"
-            class="selected-member hidden"
-        >
-
-            <div class="selected-heading">
-                <span class="success-dot"></span>
-                <strong>Selected Member</strong>
-            </div>
-
-
-            <div class="member-details">
-
-                <div>
-                    <span>Full Name</span>
-                    <strong id="liveMemberName">---</strong>
-                </div>
-
-                <div>
-                    <span>Member ID</span>
-                    <strong id="liveMemberId">---</strong>
-                </div>
-
-                <div>
-                    <span>Phone</span>
-                    <strong id="liveMemberPhone">---</strong>
-                </div>
-
-                <div>
-                    <span>Account Status</span>
-                    <strong id="liveMemberStatus">---</strong>
-                </div>
-
-            </div>
-
-
-            <button
-                type="button"
-                id="changeLiveMemberButton"
-                class="text-button"
-            >
-                Change Member
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- WITHDRAWAL DETAILS -->
-
-    <div class="content-card">
-
-        <h4>2. Withdrawal Details</h4>
-
-        <form id="liveWithdrawalForm">
-
-            <label for="liveWithdrawalAmount">
-                Withdrawal Amount (GH₵)
-            </label>
-
-            <input
-                type="number"
-                id="liveWithdrawalAmount"
-                min="0.01"
-                max="999999999999.99"
-                step="0.01"
-                placeholder="e.g. 100.00"
-                required
-            >
-
-
-            <label for="liveWithdrawalMethod">
-                Payout Method
-            </label>
-
-            <select
-                id="liveWithdrawalMethod"
-                required
-            >
-
-                <option value="">
-                    Select payout method
-                </option>
-
-                <option value="cash">
-                    Cash — Physical Handover
-                </option>
-
-                <option value="mtn_momo">
-                    MTN Mobile Money
-                </option>
-
-                <option value="telecel_cash">
-                    Telecel Cash
-                </option>
-
-                <option value="at_money">
-                    AT Money
-                </option>
-
-                <option value="bank">
-                    Bank Transfer
-                </option>
-
-            </select>
-
-
-            <!-- RECIPIENT DETAILS -->
-
-            <label for="livePaymentDetails">
-                Recipient Payment Details
-            </label>
-
-            <input
-                type="text"
-                id="livePaymentDetails"
-                minlength="5"
-                maxlength="120"
-                placeholder="Enter recipient phone number or bank account details"
-                required
-            >
-
-            <p class="muted small">
-                For cash withdrawals, enter a description such as
-                "Cash handover" or the recipient's details.
-            </p>
-
-
-            <!-- ELECTRONIC TRANSFER REFERENCE -->
-
-            <div
-                id="liveTransferReferenceGroup"
-                class="hidden"
-            >
-
-                <label for="liveTransferReference">
-                    Actual Transfer Transaction Reference
-                </label>
-
-                <input
-                    type="text"
-                    id="liveTransferReference"
-                    minlength="5"
-                    maxlength="150"
-                    placeholder="Enter the actual MoMo or bank transaction reference"
-                >
-
-                <p class="muted small">
-                    Complete the external payment first. Enter
-                    the actual transaction reference supplied
-                    by the payment provider or bank.
-                </p>
-
-            </div>
-
-
-            <!-- CASH NOTICE -->
-
-            <div
-                id="liveCashNotice"
-                class="deposit-warning hidden"
-            >
-
-                <strong>Physical Cash Withdrawal</strong>
-
-                <p>
-                    Only submit after physically handing the
-                    approved amount to the member or authorised
-                    recipient.
-                </p>
-
-            </div>
-
-
-            <!-- ELECTRONIC PAYMENT NOTICE -->
-
-            <div
-                id="liveElectronicPaymentNotice"
-                class="deposit-warning hidden"
-            >
-
-                <strong>External Electronic Transfer</strong>
-
-                <p>
-                    NEXUS does not send this withdrawal payment
-                    automatically. Complete the transfer through
-                    your external payment application before
-                    recording the withdrawal here.
-                </p>
-
-            </div>
-
-
-            <!-- FINAL CONFIRMATION -->
-
-            <div class="deposit-warning">
-
-                <strong>Final Payout Confirmation</strong>
-
-                <p>
-                    By checking the box below, you confirm that
-                    the physical cash has been handed over or
-                    the electronic transfer has actually been
-                    completed.
-                </p>
-
-                <label
-                    for="livePayoutConfirmed"
-                    style="display:flex;align-items:flex-start;gap:10px;"
-                >
-
-                    <input
-                        type="checkbox"
-                        id="livePayoutConfirmed"
-                        required
-                        style="width:auto;margin-top:4px;"
+                    <!-- =====================================
+                         RECORD DEPOSIT
+                    ====================================== -->
+
+                    <section
+                        id="depositPanel"
+                        class="dashboard-panel"
                     >
 
-                    <span>
-                        I confirm that the member has received
-                        the withdrawal payment and that the
-                        details entered above are correct.
-                    </span>
-
-                </label>
-
-            </div>
-
-
-            <button
-                type="submit"
-                id="recordLiveWithdrawalButton"
-                class="primary-button full-width"
-                disabled
-            >
-                Confirm Live Withdrawal
-            </button>
-
-        </form>
+                        <div class="section-heading">
+                            <div>
+                                <h3>Record Member Deposit</h3>
+                                <p>
+                                    Search for the member before initiating
+                                    or recording a deposit.
+                                </p>
+                            </div>
+                        </div>
 
 
-        <div
-            id="liveWithdrawalMessage"
-            class="message hidden"
-            role="status"
-            aria-live="polite"
-        ></div>
+                        <div class="content-card">
+
+                            <h4>1. Find Member</h4>
+
+                            <form
+                                id="memberSearchForm"
+                                class="search-form"
+                            >
+
+                                <input
+                                    type="text"
+                                    id="memberSearchInput"
+                                    placeholder="Enter member ID or phone number"
+                                    aria-label="Member ID or phone number"
+                                    required
+                                >
+
+                                <button
+                                    type="submit"
+                                    id="searchMemberButton"
+                                    class="primary-button"
+                                >
+                                    Search
+                                </button>
+
+                            </form>
 
 
-        <!-- SUCCESSFUL LIVE WITHDRAWAL RECEIPT -->
-
-        <div
-            id="liveWithdrawalReceipt"
-            class="receipt hidden"
-        >
-
-            <div class="receipt-icon">✓</div>
-
-            <h3>Withdrawal Recorded</h3>
-
-            <p id="liveReceiptMessage">
-                The withdrawal has been recorded successfully.
-            </p>
+                            <div
+                                id="memberSearchMessage"
+                                class="message hidden"
+                                role="status"
+                                aria-live="polite"
+                            ></div>
 
 
-            <div class="receipt-reference">
-                <span>Withdrawal Reference</span>
-                <strong id="liveReceiptReference">---</strong>
-            </div>
+                            <div
+                                id="memberResults"
+                                class="member-results hidden"
+                            ></div>
 
 
-            <div class="receipt-amount">
-                <span>Withdrawal Amount</span>
-                <strong id="liveReceiptAmount">GH₵0.00</strong>
-            </div>
+                            <div
+                                id="selectedMemberCard"
+                                class="selected-member hidden"
+                            >
+
+                                <div class="selected-heading">
+                                    <span class="success-dot"></span>
+                                    <strong>Selected Member</strong>
+                                </div>
 
 
-            <div class="member-details">
+                                <div class="member-details">
 
-                <div>
-                    <span>Member</span>
-                    <strong id="liveReceiptMember">---</strong>
-                </div>
+                                    <div>
+                                        <span>Full Name</span>
+                                        <strong id="selectedMemberName">---</strong>
+                                    </div>
 
-                <div>
-                    <span>Payment Method</span>
-                    <strong id="liveReceiptMethod">---</strong>
-                </div>
+                                    <div>
+                                        <span>Member ID</span>
+                                        <strong id="selectedMemberId">---</strong>
+                                    </div>
 
-                <div>
-                    <span>Balance Before</span>
-                    <strong id="liveReceiptBalanceBefore">GH₵0.00</strong>
-                </div>
+                                    <div>
+                                        <span>Phone</span>
+                                        <strong id="selectedMemberPhone">---</strong>
+                                    </div>
 
-                <div>
-                    <span>Balance After</span>
-                    <strong id="liveReceiptBalanceAfter">GH₵0.00</strong>
-                </div>
+                                    <div>
+                                        <span>Account Status</span>
+                                        <strong id="selectedMemberStatus">---</strong>
+                                    </div>
 
-                <div>
-                    <span>Transaction Status</span>
-                    <strong>COMPLETED</strong>
-                </div>
-
-            </div>
+                                </div>
 
 
-            <div class="deposit-warning">
-                <strong>Teller-confirmed payout</strong>
-                <p>
-                    This receipt confirms that the teller
-                    recorded the payout. Electronic payment
-                    references are not independently verified
-                    by the payment provider through NEXUS.
-                </p>
-            </div>
+                                <button
+                                    type="button"
+                                    id="changeMemberButton"
+                                    class="text-button"
+                                >
+                                    Change Member
+                                </button>
+
+                            </div>
+
+                        </div>
 
 
-            <button
-                type="button"
-                id="newLiveWithdrawalButton"
-                class="primary-button"
-            >
-                Record Another Withdrawal
-            </button>
+                        <div class="content-card deposit-card">
 
-        </div>
+                            <h4>2. Deposit Details</h4>
 
-    </div>
+                            <p class="muted small">
+                                Select the correct payment method. Paystack
+                                deposits remain pending until payment is verified.
+                            </p>
 
-</section>
 
+                            <form id="depositForm">
+
+                                <label for="depositAmount">
+                                    Deposit Amount (GH₵)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="depositAmount"
+                                    min="1"
+                                    max="100000"
+                                    step="0.01"
+                                    placeholder="e.g. 100.00"
+                                    required
+                                >
+
+
+                                <label for="depositMethod">
+                                    Payment Method
+                                </label>
+
+                                <select id="depositMethod" required>
+
+                                    <option value="">
+                                        Select payment method
+                                    </option>
+
+                                    <option value="cash">
+                                        Cash – Physical Payment
+                                    </option>
+
+                                    <option value="mobile_money">
+                                        Mobile Money – Paystack
+                                    </option>
+
+                                    <option value="bank_transfer">
+                                        Bank Transfer
+                                    </option>
+
+                                </select>
+
+
+                                <div
+                                    id="paymentNetworkGroup"
+                                    class="hidden"
+                                >
+
+                                    <label for="paymentNetwork">
+                                        Mobile Money Network
+                                    </label>
+
+                                    <select id="paymentNetwork">
+
+                                        <option value="">
+                                            Select mobile money network
+                                        </option>
+
+                                        <option value="mtn">MTN Mobile Money</option>
+                                        <option value="telecel">Telecel Cash</option>
+                                        <option value="at">AT Money</option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div
+                                    id="paymentPhoneGroup"
+                                    class="hidden"
+                                >
+
+                                    <label for="paymentPhone">
+                                        Mobile Money Phone Number
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="paymentPhone"
+                                        placeholder="0241234567 or +233241234567"
+                                        maxlength="20"
+                                        autocomplete="tel"
+                                    >
+
+                                    <p class="muted small">
+                                        Enter the number that will be used
+                                        for the Paystack mobile money payment.
+                                    </p>
+
+                                </div>
+
+
+                                <div
+                                    id="cashDepositNotice"
+                                    class="deposit-warning hidden"
+                                >
+
+                                    <strong>Physical Cash Deposit</strong>
+
+                                    <p>
+                                        Use this option only after physically
+                                        receiving the cash from the member.
+                                    </p>
+
+                                </div>
+
+
+                                <div
+                                    id="paystackDepositNotice"
+                                    class="deposit-warning hidden"
+                                >
+
+                                    <strong>Paystack Payment</strong>
+
+                                    <p>
+                                        Selecting this option initializes a
+                                        Paystack payment. The member's wallet
+                                        must not be credited until Paystack
+                                        confirms successful payment.
+                                    </p>
+
+                                    <p>
+                                        Do not issue a successful deposit receipt
+                                        merely because a payment link was created.
+                                    </p>
+
+                                </div>
+
+
+                                <button
+                                    type="submit"
+                                    id="recordDepositButton"
+                                    class="primary-button full-width"
+                                    disabled
+                                >
+                                    Continue
+                                </button>
+
+                            </form>
+
+
+                            <div
+                                id="depositMessage"
+                                class="message hidden"
+                                role="status"
+                                aria-live="polite"
+                            ></div>
+
+
+                            <!-- SUCCESSFUL DEPOSIT RECEIPT -->
+
+                            <div
+                                id="depositReceipt"
+                                class="receipt hidden"
+                            >
+
+                                <div class="receipt-icon">✓</div>
+
+                                <h3>Deposit Recorded</h3>
+
+                                <p id="receiptMessage">
+                                    Deposit recorded successfully.
+                                </p>
+
+                                <div class="receipt-reference">
+                                    <span>Transaction Reference</span>
+                                    <strong id="receiptReference">---</strong>
+                                </div>
+
+                                <div class="receipt-amount">
+                                    <span>Amount</span>
+                                    <strong id="receiptAmount">GH₵0.00</strong>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    id="newDepositButton"
+                                    class="primary-button"
+                                >
+                                    Record Another Deposit
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =====================================
+                         LIVE SAVINGS WITHDRAWAL
+                    ====================================== -->
+
+                    <section
+                        id="liveWithdrawalPanel"
+                        class="dashboard-panel hidden"
+                    >
+
+                        <div class="section-heading">
+
+                            <div>
+                                <h3>Live Savings Withdrawal</h3>
+                                <p>
+                                    Process a member's actual savings withdrawal
+                                    and record the teller-confirmed payout.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="deposit-warning">
+
+                            <strong>IMPORTANT — REAL MONEY TRANSACTION</strong>
+
+                            <p>
+                                This facility deducts money from the member's
+                                actual savings wallet. Confirm the member's
+                                identity, amount and payment details before
+                                proceeding.
+                            </p>
+
+                            <p>
+                                For electronic payments, first complete the
+                                transfer using your external MoMo or bank
+                                application. Then enter the actual transaction
+                                reference below.
+                            </p>
+
+                            <p>
+                                NEXUS records the teller's confirmation. It
+                                does not independently verify the external
+                                payment with the payment provider.
+                            </p>
+
+                        </div>
+
+
+                        <!-- LIVE WITHDRAWAL MEMBER SEARCH -->
+
+                        <div class="content-card">
+
+                            <h4>1. Find Member</h4>
+
+                            <form
+                                id="liveWithdrawalMemberSearchForm"
+                                class="search-form"
+                            >
+
+                                <input
+                                    type="text"
+                                    id="liveWithdrawalMemberSearchInput"
+                                    placeholder="Enter member ID or phone number"
+                                    aria-label="Live withdrawal member ID or phone number"
+                                    autocomplete="off"
+                                    required
+                                >
+
+                                <button
+                                    type="submit"
+                                    id="liveWithdrawalSearchMemberButton"
+                                    class="primary-button"
+                                >
+                                    Search
+                                </button>
+
+                            </form>
+
+
+                            <div
+                                id="liveWithdrawalMemberSearchMessage"
+                                class="message hidden"
+                                role="status"
+                                aria-live="polite"
+                            ></div>
+
+
+                            <div
+                                id="liveWithdrawalMemberResults"
+                                class="member-results hidden"
+                            ></div>
+
+
+                            <div
+                                id="selectedLiveWithdrawalMemberCard"
+                                class="selected-member hidden"
+                            >
+
+                                <div class="selected-heading">
+                                    <span class="success-dot"></span>
+                                    <strong>Selected Member</strong>
+                                </div>
+
+
+                                <div class="member-details">
+
+                                    <div>
+                                        <span>Full Name</span>
+                                        <strong id="liveWithdrawalMemberName">---</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Member ID</span>
+                                        <strong id="liveWithdrawalMemberId">---</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Phone</span>
+                                        <strong id="liveWithdrawalMemberPhone">---</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Account Status</span>
+                                        <strong id="liveWithdrawalMemberStatus">---</strong>
+                                    </div>
+
+                                </div>
+
+
+                                <button
+                                    type="button"
+                                    id="changeLiveWithdrawalMemberButton"
+                                    class="text-button"
+                                >
+                                    Change Member
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- LIVE WITHDRAWAL FORM -->
+
+                        <div class="content-card">
+
+                            <h4>2. Withdrawal Details</h4>
+
+                            <form id="liveWithdrawalForm">
+
+                                <label for="liveWithdrawalAmount">
+                                    Withdrawal Amount (GH₵)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="liveWithdrawalAmount"
+                                    min="0.01"
+                                    max="999999999999.99"
+                                    step="0.01"
+                                    placeholder="e.g. 100.00"
+                                    required
+                                >
+
+
+                                <label for="liveWithdrawalMethod">
+                                    Payout Method
+                                </label>
+
+                                <select
+                                    id="liveWithdrawalMethod"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select payout method
+                                    </option>
+
+                                    <option value="cash">
+                                        Cash — Physical Handover
+                                    </option>
+
+                                    <option value="mtn_momo">
+                                        MTN Mobile Money
+                                    </option>
+
+                                    <option value="telecel_cash">
+                                        Telecel Cash
+                                    </option>
+
+                                    <option value="at_money">
+                                        AT Money
+                                    </option>
+
+                                    <option value="bank">
+                                        Bank Transfer
+                                    </option>
+
+                                </select>
+
+
+                                <label for="liveWithdrawalPaymentDetails">
+                                    Recipient Payment Details
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="liveWithdrawalPaymentDetails"
+                                    minlength="5"
+                                    maxlength="120"
+                                    placeholder="Recipient phone number or bank account details"
+                                    required
+                                >
+
+                                <p class="muted small">
+                                    For cash withdrawals, enter
+                                    Cash handover or equivalent details.
+                                </p>
+
+
+                                <!-- ELECTRONIC TRANSFER REFERENCE -->
+
+                                <div
+                                    id="liveWithdrawalTransferReferenceGroup"
+                                    class="hidden"
+                                >
+
+                                    <label for="liveWithdrawalTransferReference">
+                                        Actual Transfer Transaction Reference
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="liveWithdrawalTransferReference"
+                                        minlength="5"
+                                        maxlength="150"
+                                        placeholder="Enter the actual MoMo or bank transaction reference"
+                                    >
+
+                                    <p class="muted small">
+                                        Complete the external payment first.
+                                        Enter the actual transaction reference
+                                        supplied by the payment provider or bank.
+                                    </p>
+
+                                </div>
+
+
+                                <!-- CASH NOTICE -->
+
+                                <div
+                                    id="liveWithdrawalCashNotice"
+                                    class="deposit-warning hidden"
+                                >
+
+                                    <strong>Physical Cash Withdrawal</strong>
+
+                                    <p>
+                                        Only submit after physically handing
+                                        the approved amount to the member or
+                                        authorised recipient.
+                                    </p>
+
+                                </div>
+
+
+                                <!-- ELECTRONIC PAYMENT NOTICE -->
+
+                                <div
+                                    id="liveWithdrawalElectronicPaymentNotice"
+                                    class="deposit-warning hidden"
+                                >
+
+                                    <strong>External Electronic Transfer</strong>
+
+                                    <p>
+                                        NEXUS does not send this withdrawal
+                                        payment automatically. Complete the
+                                        transfer through your external payment
+                                        application before recording the withdrawal.
+                                    </p>
+
+                                </div>
+
+
+                                <!-- FINAL PAYOUT CONFIRMATION -->
+
+                                <div class="deposit-warning">
+
+                                    <strong>Final Payout Confirmation</strong>
+
+                                    <p>
+                                        Confirm only after the physical cash
+                                        has been handed over or the electronic
+                                        transfer has actually been completed.
+                                    </p>
+
+                                    <label
+                                        for="liveWithdrawalPayoutConfirmed"
+                                        style="display:flex;align-items:flex-start;gap:10px;"
+                                    >
+
+                                        <input
+                                            type="checkbox"
+                                            id="liveWithdrawalPayoutConfirmed"
+                                            required
+                                            style="width:auto;margin-top:4px;"
+                                        >
+
+                                        <span>
+                                            I confirm that the member has
+                                            received the withdrawal payment
+                                            and that the details entered above
+                                            are correct.
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <button
+                                    type="submit"
+                                    id="recordLiveWithdrawalButton"
+                                    class="primary-button full-width"
+                                    disabled
+                                >
+                                    Confirm Live Withdrawal
+                                </button>
+
+                            </form>
+
+
+                            <div
+                                id="liveWithdrawalMessage"
+                                class="message hidden"
+                                role="status"
+                                aria-live="polite"
+                            ></div>
+
+
+                            <!-- LIVE WITHDRAWAL RECEIPT -->
+
+                            <div
+                                id="liveWithdrawalReceipt"
+                                class="receipt hidden"
+                            >
+
+                                <div class="receipt-icon">✓</div>
+
+                                <h3>Withdrawal Recorded</h3>
+
+                                <p id="liveWithdrawalReceiptMessage">
+                                    The withdrawal has been recorded successfully.
+                                </p>
+
+
+                                <div class="receipt-reference">
+                                    <span>Withdrawal Reference</span>
+                                    <strong id="liveWithdrawalReceiptReference">---</strong>
+                                </div>
+
+
+                                <div class="receipt-amount">
+                                    <span>Withdrawal Amount</span>
+                                    <strong id="liveWithdrawalReceiptAmount">GH₵0.00</strong>
+                                </div>
+
+
+                                <div class="member-details">
+
+                                    <div>
+                                        <span>Member</span>
+                                        <strong id="liveWithdrawalReceiptMember">---</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Payment Method</span>
+                                        <strong id="liveWithdrawalReceiptMethod">---</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Balance Before</span>
+                                        <strong id="liveWithdrawalReceiptBalanceBefore">GH₵0.00</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Balance After</span>
+                                        <strong id="liveWithdrawalReceiptBalanceAfter">GH₵0.00</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Transaction Status</span>
+                                        <strong>TELLER CONFIRMED</strong>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="deposit-warning">
+
+                                    <strong>Teller-confirmed payout</strong>
+
+                                    <p>
+                                        This receipt confirms that the teller
+                                        recorded the payout and the member's
+                                        savings wallet was debited.
+                                    </p>
+
+                                    <p>
+                                        Electronic payment references are
+                                        teller attestations, not independent
+                                        provider verification.
+                                    </p>
+
+                                </div>
+
+
+                                <button
+                                    type="button"
+                                    id="newLiveWithdrawalButton"
+                                    class="primary-button"
+                                >
+                                    Record Another Withdrawal
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
 
 
                     <!-- =====================================
@@ -1947,17 +1926,9 @@
 
                                     <select id="statementTypeFilter">
 
-                                        <option value="all">
-                                            All Transactions
-                                        </option>
-
-                                        <option value="deposit">
-                                            Deposits
-                                        </option>
-
-                                        <option value="withdrawal">
-                                            Withdrawal Requests
-                                        </option>
+                                        <option value="all">All Transactions</option>
+                                        <option value="deposit">Deposits</option>
+                                        <option value="withdrawal">Withdrawal Requests</option>
 
                                     </select>
 
@@ -1972,41 +1943,15 @@
 
                                     <select id="statementStatusFilter">
 
-                                        <option value="all">
-                                            All Statuses
-                                        </option>
-
-                                        <option value="successful">
-                                            Successful
-                                        </option>
-
-                                        <option value="completed">
-                                            Completed
-                                        </option>
-
-                                        <option value="pending">
-                                            Pending
-                                        </option>
-
-                                        <option value="processing">
-                                            Processing
-                                        </option>
-
-                                        <option value="failed">
-                                            Failed
-                                        </option>
-
-                                        <option value="cancelled">
-                                            Cancelled
-                                        </option>
-
-                                        <option value="rejected">
-                                            Rejected
-                                        </option>
-
-                                        <option value="reversed">
-                                            Reversed
-                                        </option>
+                                        <option value="all">All Statuses</option>
+                                        <option value="successful">Successful</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="processing">Processing</option>
+                                        <option value="failed">Failed</option>
+                                        <option value="cancelled">Cancelled</option>
+                                        <option value="rejected">Rejected</option>
+                                        <option value="reversed">Reversed</option>
 
                                     </select>
 
@@ -2046,35 +1991,18 @@
                         >
 
                             <div class="statement-summary-card">
-
                                 <span>Total Transactions</span>
-
-                                <strong id="statementTotalTransactions">
-                                    0
-                                </strong>
-
+                                <strong id="statementTotalTransactions">0</strong>
                             </div>
 
-
                             <div class="statement-summary-card">
-
                                 <span>Deposit Transactions</span>
-
-                                <strong id="statementTotalDeposits">
-                                    0
-                                </strong>
-
+                                <strong id="statementTotalDeposits">0</strong>
                             </div>
 
-
                             <div class="statement-summary-card">
-
                                 <span>Withdrawal Requests</span>
-
-                                <strong id="statementTotalWithdrawals">
-                                    0
-                                </strong>
-
+                                <strong id="statementTotalWithdrawals">0</strong>
                             </div>
 
                         </div>
@@ -2198,9 +2126,7 @@
 
                         <div class="content-card profile-card">
 
-                            <div class="profile-avatar">
-                                T
-                            </div>
+                            <div class="profile-avatar">T</div>
 
 
                             <div class="profile-details">
@@ -2470,9 +2396,7 @@
                             Nexus Wealth Partners.
                         </p>
 
-                        <p>
-                            Secure Teller Workspace
-                        </p>
+                        <p>Secure Teller Workspace</p>
 
                     </footer>
 
@@ -2496,9 +2420,7 @@
             Nexus Wealth Partners.
         </p>
 
-        <p>
-            Secure Teller Portal
-        </p>
+        <p>Secure Teller Portal</p>
 
     </footer>
 
