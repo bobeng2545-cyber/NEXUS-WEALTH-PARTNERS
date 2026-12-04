@@ -3,7 +3,9 @@
    NEXUS WEALTH PARTNERS
    TELLER PORTAL
    COMPLETE TELLER.JS
-   ========================================================= */
+   LIVE DEPOSITS + LIVE SAVINGS WITHDRAWALS
+   TEST WITHDRAWALS + SUPPORT + MEMBER MANAGEMENT
+========================================================= */
 
 
 /* =========================================================
@@ -104,6 +106,105 @@ const newDepositButton = document.getElementById("newDepositButton");
 const historyTableBody = document.getElementById("historyTableBody");
 const historyMessage = document.getElementById("historyMessage");
 const refreshHistoryButton = document.getElementById("refreshHistoryButton");
+
+
+// LIVE SAVINGS WITHDRAWAL MEMBER SEARCH
+
+const liveWithdrawalMemberSearchForm =
+    document.getElementById("liveWithdrawalMemberSearchForm");
+
+const liveWithdrawalMemberSearchInput =
+    document.getElementById("liveWithdrawalMemberSearchInput");
+
+const liveWithdrawalSearchMemberButton =
+    document.getElementById("liveWithdrawalSearchMemberButton");
+
+const liveWithdrawalMemberSearchMessage =
+    document.getElementById("liveWithdrawalMemberSearchMessage");
+
+const liveWithdrawalMemberResults =
+    document.getElementById("liveWithdrawalMemberResults");
+
+
+// SELECTED LIVE WITHDRAWAL MEMBER
+
+const selectedLiveWithdrawalMemberCard =
+    document.getElementById("selectedLiveWithdrawalMemberCard");
+
+const liveWithdrawalMemberName =
+    document.getElementById("liveWithdrawalMemberName");
+
+const liveWithdrawalMemberId =
+    document.getElementById("liveWithdrawalMemberId");
+
+const liveWithdrawalMemberPhone =
+    document.getElementById("liveWithdrawalMemberPhone");
+
+const liveWithdrawalMemberStatus =
+    document.getElementById("liveWithdrawalMemberStatus");
+
+const changeLiveWithdrawalMemberButton =
+    document.getElementById("changeLiveWithdrawalMemberButton");
+
+
+// LIVE WITHDRAWAL FORM
+
+const liveWithdrawalForm =
+    document.getElementById("liveWithdrawalForm");
+
+const liveWithdrawalAmount =
+    document.getElementById("liveWithdrawalAmount");
+
+const liveWithdrawalMethod =
+    document.getElementById("liveWithdrawalMethod");
+
+const liveWithdrawalPaymentDetails =
+    document.getElementById("liveWithdrawalPaymentDetails");
+
+const liveWithdrawalTransferReferenceGroup =
+    document.getElementById("liveWithdrawalTransferReferenceGroup");
+
+const liveWithdrawalTransferReference =
+    document.getElementById("liveWithdrawalTransferReference");
+
+const liveWithdrawalPayoutConfirmed =
+    document.getElementById("liveWithdrawalPayoutConfirmed");
+
+const recordLiveWithdrawalButton =
+    document.getElementById("recordLiveWithdrawalButton");
+
+const liveWithdrawalMessage =
+    document.getElementById("liveWithdrawalMessage");
+
+
+// LIVE WITHDRAWAL RECEIPT
+
+const liveWithdrawalReceipt =
+    document.getElementById("liveWithdrawalReceipt");
+
+const liveWithdrawalReceiptReference =
+    document.getElementById("liveWithdrawalReceiptReference");
+
+const liveWithdrawalReceiptMember =
+    document.getElementById("liveWithdrawalReceiptMember");
+
+const liveWithdrawalReceiptAmount =
+    document.getElementById("liveWithdrawalReceiptAmount");
+
+const liveWithdrawalReceiptMethod =
+    document.getElementById("liveWithdrawalReceiptMethod");
+
+const liveWithdrawalReceiptBalanceBefore =
+    document.getElementById("liveWithdrawalReceiptBalanceBefore");
+
+const liveWithdrawalReceiptBalanceAfter =
+    document.getElementById("liveWithdrawalReceiptBalanceAfter");
+
+const liveWithdrawalReceiptMessage =
+    document.getElementById("liveWithdrawalReceiptMessage");
+
+const newLiveWithdrawalButton =
+    document.getElementById("newLiveWithdrawalButton");
 
 
 // TELLER PROFILE
@@ -309,6 +410,12 @@ let searchedMembers = [];
 let selectedMember = null;
 let depositInProgress = false;
 
+let liveWithdrawalSearchedMembers = [];
+let selectedLiveWithdrawalMember = null;
+let liveWithdrawalInProgress = false;
+let liveWithdrawalRequestId = null;
+let liveWithdrawalPendingPayload = null;
+
 let testSearchedMembers = [];
 let selectedTestMember = null;
 let testWithdrawalInProgress = false;
@@ -441,6 +548,18 @@ function getErrorMessage(error, fallback) {
 }
 
 
+function isValidAmount(amountText) {
+
+    return Boolean(
+        amountText &&
+        /^\d+(\.\d{1,2})?$/.test(amountText) &&
+        Number.isFinite(Number(amountText)) &&
+        Number(amountText) > 0
+    );
+
+}
+
+
 /* =========================================================
    4.1 TELLER SUSPENSION MONITORING
 ========================================================= */
@@ -507,7 +626,7 @@ async function verifyTellerActive() {
         !currentUser ||
         tellerAccessLocked
     ) {
-        return;
+        return isActiveTellerSession();
     }
 
     tellerStatusCheckInProgress = true;
@@ -525,7 +644,7 @@ async function verifyTellerActive() {
         if (error) throw error;
 
         if (!currentUser || currentUser.id !== checkedUserId) {
-            return;
+            return false;
         }
 
         if (
@@ -537,7 +656,7 @@ async function verifyTellerActive() {
                 `Your teller account is ${data?.status || "unavailable"}. Please contact the administrator.`
             );
 
-            return;
+            return false;
         }
 
         currentTeller.status = data.status;
@@ -555,6 +674,8 @@ async function verifyTellerActive() {
             "online"
         );
 
+        return true;
+
     } catch (error) {
 
         console.error("Teller status verification error:", error);
@@ -563,6 +684,8 @@ async function verifyTellerActive() {
             "Unable to verify account status",
             "offline"
         );
+
+        return false;
 
     } finally {
 
@@ -684,6 +807,22 @@ function showLogin() {
     if (recordDepositButton) {
         recordDepositButton.disabled = true;
     }
+
+    selectedLiveWithdrawalMember = null;
+    liveWithdrawalSearchedMembers = [];
+
+    selectedLiveWithdrawalMemberCard?.classList.add("hidden");
+    liveWithdrawalMemberResults?.classList.add("hidden");
+
+    if (recordLiveWithdrawalButton) {
+        recordLiveWithdrawalButton.disabled = true;
+    }
+
+    liveWithdrawalRequestId = null;
+    liveWithdrawalPendingPayload = null;
+    liveWithdrawalInProgress = false;
+
+    liveWithdrawalReceipt?.classList.add("hidden");
 
     selectedTestMember = null;
     testSearchedMembers = [];
@@ -1167,6 +1306,9 @@ document.querySelectorAll(".nav-button").forEach(button => {
                 await loadMyRegisteredMembers();
             }
 
+            // Live withdrawal panel does not need a separate
+            // history RPC. Its recording process is handled below.
+
         } catch (error) {
 
             console.error("Dashboard panel loading error:", error);
@@ -1450,12 +1592,7 @@ depositForm?.addEventListener("submit", async function (event) {
     const phone = paymentPhone?.value.trim() || "";
     const network = paymentNetwork?.value || "";
 
-    if (
-        !amountText ||
-        !Number.isFinite(amount) ||
-        amount <= 0 ||
-        !/^\d+(\.\d{1,2})?$/.test(amountText)
-    ) {
+    if (!isValidAmount(amountText)) {
 
         showMessage(
             depositMessage,
@@ -1476,11 +1613,6 @@ depositForm?.addEventListener("submit", async function (event) {
 
         return;
     }
-
-    /*
-       Bank transfer is blocked until a verified bank-transfer
-       process is implemented. Never credit an unverified transfer.
-    */
 
     if (method === "bank_transfer") {
 
@@ -1561,16 +1693,11 @@ depositForm?.addEventListener("submit", async function (event) {
 
     try {
 
-        // Check the teller's status again before processing.
-        await verifyTellerActive();
+        const tellerVerified = await verifyTellerActive();
 
-        if (!isActiveTellerSession()) {
-            throw new Error("Your teller account is no longer active.");
+        if (!tellerVerified || !isActiveTellerSession()) {
+            throw new Error("Your teller account could not be verified.");
         }
-
-        /* -------------------------------------------------
-           CASH DEPOSIT
-        ------------------------------------------------- */
 
         if (method === "cash") {
 
@@ -1625,10 +1752,6 @@ depositForm?.addEventListener("submit", async function (event) {
         }
 
 
-        /* -------------------------------------------------
-           MOBILE MONEY - PAYSTACK INITIALIZATION
-        ------------------------------------------------- */
-
         if (method === "mobile_money") {
 
             const { data, error } =
@@ -1665,17 +1788,6 @@ depositForm?.addEventListener("submit", async function (event) {
                 );
 
             }
-
-            /*
-               This is only payment initialization.
-
-               Do not display a successful deposit receipt.
-               Do not call record_teller_deposit.
-               Do not credit the member's wallet here.
-
-               The backend must verify the Paystack transaction
-               and credit the wallet only after verification.
-            */
 
             showMessage(
                 depositMessage,
@@ -1856,7 +1968,772 @@ refreshHistoryButton?.addEventListener(
 
 
 /* =========================================================
-   15. TEST WITHDRAWAL MEMBER SEARCH
+   15. LIVE SAVINGS WITHDRAWAL MEMBER SEARCH
+========================================================= */
+
+liveWithdrawalMemberSearchForm?.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+        hideMessage(liveWithdrawalMemberSearchMessage);
+
+        if (!isActiveTellerSession()) return;
+
+        // Do not change the selected member during an
+        // unresolved withdrawal request.
+
+        if (liveWithdrawalPendingPayload) {
+
+            showMessage(
+                liveWithdrawalMemberSearchMessage,
+                "A withdrawal request is awaiting confirmation. Retry the same request before changing members.",
+                "error"
+            );
+
+            return;
+        }
+
+        liveWithdrawalMemberResults?.classList.add("hidden");
+        selectedLiveWithdrawalMemberCard?.classList.add("hidden");
+
+        selectedLiveWithdrawalMember = null;
+        liveWithdrawalSearchedMembers = [];
+
+        if (recordLiveWithdrawalButton) {
+            recordLiveWithdrawalButton.disabled = true;
+        }
+
+        const searchValue =
+            liveWithdrawalMemberSearchInput?.value.trim() || "";
+
+        if (!searchValue) {
+
+            showMessage(
+                liveWithdrawalMemberSearchMessage,
+                "Enter a member ID or phone number.",
+                "error"
+            );
+
+            return;
+        }
+
+        setButtonLoading(
+            liveWithdrawalSearchMemberButton,
+            true,
+            "Search"
+        );
+
+        try {
+
+            const { data, error } = await tellerSupabase.rpc(
+                "lookup_teller_member",
+                { p_search: searchValue }
+            );
+
+            if (error) throw error;
+
+            liveWithdrawalSearchedMembers =
+                Array.isArray(data) ? data : [];
+
+            if (liveWithdrawalSearchedMembers.length === 0) {
+
+                showMessage(
+                    liveWithdrawalMemberSearchMessage,
+                    "No matching member was found. Check the member ID or phone number.",
+                    "error"
+                );
+
+                return;
+            }
+
+            renderLiveWithdrawalMemberResults();
+
+        } catch (error) {
+
+            console.error("Live withdrawal member search error:", error);
+
+            showMessage(
+                liveWithdrawalMemberSearchMessage,
+                getErrorMessage(error, "Member search failed."),
+                "error"
+            );
+
+        } finally {
+
+            setButtonLoading(
+                liveWithdrawalSearchMemberButton,
+                false,
+                "Search"
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   16. DISPLAY LIVE WITHDRAWAL MEMBER RESULTS
+========================================================= */
+
+function renderLiveWithdrawalMemberResults() {
+
+    if (!liveWithdrawalMemberResults) return;
+
+    liveWithdrawalMemberResults.innerHTML = "";
+
+    liveWithdrawalSearchedMembers.forEach((member, index) => {
+
+        const item = document.createElement("div");
+
+        item.className = "member-result";
+
+        item.innerHTML = `
+            <div>
+                <strong>${escapeHTML(member.full_name)}</strong>
+
+                <span>
+                    ID: ${escapeHTML(member.member_id)}
+                    · Phone: ${escapeHTML(member.phone || "Not provided")}
+                    · Status: ${escapeHTML(member.status || "Unknown")}
+                </span>
+            </div>
+
+            <button
+                type="button"
+                class="primary-button select-live-withdrawal-member-button"
+                data-index="${index}"
+            >
+                Select Member
+            </button>
+        `;
+
+        liveWithdrawalMemberResults.appendChild(item);
+
+    });
+
+    liveWithdrawalMemberResults.classList.remove("hidden");
+
+    liveWithdrawalMemberResults
+        .querySelectorAll(".select-live-withdrawal-member-button")
+        .forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                if (!isActiveTellerSession()) return;
+
+                if (liveWithdrawalPendingPayload) return;
+
+                const index = Number(this.dataset.index);
+
+                const member =
+                    liveWithdrawalSearchedMembers[index];
+
+                if (member) {
+                    selectLiveWithdrawalMember(member);
+                }
+
+            });
+
+        });
+
+}
+
+
+/* =========================================================
+   17. SELECT LIVE WITHDRAWAL MEMBER
+========================================================= */
+
+function selectLiveWithdrawalMember(member) {
+
+    if (!isActiveTellerSession()) return;
+
+    if (liveWithdrawalPendingPayload) {
+
+        showMessage(
+            liveWithdrawalMessage,
+            "Resolve the pending withdrawal request before selecting another member.",
+            "error"
+        );
+
+        return;
+    }
+
+    selectedLiveWithdrawalMember = member;
+
+    if (liveWithdrawalMemberName) {
+        liveWithdrawalMemberName.textContent =
+            member.full_name || "—";
+    }
+
+    if (liveWithdrawalMemberId) {
+        liveWithdrawalMemberId.textContent =
+            member.member_id || "—";
+    }
+
+    if (liveWithdrawalMemberPhone) {
+        liveWithdrawalMemberPhone.textContent =
+            member.phone || "Not provided";
+    }
+
+    if (liveWithdrawalMemberStatus) {
+        liveWithdrawalMemberStatus.textContent =
+            member.status || "Not specified";
+    }
+
+    selectedLiveWithdrawalMemberCard?.classList.remove("hidden");
+
+    liveWithdrawalMemberResults?.classList.add("hidden");
+
+    if (recordLiveWithdrawalButton) {
+        recordLiveWithdrawalButton.disabled = false;
+    }
+
+    liveWithdrawalReceipt?.classList.add("hidden");
+
+    hideMessage(liveWithdrawalMessage);
+    hideMessage(liveWithdrawalMemberSearchMessage);
+
+}
+
+
+/* =========================================================
+   18. CHANGE LIVE WITHDRAWAL MEMBER
+========================================================= */
+
+changeLiveWithdrawalMemberButton?.addEventListener(
+    "click",
+    function () {
+
+        if (!isActiveTellerSession()) return;
+
+        if (liveWithdrawalPendingPayload) {
+
+            showMessage(
+                liveWithdrawalMessage,
+                "You cannot change the member while a withdrawal request is awaiting confirmation.",
+                "error"
+            );
+
+            return;
+        }
+
+        selectedLiveWithdrawalMember = null;
+
+        selectedLiveWithdrawalMemberCard?.classList.add("hidden");
+
+        if (recordLiveWithdrawalButton) {
+            recordLiveWithdrawalButton.disabled = true;
+        }
+
+        liveWithdrawalMemberSearchInput?.focus();
+
+    }
+);
+
+
+/* =========================================================
+   19. LIVE WITHDRAWAL PAYMENT METHOD FIELDS
+========================================================= */
+
+function updateLiveWithdrawalPaymentFields() {
+
+    const method = liveWithdrawalMethod?.value || "";
+
+    const isCash = method === "cash";
+
+    liveWithdrawalTransferReferenceGroup?.classList.toggle(
+        "hidden",
+        isCash || !method
+    );
+
+    if (liveWithdrawalTransferReference) {
+
+        liveWithdrawalTransferReference.required =
+            Boolean(method && !isCash);
+
+        if (isCash) {
+            liveWithdrawalTransferReference.value = "";
+        }
+
+    }
+
+}
+
+
+liveWithdrawalMethod?.addEventListener(
+    "change",
+    function () {
+
+        if (liveWithdrawalPendingPayload) return;
+
+        updateLiveWithdrawalPaymentFields();
+
+    }
+);
+
+updateLiveWithdrawalPaymentFields();
+
+
+/* =========================================================
+   20. LIVE SAVINGS WITHDRAWAL RECEIPT
+========================================================= */
+
+function displayLiveWithdrawalReceipt(data, member, amount, method) {
+
+    const methodLabels = {
+        cash: "Cash",
+        mtn_momo: "MTN MoMo",
+        telecel_cash: "Telecel Cash",
+        at_money: "AT Money",
+        bank: "Bank Transfer"
+    };
+
+    liveWithdrawalReceipt?.classList.remove("hidden");
+
+    if (liveWithdrawalReceiptReference) {
+        liveWithdrawalReceiptReference.textContent =
+            data.reference || data.payout_reference || "—";
+    }
+
+    if (liveWithdrawalReceiptMember) {
+        liveWithdrawalReceiptMember.textContent =
+            `${member.full_name || "Member"} (${member.member_id || "—"})`;
+    }
+
+    if (liveWithdrawalReceiptAmount) {
+        liveWithdrawalReceiptAmount.textContent =
+            formatMoney(data.amount ?? amount);
+    }
+
+    if (liveWithdrawalReceiptMethod) {
+        liveWithdrawalReceiptMethod.textContent =
+            methodLabels[method] || method;
+    }
+
+    if (liveWithdrawalReceiptBalanceBefore) {
+        liveWithdrawalReceiptBalanceBefore.textContent =
+            formatMoney(data.balance_before);
+    }
+
+    if (liveWithdrawalReceiptBalanceAfter) {
+        liveWithdrawalReceiptBalanceAfter.textContent =
+            formatMoney(data.balance_after);
+    }
+
+    if (liveWithdrawalReceiptMessage) {
+
+        liveWithdrawalReceiptMessage.textContent =
+            method === "cash"
+                ? "Cash handover was confirmed by the teller. The savings wallet was debited successfully."
+                : "The teller confirmed the external payout and supplied its reference. The savings wallet was debited successfully. This reference has not been independently verified by the payment provider.";
+
+    }
+
+}
+
+
+/* =========================================================
+   21. LIVE SAVINGS WITHDRAWAL SUBMISSION
+========================================================= */
+
+liveWithdrawalForm?.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+        hideMessage(liveWithdrawalMessage);
+
+        if (!isActiveTellerSession()) {
+
+            showMessage(
+                liveWithdrawalMessage,
+                "Your teller session is unavailable. Please sign in again.",
+                "error"
+            );
+
+            return;
+        }
+
+        if (!selectedLiveWithdrawalMember) {
+
+            showMessage(
+                liveWithdrawalMessage,
+                "Search for and select a member first.",
+                "error"
+            );
+
+            return;
+        }
+
+        if (liveWithdrawalInProgress) return;
+
+        const amountText =
+            liveWithdrawalAmount?.value.trim() || "";
+
+        const amount = Number(amountText);
+
+        const method =
+            liveWithdrawalMethod?.value || "";
+
+        const details =
+            liveWithdrawalPaymentDetails?.value.trim() || "";
+
+        const transferReference =
+            liveWithdrawalTransferReference?.value.trim() || "";
+
+        if (!liveWithdrawalPendingPayload) {
+
+            if (!isValidAmount(amountText)) {
+
+                showMessage(
+                    liveWithdrawalMessage,
+                    "Enter a valid withdrawal amount greater than zero, using no more than two decimal places.",
+                    "error"
+                );
+
+                return;
+            }
+
+            const allowedMethods = [
+                "cash",
+                "mtn_momo",
+                "telecel_cash",
+                "at_money",
+                "bank"
+            ];
+
+            if (!allowedMethods.includes(method)) {
+
+                showMessage(
+                    liveWithdrawalMessage,
+                    "Select a valid withdrawal payment method.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (details.length < 5) {
+
+                showMessage(
+                    liveWithdrawalMessage,
+                    "Enter at least five characters describing the payout destination or payment details.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (method === "cash" && transferReference) {
+
+                showMessage(
+                    liveWithdrawalMessage,
+                    "Cash withdrawals must not contain an electronic transfer reference.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (method !== "cash" && transferReference.length < 5) {
+
+                showMessage(
+                    liveWithdrawalMessage,
+                    "Enter the actual payment transaction reference before recording this electronic payout.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (!liveWithdrawalPayoutConfirmed?.checked) {
+
+                showMessage(
+                    liveWithdrawalMessage,
+                    "Confirm that the actual cash or electronic payment has already been completed.",
+                    "error"
+                );
+
+                return;
+            }
+
+            // Generate one request ID for this logical transaction.
+            // Reuse it for retries if the network result is uncertain.
+
+            if (!window.crypto?.randomUUID) {
+
+                showMessage(
+                    liveWithdrawalMessage,
+                    "This browser does not support secure request IDs. Please use an updated browser.",
+                    "error"
+                );
+
+                return;
+            }
+
+            liveWithdrawalRequestId = crypto.randomUUID();
+
+            liveWithdrawalPendingPayload = {
+                member_id: selectedLiveWithdrawalMember.member_id,
+                amount: amount,
+                method: method,
+                details: details,
+                transfer_reference: method === "cash"
+                    ? null
+                    : transferReference,
+                request_id: liveWithdrawalRequestId
+            };
+
+        } else {
+
+            // An earlier request may have reached the server even
+            // if the browser did not receive its response.
+            // Do not allow a different request to replace it.
+
+            const pending = liveWithdrawalPendingPayload;
+
+            if (
+                pending.member_id !== selectedLiveWithdrawalMember.member_id ||
+                pending.amount !== amount ||
+                pending.method !== method ||
+                pending.details !== details ||
+                pending.transfer_reference !== (
+                    method === "cash" ? null : transferReference
+                )
+            ) {
+
+                showMessage(
+                    liveWithdrawalMessage,
+                    "A previous withdrawal request is awaiting confirmation. Restore its original details and retry it. Do not create a different withdrawal until the result is resolved.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (!liveWithdrawalPayoutConfirmed?.checked) {
+
+                showMessage(
+                    liveWithdrawalMessage,
+                    "The payout confirmation must remain checked when retrying the same request.",
+                    "error"
+                );
+
+                return;
+            }
+
+        }
+
+        const pending = liveWithdrawalPendingPayload;
+
+        const methodLabels = {
+            cash: "Cash",
+            mtn_momo: "MTN MoMo",
+            telecel_cash: "Telecel Cash",
+            at_money: "AT Money",
+            bank: "Bank Transfer"
+        };
+
+        const confirmationMessage =
+
+            "CONFIRM LIVE SAVINGS WITHDRAWAL\n\n" +
+
+            `Member: ${selectedLiveWithdrawalMember.full_name}\n` +
+            `Member ID: ${selectedLiveWithdrawalMember.member_id}\n` +
+            `Amount: ${formatMoney(pending.amount)}\n` +
+            `Method: ${methodLabels[pending.method]}\n` +
+            `Payment details: ${pending.details}\n` +
+            (
+                pending.transfer_reference
+                    ? `Payment reference: ${pending.transfer_reference}\n`
+                    : ""
+            ) +
+            "\n" +
+
+            "IMPORTANT:\n" +
+
+            "The actual payout must already have been completed.\n" +
+            "The member's real savings wallet will be debited.\n" +
+            "The transaction cannot be treated as a simulation.\n\n" +
+
+            (
+                pending.method === "cash"
+                    ? "Confirm that you have physically handed the cash to the member."
+                    : "Confirm that the electronic payment has already been completed and that the reference belongs to this payout."
+            ) +
+
+            "\n\nContinue to record this withdrawal?";
+
+        if (!window.confirm(confirmationMessage)) return;
+
+        liveWithdrawalInProgress = true;
+
+        setButtonLoading(
+            recordLiveWithdrawalButton,
+            true,
+            "Record Live Withdrawal"
+        );
+
+        try {
+
+            const tellerVerified = await verifyTellerActive();
+
+            if (!tellerVerified || !isActiveTellerSession()) {
+                throw new Error("Your teller account could not be verified.");
+            }
+
+            const { data, error } = await tellerSupabase.rpc(
+                "record_teller_live_withdrawal",
+                {
+                    p_member_id: pending.member_id,
+                    p_amount: pending.amount,
+                    p_withdrawal_method: pending.method,
+                    p_payment_details: pending.details,
+                    p_transfer_reference: pending.transfer_reference,
+                    p_request_id: pending.request_id
+                }
+            );
+
+            if (error) throw error;
+
+            if (!data || data.success !== true) {
+
+                throw new Error(
+                    data?.message ||
+                    "The live savings withdrawal could not be recorded."
+                );
+
+            }
+
+            displayLiveWithdrawalReceipt(
+                data,
+                selectedLiveWithdrawalMember,
+                pending.amount,
+                pending.method
+            );
+
+            showMessage(
+                liveWithdrawalMessage,
+                "Live savings withdrawal completed successfully. The member's actual savings wallet has been debited.",
+                "success"
+            );
+
+            // Only clear the retry protection after the server
+            // has confirmed the completed transaction.
+
+            liveWithdrawalRequestId = null;
+            liveWithdrawalPendingPayload = null;
+
+            liveWithdrawalForm.reset();
+
+            updateLiveWithdrawalPaymentFields();
+
+            if (liveWithdrawalPayoutConfirmed) {
+                liveWithdrawalPayoutConfirmed.checked = false;
+            }
+
+            if (recordLiveWithdrawalButton) {
+                recordLiveWithdrawalButton.disabled = true;
+            }
+
+        } catch (error) {
+
+            console.error("Live savings withdrawal error:", error);
+
+            showMessage(
+                liveWithdrawalMessage,
+                "The withdrawal result could not be confirmed. Do not pay the member again. Keep the same member and form details, then retry the same request. The request ID is retained to prevent a duplicate wallet debit. Error: " +
+                getErrorMessage(error, "Withdrawal processing failed."),
+                "error"
+            );
+
+            // IMPORTANT:
+            // Do not clear liveWithdrawalPendingPayload or
+            // liveWithdrawalRequestId after an uncertain error.
+
+        } finally {
+
+            liveWithdrawalInProgress = false;
+
+            if (recordLiveWithdrawalButton) {
+
+                recordLiveWithdrawalButton.disabled =
+                    !selectedLiveWithdrawalMember;
+
+                recordLiveWithdrawalButton.textContent =
+                    liveWithdrawalPendingPayload
+                        ? "Retry Same Withdrawal Request"
+                        : "Record Live Withdrawal";
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   22. START ANOTHER LIVE WITHDRAWAL
+========================================================= */
+
+newLiveWithdrawalButton?.addEventListener(
+    "click",
+    function () {
+
+        if (!isActiveTellerSession()) return;
+
+        if (liveWithdrawalPendingPayload) {
+
+            showMessage(
+                liveWithdrawalMessage,
+                "A withdrawal request is still awaiting confirmation. Resolve it before starting another withdrawal.",
+                "error"
+            );
+
+            return;
+        }
+
+        selectedLiveWithdrawalMember = null;
+        liveWithdrawalSearchedMembers = [];
+
+        if (liveWithdrawalMemberSearchInput) {
+            liveWithdrawalMemberSearchInput.value = "";
+        }
+
+        liveWithdrawalForm?.reset();
+
+        updateLiveWithdrawalPaymentFields();
+
+        selectedLiveWithdrawalMemberCard?.classList.add("hidden");
+        liveWithdrawalMemberResults?.classList.add("hidden");
+        liveWithdrawalReceipt?.classList.add("hidden");
+
+        if (recordLiveWithdrawalButton) {
+            recordLiveWithdrawalButton.disabled = true;
+            recordLiveWithdrawalButton.textContent =
+                "Record Live Withdrawal";
+        }
+
+        if (liveWithdrawalPayoutConfirmed) {
+            liveWithdrawalPayoutConfirmed.checked = false;
+        }
+
+        hideMessage(liveWithdrawalMessage);
+        hideMessage(liveWithdrawalMemberSearchMessage);
+
+        liveWithdrawalMemberSearchInput?.focus();
+
+    }
+);
+
+
+/* =========================================================
+   23. TEST WITHDRAWAL MEMBER SEARCH
 ========================================================= */
 
 testMemberSearchForm?.addEventListener("submit", async function (event) {
@@ -1938,7 +2815,7 @@ testMemberSearchForm?.addEventListener("submit", async function (event) {
 
 
 /* =========================================================
-   16. DISPLAY TEST WITHDRAWAL MEMBER RESULTS
+   24. DISPLAY TEST WITHDRAWAL MEMBER RESULTS
 ========================================================= */
 
 function renderTestMemberResults() {
@@ -2000,7 +2877,7 @@ function renderTestMemberResults() {
 
 
 /* =========================================================
-   17. SELECT TEST WITHDRAWAL MEMBER
+   25. SELECT TEST WITHDRAWAL MEMBER
 ========================================================= */
 
 function selectTestMember(member) {
@@ -2058,7 +2935,7 @@ changeTestMemberButton?.addEventListener("click", function () {
 
 
 /* =========================================================
-   18. RECORD TEST WITHDRAWAL SIMULATION
+   26. RECORD TEST WITHDRAWAL SIMULATION
 ========================================================= */
 
 testWithdrawalForm?.addEventListener("submit", async function (event) {
@@ -2099,12 +2976,7 @@ testWithdrawalForm?.addEventListener("submit", async function (event) {
     const method = testWithdrawalMethod?.value || "";
     const details = testPaymentDetails?.value.trim() || "";
 
-    if (
-        !amountText ||
-        !Number.isFinite(amount) ||
-        amount <= 0 ||
-        !/^\d+(\.\d{1,2})?$/.test(amountText)
-    ) {
+    if (!isValidAmount(amountText)) {
 
         showMessage(
             testWithdrawalMessage,
@@ -2258,7 +3130,7 @@ testWithdrawalForm?.addEventListener("submit", async function (event) {
 
 
 /* =========================================================
-   19. START ANOTHER TEST WITHDRAWAL
+   27. START ANOTHER TEST WITHDRAWAL
 ========================================================= */
 
 newTestWithdrawalButton?.addEventListener("click", function () {
@@ -2291,7 +3163,7 @@ newTestWithdrawalButton?.addEventListener("click", function () {
 
 
 /* =========================================================
-   20. LOAD TEST WITHDRAWAL HISTORY
+   28. LOAD TEST WITHDRAWAL HISTORY
 ========================================================= */
 
 async function loadTestWithdrawalHistory() {
@@ -2415,7 +3287,7 @@ async function loadTestWithdrawalHistory() {
 
 
 /* =========================================================
-   20.1 CANCEL TEST WITHDRAWAL
+   28.1 CANCEL TEST WITHDRAWAL
 ========================================================= */
 
 testWithdrawalHistoryBody?.addEventListener(
@@ -2499,7 +3371,7 @@ testWithdrawalHistoryBody?.addEventListener(
 
 
 /* =========================================================
-   20.2 REFRESH TEST WITHDRAWAL HISTORY
+   28.2 REFRESH TEST WITHDRAWAL HISTORY
 ========================================================= */
 
 refreshTestWithdrawalHistoryButton?.addEventListener(
@@ -2509,7 +3381,7 @@ refreshTestWithdrawalHistoryButton?.addEventListener(
 
 
 /* =========================================================
-   21. CUSTOMER SUPPORT HELPERS
+   29. CUSTOMER SUPPORT HELPERS
 ========================================================= */
 
 function formatSupportStatus(status) {
@@ -2550,7 +3422,7 @@ function updateSupportReplyAvailability() {
 
 
 /* =========================================================
-   22. LOAD ALL CUSTOMER REPORTS
+   30. LOAD ALL CUSTOMER REPORTS
 ========================================================= */
 
 async function loadTellerSupportTickets() {
@@ -2601,7 +3473,7 @@ async function loadTellerSupportTickets() {
 
 
 /* =========================================================
-   23. DISPLAY CUSTOMER REPORTS
+   31. DISPLAY CUSTOMER REPORTS
 ========================================================= */
 
 function renderTellerSupportTickets() {
@@ -2688,7 +3560,7 @@ function renderTellerSupportTickets() {
 
 
 /* =========================================================
-   24. OPEN A CUSTOMER REPORT
+   32. OPEN A CUSTOMER REPORT
 ========================================================= */
 
 async function openTellerSupportTicket(ticketId) {
@@ -2756,7 +3628,7 @@ async function openTellerSupportTicket(ticketId) {
 
 
 /* =========================================================
-   25. LOAD CONVERSATION MESSAGES
+   33. LOAD CONVERSATION MESSAGES
 ========================================================= */
 
 async function loadTellerSupportMessages(ticketId) {
@@ -2858,7 +3730,7 @@ async function loadTellerSupportMessages(ticketId) {
 
 
 /* =========================================================
-   26. CLICK A REPORT TO OPEN IT
+   34. CLICK A REPORT TO OPEN IT
 ========================================================= */
 
 tellerSupportTicketList?.addEventListener(
@@ -2902,7 +3774,7 @@ tellerSupportTicketList?.addEventListener(
 
 
 /* =========================================================
-   27. SEARCH CUSTOMER REPORTS
+   35. SEARCH CUSTOMER REPORTS
 ========================================================= */
 
 supportTicketSearch?.addEventListener(
@@ -2912,7 +3784,7 @@ supportTicketSearch?.addEventListener(
 
 
 /* =========================================================
-   28. REFRESH CUSTOMER REPORTS
+   36. REFRESH CUSTOMER REPORTS
 ========================================================= */
 
 refreshSupportTicketsButton?.addEventListener(
@@ -2922,7 +3794,7 @@ refreshSupportTicketsButton?.addEventListener(
 
 
 /* =========================================================
-   29. RETURN TO REPORT INBOX
+   37. RETURN TO REPORT INBOX
 ========================================================= */
 
 closeTellerSupportConversation?.addEventListener(
@@ -2947,7 +3819,7 @@ closeTellerSupportConversation?.addEventListener(
 
 
 /* =========================================================
-   30. REPLY TO CUSTOMER REPORT
+   38. REPLY TO CUSTOMER REPORT
 ========================================================= */
 
 tellerSupportReplyForm?.addEventListener(
@@ -3082,7 +3954,7 @@ tellerSupportReplyForm?.addEventListener(
 
 
 /* =========================================================
-   31. UPDATE CUSTOMER REPORT STATUS
+   39. UPDATE CUSTOMER REPORT STATUS
 ========================================================= */
 
 updateTellerSupportStatusButton?.addEventListener(
@@ -3210,7 +4082,7 @@ updateTellerSupportStatusButton?.addEventListener(
 
 
 /* =========================================================
-   32. INITIALIZE CUSTOMER SUPPORT
+   40. INITIALIZE CUSTOMER SUPPORT
 ========================================================= */
 
 async function initializeTellerSupport() {
@@ -3227,25 +4099,25 @@ async function initializeTellerSupport() {
 
 
 /* =========================================================
-   33. TELLER MEMBER REGISTRATION AND MEMBER LIST
+   41. TELLER MEMBER REGISTRATION AND MEMBER LIST
 ========================================================= */
 
 /*
-   These two functions are intentionally not connected to
-   guessed RPC names.
+   IMPORTANT:
 
-   Your supplied JavaScript contains the registration and
-   registered-member HTML references, but does not contain
-   the original registration RPC implementation or the
-   registered-members loading implementation.
+   The supplied JavaScript did not include the actual member
+   registration RPC name, its parameters, or the registered
+   members listing RPC.
 
-   Do not invent database function names for financial
-   member-registration operations.
+   These database operations are intentionally not guessed.
 
-   The registration and registered-member features should
-   be reconnected after their actual RPC names and arguments
-   are confirmed.
+   The existing registration form and registered-member
+   elements remain available, but these two database features
+   require their original verified RPC implementations.
+
+   No financial or member-registration RPC is invented here.
 */
+
 
 async function loadMyRegisteredMembers() {
 
@@ -3260,8 +4132,14 @@ async function loadMyRegisteredMembers() {
 }
 
 
+refreshMyRegisteredMembersButton?.addEventListener(
+    "click",
+    loadMyRegisteredMembers
+);
+
+
 /* =========================================================
-   34. AUTH SESSION MONITORING
+   42. AUTH SESSION MONITORING
 ========================================================= */
 
 tellerSupabase.auth.onAuthStateChange((event) => {
@@ -3280,7 +4158,7 @@ tellerSupabase.auth.onAuthStateChange((event) => {
 
 
 /* =========================================================
-   35. INITIAL PAGE LOAD
+   43. INITIAL PAGE LOAD
 ========================================================= */
 
 async function startTellerPortal() {
