@@ -1876,6 +1876,10 @@ async function loadMemberPension(user) {
         );
     }
 
+   if (pensionPageBalanceElement) {
+       pensionPageBalanceElement.textContent =
+          formatMoney(pensionBalance);
+   }
 
     /* =====================================
        VERIFY MEMBER CLASSIFICATION
@@ -1930,11 +1934,6 @@ async function loadMemberPension(user) {
     if (dashboardBalance) {
         dashboardBalance.textContent =
             formatMoney(pensionBalance);
-    }
-
-    if (pensionPageBalanceElement) {
-        pensionPageBalanceElement.textContent =
-           formatMoney(pensionBalance);
     }
 
     if (accountNumberElement) {
