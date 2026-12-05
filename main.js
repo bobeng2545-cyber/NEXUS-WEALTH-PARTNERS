@@ -1510,20 +1510,19 @@ async function loadMemberWallet(user) {
 let memberPensionRequestEnabled = false;
 
 
+
+
 /* =========================================
    LOAD MEMBER PENSION INFORMATION
+   SINGLE PENSION BALANCE MODEL
+   SIMULATION ONLY
 ========================================= */
 
 async function loadMemberPension(user) {
 
     if (!user?.id) {
-
-        throw new Error(
-            "Member authentication is required."
-        );
-
+        throw new Error("Member authentication is required.");
     }
-
 
     /* =====================================
        GET DASHBOARD ELEMENTS
@@ -1547,9 +1546,6 @@ async function loadMemberPension(user) {
     const classificationElement =
         getElement("pensionClassification");
 
-    const subaccountElement =
-        getElement("pensionSubaccountSummary");
-
     const contributionTotalElement =
         getElement("pensionTotalContributions");
 
@@ -1559,8 +1555,26 @@ async function loadMemberPension(user) {
     const contributionCountElement =
         getElement("pensionContributionCount");
 
+    const maturedBalanceElement =
+        getElement("pensionMaturedBalance");
+
+    const unmaturedBalanceElement =
+        getElement("pensionUnmaturedBalance");
+
+    const maturedCountElement =
+        getElement("pensionMaturedContributionCount");
+
+    const unmaturedCountElement =
+        getElement("pensionUnmaturedContributionCount");
+
+    const availableMaturedElement =
+        getElement("pensionAvailableMaturedBalance");
+
     const contributionList =
         getElement("pensionContributionList");
+
+    const withdrawalList =
+        getElement("pensionWithdrawalList");
 
     const destinationSelect =
         getElement("depositDestination");
@@ -1569,553 +1583,380 @@ async function loadMemberPension(user) {
         destinationSelect?.querySelector(
             'option[value="pension"]'
         );
-   
-   const openingPanel =
-      getElement("pensionAccountOpeningPanel");
-   
-   const openingButton =
-      getElement("openPensionAccountButton");
-   
-   const pensionAccountContent =
-      getElement("pensionAccountContent");
-   
-   const openingMessage =
-      getElement("pensionAccountOpeningMessage");
 
+    const openingPanel =
+        getElement("pensionAccountOpeningPanel");
+
+    const openingButton =
+        getElement("openPensionAccountButton");
+
+    const pensionAccountContent =
+        getElement("pensionAccountContent");
+
+    const openingMessage =
+        getElement("pensionAccountOpeningMessage");
 
 
     /* =====================================
        INITIAL DISPLAY
     ===================================== */
 
-    if (balanceElement) {
-        balanceElement.textContent =
-            formatMoney(0);
-    }
+    const displayZero = [
+        balanceElement,
+        dashboardBalance,
+        contributionTotalElement,
+        maturedBalanceElement,
+        unmaturedBalanceElement,
+        availableMaturedElement
+    ];
 
-    if (dashboardBalance) {
-        dashboardBalance.textContent =
-            formatMoney(0);
-    }
+    displayZero.forEach(element => {
+        if (element) {
+            element.textContent = formatMoney(0);
+        }
+    });
 
     if (accountNumberElement) {
-        accountNumberElement.textContent =
-            "Loading...";
+        accountNumberElement.textContent = "Loading...";
     }
 
     if (accountStatusElement) {
-        accountStatusElement.textContent =
-            "Loading...";
+        accountStatusElement.textContent = "Loading...";
     }
 
     if (sectorElement) {
-        sectorElement.textContent =
-            "Not verified";
+        sectorElement.textContent = "Not verified";
     }
 
     if (classificationElement) {
-        classificationElement.textContent =
-            "Pending verification";
-    }
-
-    if (subaccountElement) {
-        subaccountElement.replaceChildren();
-
-        subaccountElement.textContent =
-            "Loading Pension subaccounts...";
-    }
-
-    if (contributionTotalElement) {
-        contributionTotalElement.textContent =
-            "Not enabled";
+        classificationElement.textContent = "Pending verification";
     }
 
     if (lastContributionElement) {
-        lastContributionElement.textContent =
-            "No payment received";
+        lastContributionElement.textContent = "No contribution received";
     }
 
     if (contributionCountElement) {
-        contributionCountElement.textContent =
-            "0";
+        contributionCountElement.textContent = "0";
+    }
+
+    if (maturedCountElement) {
+        maturedCountElement.textContent = "0";
+    }
+
+    if (unmaturedCountElement) {
+        unmaturedCountElement.textContent = "0";
     }
 
     if (contributionList) {
         contributionList.replaceChildren();
+    }
 
-        contributionList.textContent =
-            "Loading Pension requests...";
+    if (withdrawalList) {
+        withdrawalList.replaceChildren();
+    }
+
+    memberPensionRequestEnabled = false;
+
+
+    /* =====================================
+       SMALL DISPLAY HELPERS
+    ===================================== */
+
+    function formatPensionDate(value) {
+
+        if (!value) {
+            return "Not available";
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not available";
+        }
+
+        return date.toLocaleString("en-GH", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true
+        });
     }
 
 
+    function addTableCell(row, value, className) {
 
-/* =====================================
-   LOAD PENSION ACCOUNT
-===================================== */
+        const cell = document.createElement("td");
 
-const {
-    data: account,
-    error: accountError
-} = await nexusSupabase
-    .from("nexus_pension_accounts")
-    .select(`
-        id,
-        account_number,
-        currency,
-        balance,
-        status,
-        member_sector,
-        mandatory_scheme_status,
-        classification_verified_at
-    `)
-    .eq("user_id", user.id)
-    .neq("status", "closed")
-    .maybeSingle();
+        cell.textContent =
+            value === null || value === undefined || value === ""
+                ? "—"
+                : String(value);
+
+        if (className) {
+            cell.className = className;
+        }
+
+        row.appendChild(cell);
+
+        return cell;
+    }
 
 
-/* =====================================
-   HANDLE ACCOUNT LOOKUP ERRORS
-===================================== */
+    function showTableMessage(tableBody, message, columnCount) {
 
-if (accountError) {
+        if (!tableBody) return;
 
-    console.error(
-        "Pension account loading error:",
-        accountError
-    );
+        tableBody.replaceChildren();
 
-    // Hide existing account information.
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = columnCount;
+        cell.textContent = message;
+
+        row.appendChild(cell);
+        tableBody.appendChild(row);
+    }
+
+
+    /* =====================================
+       LOAD MAIN PENSION ACCOUNT
+    ===================================== */
+
+    const {
+        data: account,
+        error: accountError
+    } = await nexusSupabase
+        .from("nexus_pension_accounts")
+        .select(`
+            id,
+            account_number,
+            currency,
+            balance,
+            status,
+            member_sector,
+            mandatory_scheme_status,
+            classification_verified_at
+        `)
+        .eq("user_id", user.id)
+        .neq("status", "closed")
+        .maybeSingle();
+
+
+    if (accountError) {
+
+        console.error(
+            "Pension account loading error:",
+            accountError
+        );
+
+        if (pensionAccountContent) {
+            pensionAccountContent.hidden = true;
+        }
+
+        if (openingPanel) {
+            openingPanel.hidden = false;
+        }
+
+        if (openingButton) {
+            openingButton.disabled = true;
+        }
+
+        if (openingMessage) {
+            openingMessage.textContent =
+                "We could not verify your Pension account. Please refresh or contact support.";
+        }
+
+        throw accountError;
+    }
+
+
+    /* =====================================
+       HANDLE ACCOUNT NOT YET OPENED
+    ===================================== */
+
+    if (!account?.id) {
+
+        if (pensionAccountContent) {
+            pensionAccountContent.hidden = true;
+        }
+
+        if (openingPanel) {
+            openingPanel.hidden = false;
+        }
+
+        if (openingButton) {
+            openingButton.disabled = false;
+            openingButton.textContent = "Create Pension Account";
+        }
+
+        if (openingMessage) {
+            openingMessage.textContent =
+                "Open a Pension account to begin using this service.";
+        }
+
+        if (accountNumberElement) {
+            accountNumberElement.textContent = "Not yet created";
+        }
+
+        if (accountStatusElement) {
+            accountStatusElement.textContent = "Not yet created";
+        }
+
+        if (pensionOption) {
+            pensionOption.disabled = false;
+        }
+
+        if (contributionList) {
+            showTableMessage(
+                contributionList,
+                "Open a Pension account to view contributions.",
+                5
+            );
+        }
+
+        if (withdrawalList) {
+            showTableMessage(
+                withdrawalList,
+                "No Pension withdrawal requests available.",
+                4
+            );
+        }
+
+        if (typeof updateDepositDestinationUI === "function") {
+            updateDepositDestinationUI();
+        }
+
+        return {
+            account: null,
+            contributions: [],
+            withdrawals: [],
+            request_enabled: false
+        };
+    }
+
+
+    /* =====================================
+       SHOW EXISTING ACCOUNT
+    ===================================== */
+
     if (pensionAccountContent) {
-        pensionAccountContent.hidden = true;
+        pensionAccountContent.hidden = false;
     }
 
-    // Keep account creation visible but disabled.
     if (openingPanel) {
-        openingPanel.hidden = false;
+        openingPanel.hidden = true;
     }
 
     if (openingButton) {
         openingButton.disabled = true;
-        openingButton.textContent =
-            "Create Pension Account";
-    }
-
-    if (openingMessage) {
-        openingMessage.textContent =
-            "We could not verify your Pension account. Please refresh the page or contact support. Account creation has been temporarily disabled.";
-    }
-
-    throw accountError;
-}
-
-
-/* =====================================
-   CHECK FOR AN EXISTING NON-CLOSED
-   PENSION ACCOUNT
-===================================== */
-
-const pensionAccountExists =
-    Boolean(account && account.id);
-
-
-/* =====================================
-   CONTROL ACCOUNT OPENING PANEL
-===================================== */
-
-if (openingPanel) {
-
-    openingPanel.hidden =
-        pensionAccountExists;
-
-}
-
-if (openingButton) {
-
-    openingButton.disabled =
-        pensionAccountExists;
-
-    openingButton.textContent =
-        "Create Pension Account";
-
-}
-
-
-/* =====================================
-   CONTROL EXISTING ACCOUNT CONTENT
-===================================== */
-
-if (pensionAccountContent) {
-
-    pensionAccountContent.hidden =
-        !pensionAccountExists;
-
-}
-
-
-
-
-    /* =====================================
-       LOAD PENSION CONTRIBUTION REQUESTS
-
-       These are requests only.
-       They are not confirmed payments.
-    ===================================== */
-
-    const {
-        data: requests,
-        error: requestError
-    } = await nexusSupabase
-        .from("nexus_pension_contribution_requests")
-        .select(`
-            id,
-            amount,
-            currency,
-            request_reference,
-            status,
-            created_at,
-            member_note
-        `)
-        .eq("member_user_id", user.id)
-        .order(
-            "created_at",
-            {
-                ascending: false
-            }
-        )
-        .limit(100);
-
-
-    if (requestError) {
-
-        console.error(
-            "Pension contribution request loading error:",
-            requestError
-        );
-
-        throw requestError;
-
-    }
-
-
-    const pensionRequests =
-        requests || [];
-
-
-    /* =====================================
-       VERIFY ACCOUNT CLASSIFICATION
-    ===================================== */
-
-    const accountStatus =
-        String(
-            account?.status || ""
-        ).trim().toLowerCase();
-
-    const memberSector =
-        String(
-            account?.member_sector || ""
-        ).trim().toLowerCase();
-
-    const mandatoryStatus =
-        String(
-            account?.mandatory_scheme_status || ""
-        ).trim().toLowerCase();
-
-
-    const classificationVerified =
-        Boolean(
-            account?.classification_verified_at
-        );
-
-
-    
-/* =====================================
-   LOAD PENSION SUBACCOUNTS
-
-   Only load subaccounts belonging to
-   this member's non-closed account.
-===================================== */
-
-let subaccounts = [];
-
-if (account?.id) {
-
-    const {
-        data: loadedSubaccounts,
-        error: subaccountError
-    } = await nexusSupabase
-        .from("nexus_pension_subaccounts")
-        .select(`
-            id,
-            account_id,
-            user_id,
-            sub_account_type,
-            currency,
-            balance,
-            status,
-            created_at
-        `)
-        .eq("account_id", account.id)
-        .eq("user_id", user.id)
-        .order("created_at", {
-            ascending: true
-        });
-
-    if (subaccountError) {
-
-        console.error(
-            "Pension subaccount loading error:",
-            subaccountError
-        );
-
-        throw subaccountError;
-
-    }
-
-    subaccounts = Array.isArray(loadedSubaccounts)
-        ? loadedSubaccounts
-        : [];
-
-}
-
-
-/* =====================================
-   DETERMINE REQUIRED SUBACCOUNTS
-===================================== */
-
-let expectedSubaccountTypes = [];
-
-if (memberSector === "formal") {
-
-    expectedSubaccountTypes = [
-        "retirement"
-    ];
-
-} else if (memberSector === "informal") {
-
-    expectedSubaccountTypes = [
-        "retirement",
-        "personal_savings"
-    ];
-
-}
-
-
-/* =====================================
-   VERIFY SUBACCOUNT RECORDS
-===================================== */
-
-const validSubaccounts =
-    subaccounts.filter(subaccount => {
-
-        const balance =
-            Number(subaccount.balance);
-
-        return (
-
-            subaccount.account_id === account?.id &&
-
-            subaccount.user_id === user.id &&
-
-            String(subaccount.currency)
-                .toUpperCase() === "GHS" &&
-
-            String(subaccount.status)
-                .toLowerCase() === "active" &&
-
-            Number.isFinite(balance) &&
-
-            balance >= 0
-
-        );
-
-    });
-
-
-const activeSubaccountTypes =
-    validSubaccounts.map(subaccount =>
-
-        String(
-            subaccount.sub_account_type
-        ).toLowerCase()
-
-    );
-
-
-const hasExactExpectedSubaccounts =
-    expectedSubaccountTypes.length > 0 &&
-
-    validSubaccounts.length ===
-        expectedSubaccountTypes.length &&
-
-    expectedSubaccountTypes.every(type =>
-
-        activeSubaccountTypes.includes(type)
-
-    );
-
-
-    
-
-    /* =====================================
-       FINAL PENSION CONTRIBUTION READINESS
-
-       IMPORTANT:
-       The backend requires OPERATIONAL status.
-       ACTIVE alone is not sufficient.
-    ===================================== */
-
-    const pensionReady = Boolean(
-
-        account &&
-
-        accountStatus === "operational" &&
-
-        classificationVerified &&
-
-        ["formal", "informal"].includes(
-            memberSector
-        ) &&
-
-        ["covered", "not_covered"].includes(
-            mandatoryStatus
-        ) &&
-
-        hasExactExpectedSubaccounts
-
-    );
-
-
-    /* =====================================
-       UPDATE GLOBAL REQUEST PERMISSION
-    ===================================== */
-
-    memberPensionRequestEnabled =
-        pensionReady;
-
-
-   
-
-
-/* =====================================
-   PENSION ACCOUNT VISIBILITY
-
-   Visibility is controlled after the
-   Pension account lookup succeeds.
-===================================== */
-
-
-
-
-    /* =====================================
-       KEEP PENSION DESTINATION AVAILABLE
-       FOR STATUS INFORMATION
-    ===================================== */
-
-    if (pensionOption) {
-
-        pensionOption.disabled = false;
-
     }
 
 
     /* =====================================
-       DISPLAY ACCOUNT INFORMATION
+       VALIDATE MAIN ACCOUNT BALANCE
     ===================================== */
 
     const pensionBalance =
-        Number(account?.balance ?? 0);
-
+        Number(account.balance ?? 0);
 
     if (
         !Number.isFinite(pensionBalance) ||
         pensionBalance < 0
     ) {
-
         throw new Error(
             "The Pension account balance is invalid."
         );
-
-    }
-
-
-    if (balanceElement) {
-
-        balanceElement.textContent =
-            formatMoney(pensionBalance);
-
-    }
-
-    if (dashboardBalance) {
-
-        dashboardBalance.textContent =
-            formatMoney(pensionBalance);
-
-    }
-
-    if (accountNumberElement) {
-
-        accountNumberElement.textContent =
-            account?.account_number ||
-            "Not yet created";
-
-    }
-
-    if (accountStatusElement) {
-
-        accountStatusElement.textContent =
-            account
-                ? String(account.status || "Unknown")
-                    .toUpperCase()
-                : "Not yet created";
-
     }
 
 
     /* =====================================
-       DISPLAY MEMBER CLASSIFICATION
+       VERIFY MEMBER CLASSIFICATION
     ===================================== */
 
-    const sectorLabel = {
+    const accountStatus =
+        String(account.status || "")
+            .trim()
+            .toLowerCase();
 
-        formal: "Formal sector",
+    const memberSector =
+        String(account.member_sector || "")
+            .trim()
+            .toLowerCase();
 
-        informal: "Informal sector"
+    const mandatoryStatus =
+        String(account.mandatory_scheme_status || "")
+            .trim()
+            .toLowerCase();
 
-    };
+    const classificationVerified =
+        Boolean(account.classification_verified_at);
+
+    const validClassification =
+        (
+            memberSector === "formal" &&
+            mandatoryStatus === "covered"
+        ) ||
+        (
+            memberSector === "informal" &&
+            mandatoryStatus === "not_covered"
+        );
+
+    const pensionReady = Boolean(
+        accountStatus === "operational" &&
+        classificationVerified &&
+        validClassification
+    );
+
+    memberPensionRequestEnabled = pensionReady;
 
 
-    const mandatoryLabel = {
+    /* =====================================
+       DISPLAY MAIN ACCOUNT INFORMATION
+    ===================================== */
 
-        covered: "Covered",
-
-        not_covered: "Not covered",
-
-        unverified: "Unverified"
-
-    };
-
-
-    if (sectorElement) {
-
-        sectorElement.textContent =
-            account
-                ? (
-                    sectorLabel[memberSector] ||
-                    "Not yet classified"
-                )
-                : "Not yet classified";
-
+    if (balanceElement) {
+        balanceElement.textContent =
+            formatMoney(pensionBalance);
     }
 
+    if (dashboardBalance) {
+        dashboardBalance.textContent =
+            formatMoney(pensionBalance);
+    }
+
+    if (accountNumberElement) {
+        accountNumberElement.textContent =
+            account.account_number || "Not yet assigned";
+    }
+
+    if (accountStatusElement) {
+        accountStatusElement.textContent =
+            accountStatus.toUpperCase();
+    }
+
+    const sectorLabels = {
+        formal: "Formal sector",
+        informal: "Informal sector"
+    };
+
+    const mandatoryLabels = {
+        covered: "Covered",
+        not_covered: "Not covered",
+        unverified: "Unverified"
+    };
+
+    if (sectorElement) {
+        sectorElement.textContent =
+            sectorLabels[memberSector] || "Not yet classified";
+    }
 
     if (classificationElement) {
 
-        if (!account) {
-
-            classificationElement.textContent =
-                "Pension account not yet opened";
-
-        } else if (!classificationVerified) {
+        if (!classificationVerified) {
 
             classificationElement.textContent =
                 "Pending administrator verification";
@@ -2123,726 +1964,376 @@ const hasExactExpectedSubaccounts =
         } else {
 
             classificationElement.textContent =
-                (
-                    sectorLabel[memberSector] ||
-                    "Unknown sector"
-                ) +
+                (sectorLabels[memberSector] || "Unknown sector") +
                 " — Mandatory scheme: " +
-                (
-                    mandatoryLabel[mandatoryStatus] ||
-                    "Unverified"
-                );
+                (mandatoryLabels[mandatoryStatus] || "Unverified");
 
         }
+    }
 
+    if (pensionOption) {
+        pensionOption.disabled = false;
     }
 
 
     /* =====================================
-       DISPLAY SUBACCOUNT INFORMATION
+       LOAD MATURITY SUMMARY
+       MAIN ACCOUNT ONLY
     ===================================== */
 
-    if (subaccountElement) {
+    const {
+        data: maturityResponse,
+        error: maturityError
+    } = await nexusSupabase.rpc(
+        "get_my_nexus_pension_test_maturity_summary"
+    );
 
-        subaccountElement.replaceChildren();
+    if (maturityError) {
 
-        if (!account) {
+        console.error(
+            "Pension maturity summary error:",
+            maturityError
+        );
 
-            subaccountElement.textContent =
-                "Open a Pension account to view your subaccounts.";
+        throw maturityError;
+    }
 
-        } else if (subaccounts.length === 0) {
+    const maturity =
+        maturityResponse?.maturity ||
+        maturityResponse ||
+        {};
 
-            subaccountElement.textContent =
-                "No Pension subaccounts have been configured yet.";
+    const totalContributed =
+        Number(maturity.total_contributed ?? 0);
 
-        } else {
+    const totalWithdrawn =
+        Number(maturity.total_withdrawn ?? 0);
 
-            subaccounts.forEach(subaccount => {
+    const maturedRemaining =
+        Number(maturity.matured_remaining ?? 0);
 
-                const item =
-                    document.createElement("div");
+    const unmaturedRemaining =
+        Number(maturity.unmatured_remaining ?? 0);
 
-                item.className =
-                    "pension-subaccount-item";
+    const maturedContributionCount =
+        Number(maturity.matured_contribution_count ?? 0);
 
+    const unmaturedContributionCount =
+        Number(maturity.unmatured_contribution_count ?? 0);
 
-                const name =
-                    document.createElement("strong");
+    const maturityValues = [
+        totalContributed,
+        totalWithdrawn,
+        maturedRemaining,
+        unmaturedRemaining,
+        maturedContributionCount,
+        unmaturedContributionCount
+    ];
 
-                name.textContent = {
-
-                    retirement: "Retirement",
-
-                    personal_savings: "Personal Savings"
-
-                }[
-                    String(
-                        subaccount.sub_account_type
-                    ).toLowerCase()
-                ] || subaccount.sub_account_type;
-
-
-                const details =
-                    document.createElement("p");
-
-                details.textContent =
-                    formatMoney(
-                        Number(subaccount.balance) || 0
-                    );
-
-
-                const status =
-                    document.createElement("small");
-
-                status.textContent =
-                    String(
-                        subaccount.status || "Unknown"
-                    ).toUpperCase();
-
-
-                item.append(
-                    name,
-                    details,
-                    status
-                );
-
-                subaccountElement.appendChild(item);
-
-            });
-
-        }
-
+    if (
+        maturityValues.some(value =>
+            !Number.isFinite(value) || value < 0
+        )
+    ) {
+        throw new Error(
+            "The Pension maturity information returned invalid values."
+        );
     }
 
 
     /* =====================================
-       CONTRIBUTION SUMMARY
-
-       Requests are not actual contributions.
-       No payment has been received or credited.
+       DISPLAY MATURITY SUMMARY
     ===================================== */
 
     if (contributionTotalElement) {
-
         contributionTotalElement.textContent =
-            "Not enabled";
-
+            formatMoney(totalContributed);
     }
+
+    if (maturedBalanceElement) {
+        maturedBalanceElement.textContent =
+            formatMoney(maturedRemaining);
+    }
+
+    if (unmaturedBalanceElement) {
+        unmaturedBalanceElement.textContent =
+            formatMoney(unmaturedRemaining);
+    }
+
+    if (availableMaturedElement) {
+        availableMaturedElement.textContent =
+            formatMoney(maturedRemaining);
+    }
+
+    if (maturedCountElement) {
+        maturedCountElement.textContent =
+            maturedContributionCount.toLocaleString("en-GH");
+    }
+
+    if (unmaturedCountElement) {
+        unmaturedCountElement.textContent =
+            unmaturedContributionCount.toLocaleString("en-GH");
+    }
+
+
+    /* =====================================
+       LOAD ACTUAL PENSION CONTRIBUTIONS
+       NOT CONTRIBUTION REQUESTS
+    ===================================== */
+
+    const {
+        data: contributionRecords,
+        error: contributionError
+    } = await nexusSupabase
+        .from("nexus_pension_contributions")
+        .select(`
+            id,
+            amount,
+            currency,
+            payment_method,
+            provider_reference,
+            internal_reference,
+            status,
+            processed_at,
+            created_at
+        `)
+        .eq("account_id", account.id)
+        .eq("member_user_id", user.id)
+        .order("created_at", {
+            ascending: false
+        })
+        .limit(100);
+
+
+    if (contributionError) {
+
+        console.error(
+            "Pension contribution history error:",
+            contributionError
+        );
+
+        throw contributionError;
+    }
+
+    const contributions =
+        Array.isArray(contributionRecords)
+            ? contributionRecords
+            : [];
+
+    const postedContributions =
+        contributions.filter(item =>
+            String(item.status || "").toLowerCase() === "posted"
+        );
+
+
+    /* =====================================
+       DISPLAY CONTRIBUTION COUNT
+    ===================================== */
+
+    if (contributionCountElement) {
+        contributionCountElement.textContent =
+            postedContributions.length.toLocaleString("en-GH");
+    }
+
+    const historyTotalElement =
+        getElement("pensionHistoryTotal");
+
+    if (historyTotalElement) {
+        historyTotalElement.textContent =
+            postedContributions.length.toLocaleString("en-GH");
+    }
+
+
+    /* =====================================
+       DISPLAY LAST SUCCESSFUL CONTRIBUTION
+    ===================================== */
 
     if (lastContributionElement) {
 
+        const latestContribution =
+            postedContributions[0];
+
         lastContributionElement.textContent =
-            "No payment received";
-
-    }
-
-    if (contributionCountElement) {
-
-        contributionCountElement.textContent =
-            pensionRequests.length.toLocaleString(
-                "en-GH"
-            );
-
+            latestContribution
+                ? formatPensionDate(
+                    latestContribution.processed_at ||
+                    latestContribution.created_at
+                )
+                : "No successful contribution yet";
     }
 
 
-    
     /* =====================================
-       DISPLAY CONTRIBUTION REQUEST HISTORY
-       PROFESSIONAL CARD LAYOUT
-       SIMULATION ONLY
+       DISPLAY CONTRIBUTION HISTORY
+       TABLE: 5 COLUMNS
     ===================================== */
 
     if (contributionList) {
 
         contributionList.replaceChildren();
 
-        /* UPDATE TOTAL REQUEST COUNT */
+        if (postedContributions.length === 0) {
 
-        const historyTotalElement =
-            getElement("pensionHistoryTotal");
-
-        if (historyTotalElement) {
-
-            historyTotalElement.textContent =
-                pensionRequests.length.toLocaleString("en-GH");
-
-        }
-
-
-        /* EMPTY HISTORY STATE */
-
-        if (pensionRequests.length === 0) {
-
-            const emptyState =
-                document.createElement("div");
-
-            emptyState.className =
-                "nwp-pension-history-empty";
-
-            const emptyIcon =
-                document.createElement("div");
-
-            emptyIcon.className =
-                "nwp-pension-history-empty-icon";
-
-            emptyIcon.setAttribute("aria-hidden", "true");
-            emptyIcon.textContent = "📄";
-
-            const emptyHeading =
-                document.createElement("h4");
-
-            emptyHeading.textContent =
-                "No contribution requests yet";
-
-            const emptyDescription =
-                document.createElement("p");
-
-            emptyDescription.textContent =
-                account
-                    ? "Your submitted Pension contribution requests will appear here."
-                    : "Open your Pension account before submitting a contribution request.";
-
-            emptyState.append(
-                emptyIcon,
-                emptyHeading,
-                emptyDescription
+            showTableMessage(
+                contributionList,
+                "No successful Pension contributions yet.",
+                5
             );
-
-            contributionList.appendChild(emptyState);
 
         } else {
 
-            /* STATUS LABELS */
+            postedContributions.forEach(contribution => {
 
-            const statusLabels = {
+                const row = document.createElement("tr");
 
-                pending: "Pending",
+                const reference =
+                    contribution.provider_reference ||
+                    contribution.internal_reference ||
+                    "Reference unavailable";
 
-                submitted: "Submitted",
+                const method =
+                    String(contribution.payment_method || "Paystack")
+                        .replace(/[_-]+/g, " ")
+                        .replace(/\b\w/g, character =>
+                            character.toUpperCase()
+                        );
 
-                under_review: "Under Review",
-
-                accepted_for_future_processing:
-                    "Accepted for Future Processing",
-
-                rejected: "Rejected"
-
-            };
-
-
-            pensionRequests.forEach(request => {
-
-                /* NORMALIZE STATUS */
-
-                const cleanStatus = String(
-                    request.status || "pending"
-                )
-                    .trim()
-                    .toLowerCase();
-
-                const safeStatusClass = cleanStatus.replace(
-                    /[^a-z0-9_-]/g,
-                    ""
+                addTableCell(
+                    row,
+                    formatPensionDate(
+                        contribution.processed_at ||
+                        contribution.created_at
+                    )
                 );
 
+                addTableCell(
+                    row,
+                    formatMoney(Number(contribution.amount) || 0)
+                );
+
+                addTableCell(row, method);
+
+                addTableCell(row, reference);
+
+                addTableCell(row, "Posted");
+
+                contributionList.appendChild(row);
+            });
+        }
+    }
+
+
+    /* =====================================
+       LOAD MAIN PENSION WITHDRAWAL REQUESTS
+       SUBACCOUNT_ID IS NOT USED
+    ===================================== */
+
+    const {
+        data: withdrawalRecords,
+        error: withdrawalError
+    } = await nexusSupabase
+        .from("nexus_pension_benefit_requests")
+        .select(`
+            id,
+            request_type,
+            requested_amount,
+            currency,
+            reason,
+            status,
+            eligibility_review,
+            created_at,
+            reviewed_at,
+            review_notes
+        `)
+        .eq("account_id", account.id)
+        .eq("user_id", user.id)
+        .eq("request_type", "pension_account_withdrawal")
+        .order("created_at", {
+            ascending: false
+        })
+        .limit(100);
+
+
+    if (withdrawalError) {
+
+        console.error(
+            "Pension withdrawal history error:",
+            withdrawalError
+        );
+
+        throw withdrawalError;
+    }
+
+    const withdrawals =
+        Array.isArray(withdrawalRecords)
+            ? withdrawalRecords
+            : [];
+
+
+    /* =====================================
+       DISPLAY WITHDRAWAL HISTORY
+       TABLE: 4 COLUMNS
+    ===================================== */
+
+    if (withdrawalList) {
+
+        withdrawalList.replaceChildren();
+
+        if (withdrawals.length === 0) {
+
+            showTableMessage(
+                withdrawalList,
+                "No Pension withdrawal requests yet.",
+                4
+            );
+
+        } else {
+
+            withdrawals.forEach(request => {
+
+                const row = document.createElement("tr");
+
+                const cleanStatus =
+                    String(request.status || "submitted")
+                        .trim()
+                        .toLowerCase();
+
                 const statusLabel =
-                    statusLabels[cleanStatus] ||
                     cleanStatus
                         .replace(/[_-]+/g, " ")
                         .replace(/\b\w/g, character =>
                             character.toUpperCase()
                         );
 
-
-                /* REQUEST CARD */
-
-                const card =
-                    document.createElement("article");
-
-                card.className =
-                    "nwp-pension-request-card";
-
-
-                /* CARD HEADER */
-
-                const cardHeader =
-                    document.createElement("div");
-
-                cardHeader.className =
-                    "nwp-pension-request-header";
-
-
-                const referenceArea =
-                    document.createElement("div");
-
-                referenceArea.className =
-                    "nwp-pension-request-reference-area";
-
-
-                const referenceLabel =
-                    document.createElement("span");
-
-                referenceLabel.className =
-                    "nwp-pension-request-reference-label";
-
-                referenceLabel.textContent =
-                    "REQUEST REFERENCE";
-
-
-                const reference =
-                    document.createElement("strong");
-
-                reference.className =
-                    "nwp-pension-request-reference";
-
-                reference.textContent =
-                    request.request_reference ||
-                    request.id ||
-                    "Reference unavailable";
-
-
-                referenceArea.append(
-                    referenceLabel,
-                    reference
+                addTableCell(
+                    row,
+                    formatPensionDate(request.created_at)
                 );
 
-
-                /* STATUS BADGE */
-
-                const statusBadge =
-                    document.createElement("span");
-
-                statusBadge.className =
-                    "nwp-pension-request-status status-" +
-                    safeStatusClass;
-
-                statusBadge.textContent =
-                    statusLabel;
-
-                cardHeader.append(
-                    referenceArea,
-                    statusBadge
+                addTableCell(
+                    row,
+                    formatMoney(Number(request.requested_amount) || 0)
                 );
 
+                addTableCell(row, statusLabel);
 
-                /* AMOUNT */
-
-                const amountArea =
-                    document.createElement("div");
-
-                amountArea.className =
-                    "nwp-pension-request-amount-area";
-
-
-                const amountLabel =
-                    document.createElement("span");
-
-                amountLabel.textContent =
-                    "Requested Amount";
-
-
-                const amount =
-                    document.createElement("strong");
-
-                amount.className =
-                    "nwp-pension-request-amount";
-
-                amount.textContent =
-                    formatMoney(
-                        Number(request.amount) || 0
-                    );
-
-
-                amountArea.append(
-                    amountLabel,
-                    amount
+                addTableCell(
+                    row,
+                    request.reason || "No reason provided"
                 );
 
-
-                /* REQUEST DETAILS */
-
-                const details =
-                    document.createElement("div");
-
-                details.className =
-                    "nwp-pension-request-details";
-
-
-                const destinationItem =
-                    document.createElement("div");
-
-                destinationItem.className =
-                    "nwp-pension-request-detail";
-
-
-                const destinationLabel =
-                    document.createElement("span");
-
-                destinationLabel.textContent =
-                    "Destination";
-
-
-                const destinationValue =
-                    document.createElement("strong");
-
-                destinationValue.textContent =
-                    "NEXUS Pension Account";
-
-
-                destinationItem.append(
-                    destinationLabel,
-                    destinationValue
-                );
-
-
-                const dateItem =
-                    document.createElement("div");
-
-                dateItem.className =
-                    "nwp-pension-request-detail";
-
-
-                const dateLabel =
-                    document.createElement("span");
-
-                dateLabel.textContent =
-                    "Date Submitted";
-
-
-                const dateValue =
-                    document.createElement("strong");
-
-                const createdAt =
-                    new Date(request.created_at);
-
-                dateValue.textContent =
-                    Number.isNaN(createdAt.getTime())
-                        ? "Date unavailable"
-                        : createdAt.toLocaleString(
-                            "en-GH",
-                            {
-                                day: "numeric",
-                                month: "short",
-                                year: "numeric",
-                                hour: "numeric",
-                                minute: "2-digit",
-                                hour12: true
-                            }
-                        );
-
-
-                dateItem.append(
-                    dateLabel,
-                    dateValue
-                );
-
-
-                details.append(
-                    destinationItem,
-                    dateItem
-                );
-
-
-                /* REQUEST PROGRESS */
-
-                const progress =
-                    document.createElement("div");
-
-                progress.className =
-                    "nwp-pension-request-progress";
-
-
-                const progressHeading =
-                    document.createElement("h4");
-
-                progressHeading.textContent =
-                    "Request Progress";
-
-
-                const timeline =
-                    document.createElement("div");
-
-                timeline.className =
-                    "nwp-pension-request-timeline";
-
-
-                const isUnderReview =
-                    cleanStatus === "under_review";
-
-                const isAccepted =
-                    cleanStatus ===
-                    "accepted_for_future_processing";
-
-                const isRejected =
-                    cleanStatus === "rejected";
-
-                const isReviewed =
-                    isAccepted || isRejected;
-
-
-                /* FIRST TIMELINE STEP */
-
-                const submittedStep =
-                    document.createElement("div");
-
-                submittedStep.className =
-                    "nwp-pension-timeline-step completed";
-
-
-                const submittedMarker =
-                    document.createElement("span");
-
-                submittedMarker.className =
-                    "nwp-pension-timeline-marker";
-
-                submittedMarker.textContent = "✓";
-
-
-                const submittedText =
-                    document.createElement("div");
-
-                submittedText.className =
-                    "nwp-pension-timeline-text";
-
-
-                const submittedTitle =
-                    document.createElement("strong");
-
-                submittedTitle.textContent =
-                    "Request submitted";
-
-
-                const submittedDescription =
-                    document.createElement("small");
-
-                submittedDescription.textContent =
-                    "Your contribution request was recorded.";
-
-
-                submittedText.append(
-                    submittedTitle,
-                    submittedDescription
-                );
-
-                submittedStep.append(
-                    submittedMarker,
-                    submittedText
-                );
-
-
-                /* SECOND TIMELINE STEP */
-
-                const reviewStep =
-                    document.createElement("div");
-
-                reviewStep.className =
-                    "nwp-pension-timeline-step";
-
-
-                const reviewMarker =
-                    document.createElement("span");
-
-                reviewMarker.className =
-                    "nwp-pension-timeline-marker";
-
-
-                const reviewText =
-                    document.createElement("div");
-
-                reviewText.className =
-                    "nwp-pension-timeline-text";
-
-
-                const reviewTitle =
-                    document.createElement("strong");
-
-                const reviewDescription =
-                    document.createElement("small");
-
-
-                if (isAccepted) {
-
-                    reviewStep.classList.add("completed");
-
-                    reviewMarker.textContent = "✓";
-
-                    reviewTitle.textContent =
-                        "Accepted for future processing";
-
-                    reviewDescription.textContent =
-                        "This request has been accepted for future processing only. No payment has been received.";
-
-                } else if (isRejected) {
-
-                    reviewStep.classList.add("rejected");
-
-                    reviewMarker.textContent = "!";
-
-                    reviewTitle.textContent =
-                        "Request rejected";
-
-                    reviewDescription.textContent =
-                        "The administrator recorded a rejection decision.";
-
-                } else if (isUnderReview) {
-
-                    reviewStep.classList.add("in-progress");
-
-                    reviewMarker.textContent = "…";
-
-                    reviewTitle.textContent =
-                        "Under administrator review";
-
-                    reviewDescription.textContent =
-                        "Your request is currently being reviewed.";
-
-                } else {
-
-                    reviewMarker.textContent = "2";
-
-                    reviewTitle.textContent =
-                        "Administrator review";
-
-                    reviewDescription.textContent =
-                        "Your request is awaiting an administrator decision.";
-
-                }
-
-
-                reviewText.append(
-                    reviewTitle,
-                    reviewDescription
-                );
-
-                reviewStep.append(
-                    reviewMarker,
-                    reviewText
-                );
-
-
-                timeline.append(
-                    submittedStep,
-                    reviewStep
-                );
-
-                progress.append(
-                    progressHeading,
-                    timeline
-                );
-
-
-                /* OPTIONAL MEMBER NOTE */
-
-                let noteArea = null;
-
-                if (
-                    typeof request.member_note === "string" &&
-                    request.member_note.trim()
-                ) {
-
-                    noteArea =
-                        document.createElement("div");
-
-                    noteArea.className =
-                        "nwp-pension-request-note";
-
-
-                    const noteLabel =
-                        document.createElement("strong");
-
-                    noteLabel.textContent =
-                        "Your Note";
-
-
-                    const noteText =
-                        document.createElement("p");
-
-                    noteText.textContent =
-                        request.member_note.trim();
-
-
-                    noteArea.append(
-                        noteLabel,
-                        noteText
-                    );
-
-                }
-
-
-                /* SIMULATION-ONLY NOTICE */
-
-                const simulationNotice =
-                    document.createElement("div");
-
-                simulationNotice.className =
-                    "nwp-pension-request-simulation";
-
-
-                const simulationIcon =
-                    document.createElement("span");
-
-                simulationIcon.className =
-                    "nwp-pension-request-simulation-icon";
-
-                simulationIcon.setAttribute(
-                    "aria-hidden",
-                    "true"
-                );
-
-                simulationIcon.textContent = "ⓘ";
-
-
-                const simulationText =
-                    document.createElement("p");
-
-                simulationText.textContent =
-                    "Simulation request only — no payment received, no wallet deduction and no Pension balance credited.";
-
-
-                simulationNotice.append(
-                    simulationIcon,
-                    simulationText
-                );
-
-
-                /* ASSEMBLE REQUEST CARD */
-
-                card.append(
-                    cardHeader,
-                    amountArea,
-                    details,
-                    progress
-                );
-
-                if (noteArea) {
-                    card.appendChild(noteArea);
-                }
-
-                card.appendChild(simulationNotice);
-
-                contributionList.appendChild(card);
-
+                withdrawalList.appendChild(row);
             });
-
         }
-
     }
-
 
 
     /* =====================================
        UPDATE DEPOSIT DESTINATION DISPLAY
     ===================================== */
 
-    if (
-        typeof updateDepositDestinationUI ===
-        "function"
-    ) {
-
+    if (typeof updateDepositDestinationUI === "function") {
         updateDepositDestinationUI();
-
     }
 
 
@@ -2851,18 +2342,16 @@ const hasExactExpectedSubaccounts =
     ===================================== */
 
     return {
-
         account,
-
-        subaccounts,
-
-        requests: pensionRequests,
-
+        contributions,
+        withdrawals,
+        maturity,
         request_enabled: pensionReady
-
     };
 
 }
+
+
 
 
 
