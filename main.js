@@ -3952,9 +3952,10 @@ function initializeWalletActionTabs() {
 initializeWalletActionTabs();
 
 
+
 /* =========================================
    27. MEMBER DEPOSIT PROCESSING
-   SAVINGS PAYSTACK + PENSION REQUEST ONLY
+   SAVINGS + PENSION PAYSTACK TEST
 ========================================= */
 
 const depositForm = getElement("depositForm");
@@ -3963,7 +3964,6 @@ const depositPaymentDetails = getElement("depositPaymentDetails");
 const depositPensionDetails = getElement("depositPensionDetails");
 const depositDestinationNotice = getElement("depositDestinationNotice");
 const depositSubmitButton = getElement("depositSubmitButton");
-
 
 
 /* =========================================
@@ -3996,12 +3996,12 @@ function updateDepositDestinationUI() {
             if (!memberPensionRequestEnabled) {
 
                 depositDestinationNotice.textContent =
-                    "Pension contribution requests are currently unavailable. Open a Pension account and wait for administrator activation and classification before submitting a request. No payment will be collected.";
+                    "Pension deposits are currently unavailable. Your account must be operational and your classification verified before making a contribution.";
 
             } else {
 
                 depositDestinationNotice.textContent =
-                    "Pension contribution requests are submitted for administrator review. No payment will be collected, no wallet will be debited and your Pension balance will not be credited.";
+                    "Pension contributions use the Paystack test-payment process. After successful server-side payment verification, the full contribution is credited to your main Pension balance. Each contribution matures after one year.";
 
             }
 
@@ -4017,7 +4017,7 @@ function updateDepositDestinationUI() {
 
         depositSubmitButton.textContent =
             destination === "pension"
-                ? "Submit Pension Request"
+                ? "Continue to Pension Payment"
                 : destination === "savings"
                     ? "Continue to Deposit"
                     : "Continue";
@@ -4042,11 +4042,9 @@ if (depositDestination) {
 }
 
 
-
-
 /* =========================================
    27B. FORM SUBMISSION
-   SAVINGS PAYSTACK + PENSION SIMULATION
+   SAVINGS AND PENSION PAYMENT INITIALIZATION
 ========================================= */
 
 if (depositForm) {
@@ -4128,8 +4126,8 @@ if (depositForm) {
 
 
                 /* =====================================
-                   PENSION CONTRIBUTION REQUEST
-                   SIMULATION ONLY
+                   PENSION PAYSTACK TEST DEPOSIT
+                   SERVER-SIDE VERIFICATION REQUIRED
                 ===================================== */
 
                 if (destination === "pension") {
@@ -4137,67 +4135,104 @@ if (depositForm) {
                     if (!memberPensionRequestEnabled) {
 
                         throw new Error(
-                            "Your Pension account is not yet operational. Open your Pension account and wait for administrator activation and classification before submitting a contribution request. No payment has been collected."
+                            "Your Pension account is not yet operational or your classification has not been verified."
+                        );
+                    }
+
+                    const selectedMethod =
+                        getElement("pensionDepositMethod")?.value;
+
+                    const phone =
+                        getElement("pensionDepositPhone")
+                            ?.value.trim();
+
+                    const pensionMethodMap = {
+
+                        mtn_momo: "mtn",
+
+                        telecel_cash: "vod",
+
+                        at_money: "atl"
+
+                    };
+
+                    const method =
+                        pensionMethodMap[selectedMethod];
+
+
+                    if (!method) {
+
+                        throw new Error(
+                            "Please select a valid Pension mobile money network."
+                        );
+                    }
+
+                    if (!/^0\d{9}$/.test(phone)) {
+
+                        throw new Error(
+                            "Enter a valid 10-digit Ghana mobile money number."
                         );
                     }
 
                     if (submitButton) {
 
                         submitButton.textContent =
-                            "Submitting Pension Request...";
+                            "Connecting to Paystack...";
                     }
-
-                    const pensionNote =
-                        getElement("depositPensionNote")
-                            ?.value.trim() || null;
 
 
                     const {
                         data,
                         error
-                    } = await nexusSupabase.rpc(
-                        "submit_nexus_pension_contribution_request",
+                    } = await nexusSupabase.functions.invoke(
+                        "nexus-pension-deposit",
                         {
-                            p_amount: amount,
-                            p_member_note: pensionNote
+                            body: {
+                                amount,
+                                method,
+                                phone
+                            }
                         }
                     );
 
+
                     if (error) {
-                        throw error;
+
+                        throw new Error(
+                            error.message ||
+                            "Unable to initialize your Pension payment."
+                        );
                     }
 
                     if (
                         !data ||
-                        data.success !== true
+                        data.success !== true ||
+                        !data.authorization_url
                     ) {
 
                         throw new Error(
                             data?.message ||
-                            "Your Pension request could not be confirmed."
+                            "Paystack did not return a Pension payment link."
                         );
                     }
 
 
-                    /* REFRESH PENSION INFORMATION */
-
-                    depositForm.reset();
-
-                    updateDepositDestinationUI();
-
-                    if (
-                        typeof loadMemberPension === "function"
-                    ) {
-
-                        await loadMemberPension(
-                            authData.user
-                        );
-                    }
+                    console.log(
+                        "Pension test deposit initialized:",
+                        data.reference
+                    );
 
 
-                    showMessage(
-                        data.message ||
-                        "Your Pension contribution request has been submitted for administrator review. No payment was collected, no wallet was debited and your Pension balance was not credited."
+                    /*
+                       Do not credit the Pension balance here.
+
+                       The verified Paystack webhook is responsible
+                       for posting the contribution to the main
+                       Pension account after successful verification.
+                    */
+
+                    window.location.assign(
+                        data.authorization_url
                     );
 
                     return;
@@ -4300,13 +4335,13 @@ if (depositForm) {
             } catch (error) {
 
                 console.error(
-                    "Deposit or Pension request error:",
+                    "Deposit processing error:",
                     error
                 );
 
                 showMessage(
                     error.message ||
-                    "Unable to complete your request. Please try again."
+                    "Unable to complete your deposit. Please try again."
                 );
 
             } finally {
@@ -4322,6 +4357,7 @@ if (depositForm) {
         }
     );
 }
+
 
 
 
@@ -4503,6 +4539,170 @@ if (withdrawalForm) {
         }
 
     });
+}
+
+
+/* =========================================
+   28A. MEMBER PENSION WITHDRAWAL REQUEST
+   MAIN PENSION ACCOUNT — SIMULATION ONLY
+========================================= */
+
+const pensionWithdrawalForm = getElement(
+    "pensionWithdrawalForm"
+);
+
+if (
+    pensionWithdrawalForm &&
+    pensionWithdrawalForm.dataset.initialized !== "true"
+) {
+
+    pensionWithdrawalForm.dataset.initialized = "true";
+
+    pensionWithdrawalForm.addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const amount = Number(
+                getElement("pensionWithdrawalAmount")?.value
+            );
+
+            const reason =
+                getElement("pensionWithdrawalReason")
+                    ?.value.trim() || null;
+
+            const messageElement = getElement(
+                "pensionWithdrawalMessage"
+            );
+
+            const submitButton = getElement(
+                "pensionWithdrawalSubmitButton"
+            );
+
+            if (
+                !Number.isFinite(amount) ||
+                amount <= 0
+            ) {
+
+                showMessage(
+                    "Please enter a valid Pension withdrawal amount."
+                );
+
+                return;
+            }
+
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Submitting Request...";
+            }
+
+            if (messageElement) {
+                messageElement.textContent = "";
+            }
+
+            try {
+
+                const {
+                    data: authData,
+                    error: authError
+                } = await nexusSupabase.auth.getUser();
+
+                if (authError) throw authError;
+
+                if (!authData.user) {
+                    throw new Error(
+                        "Your session has expired. Please log in again."
+                    );
+                }
+
+                /*
+                 * The pension withdrawal RPC uses the
+                 * main pension account. No subaccount is used.
+                 *
+                 * The old p_sub_account_id argument remains
+                 * for frontend compatibility and must be NULL.
+                 */
+
+                const {
+                    data,
+                    error
+                } = await nexusSupabase.rpc(
+                    "submit_nexus_pension_test_withdrawal_request",
+                    {
+                        p_sub_account_id: null,
+                        p_requested_amount: amount,
+                        p_reason: reason
+                    }
+                );
+
+                if (error) throw error;
+
+                if (!data || data.success !== true) {
+                    throw new Error(
+                        data?.message ||
+                        "Your Pension withdrawal request could not be submitted."
+                    );
+                }
+
+                pensionWithdrawalForm.reset();
+
+                /*
+                 * Refresh the member's Pension information.
+                 */
+
+                await loadMemberPension(authData.user);
+
+                if (messageElement) {
+                    messageElement.textContent =
+                        data.message ||
+                        "Your Pension withdrawal request was submitted successfully.";
+                }
+
+                showMessage(
+                    "Pension withdrawal request submitted successfully!\n\n" +
+                    "Amount: " + formatMoney(amount) + "\n" +
+                    "Status: Submitted for administrator review\n\n" +
+                    "This is a simulation-only request. " +
+                    "No money has been transferred or deducted."
+                );
+
+                console.log(
+                    "Pension withdrawal request submitted:",
+                    data
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "PENSION WITHDRAWAL REQUEST ERROR:",
+                    error
+                );
+
+                if (messageElement) {
+                    messageElement.textContent =
+                        error.message ||
+                        "Unable to submit your Pension withdrawal request.";
+                }
+
+                showMessage(
+                    error.message ||
+                    "Unable to submit your Pension withdrawal request. Please try again."
+                );
+
+            } finally {
+
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent =
+                        "Submit Pension Withdrawal Request";
+                }
+
+            }
+
+        }
+    );
+
 }
 
 
