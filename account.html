@@ -1674,495 +1674,393 @@
             </section>
 
 
-            <!-- =========================================
-                 NEXUS PENSION ACCOUNT
-            ========================================== -->
+            
+<!-- =========================================
+     NEXUS PENSION ACCOUNT
+     SINGLE BALANCE MODEL
+========================================== -->
 
-            <section
-                id="memberPension"
-                class="dashboard-panel pension-dashboard-panel"
-            >
+<section
+    id="memberPension"
+    class="dashboard-panel pension-dashboard-panel"
+>
 
-                <div class="mobile-page-heading">
+    <div class="mobile-page-heading">
+        <button
+            type="button"
+            class="mobile-back-button"
+            onclick="showMobileDashboardScreen('home')"
+            aria-label="Back to dashboard"
+        >
+            &#8592;
+        </button>
+        <h2>My Pension</h2>
+    </div>
 
-                    <button
-                        type="button"
-                        class="mobile-back-button"
-                        onclick="showMobileDashboardScreen('home')"
-                        aria-label="Back to dashboard"
-                    >
-                        &#8592;
-                    </button>
+    <div class="pension-page-heading">
+        <div class="pension-heading-icon">🏛️</div>
+        <div>
+            <span class="nwp-pension-eyebrow">NEXUS WEALTH PARTNERS</span>
+            <h3 class="desktop-page-heading">My Pension Account</h3>
+            <p>Manage your separate Pension balance, contributions, maturity and withdrawal requests.</p>
+        </div>
+    </div>
 
-                    <h2>My Pension</h2>
+    <!-- CREATE PENSION ACCOUNT -->
 
-                </div>
+    <div
+        id="pensionAccountOpeningPanel"
+        class="dashboard-panel pension-information-card"
+    >
+        <h3>Create Your Pension Account</h3>
+        <p>Your Pension account is linked to your existing NEXUS member account. You do not need another registration or login.</p>
+        <p>Creating this account does not initiate a payment or transfer money from your Savings wallet.</p>
 
-                <div class="pension-page-heading">
+        <button type="button" id="openPensionAccountButton">
+            Create Pension Account
+        </button>
 
-                    <div class="pension-heading-icon">🏛️</div>
+        <p id="pensionAccountOpeningMessage" role="status" aria-live="polite"></p>
+    </div>
 
+    <!-- EXISTING PENSION ACCOUNT -->
+
+    <div id="pensionAccountContent" hidden>
+
+        <!-- MAIN BALANCE -->
+
+        <div class="dashboard-cards pension-summary-grid">
+
+            <article class="dashboard-card balance-card">
+                <span class="card-icon">🏛️</span>
+                <p>My Pension Balance</p>
+                <h3 id="pensionAccountBalance">GH₵0.00</h3>
+                <small>Your single, separate Pension account balance</small>
+            </article>
+
+            <article class="dashboard-card">
+                <span class="card-icon">📥</span>
+                <p>Total Contributions</p>
+                <h3 id="pensionTotalContributions">GH₵0.00</h3>
+                <small>Confirmed Pension contributions</small>
+            </article>
+
+            <article class="dashboard-card">
+                <span class="card-icon">📅</span>
+                <p>Matured Balance</p>
+                <h3 id="pensionMaturedBalance">GH₵0.00</h3>
+                <small>Contributions that have completed one year</small>
+            </article>
+
+            <article class="dashboard-card">
+                <span class="card-icon">⏳</span>
+                <p>Unmatured Balance</p>
+                <h3 id="pensionUnmaturedBalance">GH₵0.00</h3>
+                <small>Contributions still within their one-year period</small>
+            </article>
+
+        </div>
+
+        <!-- ACCOUNT INFORMATION -->
+
+        <div class="dashboard-content-grid">
+
+            <section class="dashboard-panel pension-information-card">
+
+                <div class="panel-heading">
                     <div>
-                        <span class="nwp-pension-eyebrow">
-                            NEXUS WEALTH PARTNERS
-                        </span>
-
-                        <h3 class="desktop-page-heading">
-                            My Pension Account
-                        </h3>
-
-                        <p>
-                            Monitor your separate Pension account, account
-                            classification and contribution activity.
-                        </p>
+                        <h3>Account Information</h3>
+                        <p>Your registered Pension account details.</p>
                     </div>
-
+                    <span class="card-icon">📋</span>
                 </div>
 
-
-                <!-- CREATE PENSION ACCOUNT -->
-
-                <div
-                    id="pensionAccountOpeningPanel"
-                    class="dashboard-panel pension-information-card"
-                >
-
-                    <h3>Create Your Pension Account</h3>
-
-                    <p>
-                        You can create your NEXUS Pension account using your
-                        existing NEXUS member account. You do not need another
-                        registration or login.
-                    </p>
-
-                    <p>
-                        Your Pension account will be linked to your existing
-                        member identity. Once created, it will await
-                        administrator review and activation.
-                    </p>
-
-                    <p>
-                        Creating this account does not initiate a payment,
-                        deduct money from your Savings wallet or transfer funds.
-                    </p>
-
-                    <button type="button" id="openPensionAccountButton">
-                        Create Pension Account
-                    </button>
-
-                    <p
-                        id="pensionAccountOpeningMessage"
-                        role="status"
-                        aria-live="polite"
-                    ></p>
-
+                <div class="information-item">
+                    <span>Account Type</span>
+                    <strong>Single Pension Account</strong>
                 </div>
 
-
-                <!-- EXISTING PENSION ACCOUNT CONTENT -->
-
-                <div id="pensionAccountContent" hidden>
-
-                    <div class="dashboard-cards pension-summary-grid">
-
-                        <article class="dashboard-card balance-card">
-                            <span class="card-icon">🏛️</span>
-                            <p>Total Pension Balance</p>
-                            <h3>GH₵0.00</h3>
-                            <small>Your separate Pension account balance</small>
-                        </article>
-
-                        <article class="dashboard-card">
-                            <span class="card-icon">📥</span>
-                            <p>Total Contributions</p>
-                            <h3 id="pensionTotalContributions">Not enabled</h3>
-                            <small>Confirmed simulated contributions</small>
-                        </article>
-
-                        <article class="dashboard-card">
-                            <span class="card-icon">📄</span>
-                            <p>Contribution Requests</p>
-                            <h3 id="pensionContributionCount">0</h3>
-                            <small>Requests submitted for review</small>
-                        </article>
-
-                    </div>
-
-
-                    <!-- PENSION ACCOUNT INFORMATION -->
-
-                    <div class="dashboard-content-grid">
-
-                        <section class="dashboard-panel pension-information-card">
-
-                            <div class="panel-heading">
-                                <div>
-                                    <h3>Account Information</h3>
-                                    <p>Your registered Pension account details.</p>
-                                </div>
-
-                                <span class="card-icon">📋</span>
-                            </div>
-
-                            <div class="information-item">
-                                <span>Account Type</span>
-                                <strong>Separate Pension Account</strong>
-                            </div>
-
-                            <div class="information-item">
-                                <span>Account Number</span>
-                                <strong id="pensionAccountNumber">Not yet created</strong>
-                            </div>
-
-                            <div class="information-item">
-                                <span>Account Status</span>
-                                <strong id="pensionAccountStatus">Not yet created</strong>
-                            </div>
-
-                            <div class="information-item">
-                                <span>Member Sector</span>
-                                <strong id="pensionMemberSector">Not verified</strong>
-                            </div>
-
-                            <div class="information-item">
-                                <span>Scheme Classification</span>
-                                <strong id="pensionClassification">Not verified</strong>
-                            </div>
-
-                            <div class="information-item">
-                                <span>Pension Subaccounts</span>
-                                <strong id="pensionSubaccountSummary">
-                                    Awaiting classification
-                                </strong>
-                            </div>
-
-                        </section>
-
-
-                        <section class="dashboard-panel pension-information-card">
-
-                            <div class="panel-heading">
-                                <div>
-                                    <h3>Contribution Overview</h3>
-                                    <p>
-                                        A summary of your Pension contribution activity.
-                                    </p>
-                                </div>
-
-                                <span class="card-icon">📊</span>
-                            </div>
-
-                            <div class="information-item">
-                                <span>Confirmed Contributions</span>
-                                <strong>Not enabled</strong>
-                            </div>
-
-                            <div class="information-item">
-                                <span>Last Contribution Request</span>
-                                <strong id="pensionLastContribution">Not available</strong>
-                            </div>
-
-                            <div class="information-item">
-                                <span>Total Requests</span>
-                                <strong>0</strong>
-                            </div>
-
-                            <div class="information-item">
-                                <span>Processing Mode</span>
-                                <strong>Simulation Only</strong>
-                            </div>
-
-                        </section>
-
-                    </div>
-
-
-                    <!-- PENSION SUBACCOUNTS -->
-
-                    <section class="dashboard-panel pension-information-card">
-
-                        <div class="panel-heading">
-                            <div>
-                                <h3>My Pension Subaccounts</h3>
-                                <p>
-                                    Your Pension savings will be organised
-                                    according to your verified classification.
-                                </p>
-                            </div>
-
-                            <span class="card-icon">💼</span>
-                        </div>
-
-                        <div class="dashboard-cards">
-
-                            <article class="dashboard-card">
-                                <span class="card-icon">🏛️</span>
-                                <p>Retirement Savings</p>
-                                <h3>GH₵0.00</h3>
-
-                                <small>
-                                    Subaccount balance will appear after
-                                    administrator configuration.
-                                </small>
-
-                                <p>
-                                    <strong>Configuration:</strong>
-                                    Awaiting verification
-                                </p>
-                            </article>
-
-                            <article class="dashboard-card">
-                                <span class="card-icon">💰</span>
-                                <p>Personal Savings</p>
-                                <h3>GH₵0.00</h3>
-
-                                <small>
-                                    This subaccount will be created only
-                                    if required by the verified allocation rule.
-                                </small>
-
-                                <p>
-                                    <strong>Configuration:</strong>
-                                    Awaiting verification
-                                </p>
-                            </article>
-
-                        </div>
-
-                        <div
-                            class="nexus-pension-notice nexus-pension-notice--warning"
-                            role="note"
-                        >
-
-                            <div
-                                class="nexus-pension-notice__icon"
-                                aria-hidden="true"
-                            >
-                                &#9432;
-                            </div>
-
-                            <div class="nexus-pension-notice__content">
-                                <h4 class="nexus-pension-notice__title">
-                                    Classification Required
-                                </h4>
-
-                                <p class="nexus-pension-notice__text">
-                                    Your Pension account has been activated,
-                                    but your member classification has not
-                                    yet been verified.
-                                </p>
-
-                                <p class="nexus-pension-notice__text">
-                                    Subaccount creation and allocation percentages
-                                    will be determined after administrator
-                                    verification.
-                                </p>
-                            </div>
-
-                        </div>
-
-                    </section>
-
-
-                    <!-- CONTRIBUTION REQUEST INFORMATION -->
-
-                    <section class="dashboard-panel pension-contribution-panel">
-
-                        <div class="panel-heading">
-                            <div>
-                                <h3>Pension Contributions</h3>
-                                <p>
-                                    Monitor your Pension contribution request
-                                    process.
-                                </p>
-                            </div>
-
-                            <span class="card-icon">📥</span>
-                        </div>
-
-                        <div
-                            class="nexus-pension-notice nexus-pension-notice--simulation"
-                            role="note"
-                        >
-
-                            <div
-                                class="nexus-pension-notice__icon"
-                                aria-hidden="true"
-                            >
-                                &#9432;
-                            </div>
-
-                            <div class="nexus-pension-notice__content">
-                                <h4 class="nexus-pension-notice__title">
-                                    Pension Simulation Only
-                                </h4>
-
-                                <p class="nexus-pension-notice__text">
-                                    Pension contribution requests are currently
-                                    used for controlled system testing.
-                                </p>
-
-                                <p class="nexus-pension-notice__text">
-                                    Submitting a request does not initiate a
-                                    payment, deduct money from your Savings
-                                    wallet or credit your Pension balance.
-                                </p>
-                            </div>
-
-                        </div>
-
-                        <div class="information-item">
-                            <span>Last Contribution Request</span>
-                            <strong>Not available</strong>
-                        </div>
-
-                        <p>
-                            Once your account classification and subaccounts
-                            have been configured, eligible contribution
-                            request functionality can become available.
-                        </p>
-
-                    </section>
-
-
-                    <!-- PENSION INFORMATION NOTICE -->
-
-                    <div
-                        class="nexus-pension-notice nexus-pension-notice--warning"
-                        role="note"
-                    >
-
-                        <div
-                            class="nexus-pension-notice__icon"
-                            aria-hidden="true"
-                        >
-                            !
-                        </div>
-
-                        <div class="nexus-pension-notice__content">
-                            <h4 class="nexus-pension-notice__title">
-                                Important Pension Information
-                            </h4>
-
-                            <p class="nexus-pension-notice__text">
-                                NEXUS Pension is maintained separately from
-                                ordinary Savings accounts and wallet transactions.
-                            </p>
-
-                            <p class="nexus-pension-notice__text">
-                                Real-money pension operations remain disabled
-                                until the required licensed trustee, approved
-                                scheme arrangements and applicable controls
-                                are established.
-                            </p>
-
-                            <p class="nexus-pension-notice__text">
-                                Pension withdrawals, investment activity and
-                                payment processing are not currently available
-                                as real-money services.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <!-- CONTRIBUTION REQUEST HISTORY -->
-
-                    <section
-                        class="dashboard-panel pension-history-panel"
-                        aria-labelledby="pensionHistoryHeading"
-                    >
-
-                        <div class="nwp-pension-history-heading">
-
-                            <div class="nwp-pension-history-title-area">
-                                <span class="nwp-pension-eyebrow">
-                                    ACCOUNT ACTIVITY
-                                </span>
-
-                                <h3 id="pensionHistoryHeading">
-                                    Pension Contribution Request History
-                                </h3>
-
-                                <p>
-                                    Review the contribution requests submitted
-                                    to the NEXUS Pension administration team.
-                                </p>
-                            </div>
-
-                            <div
-                                class="nwp-pension-history-icon"
-                                aria-hidden="true"
-                            >
-                                &#128203;
-                            </div>
-
-                        </div>
-
-                        <div class="nwp-pension-history-summary">
-
-                            <div class="nwp-pension-history-summary-item">
-                                <span>Total Requests</span>
-                                <strong id="pensionHistoryTotal">0</strong>
-                            </div>
-
-                            <div class="nwp-pension-history-summary-item">
-                                <span>Account</span>
-                                <strong>NEXUS Pension</strong>
-                            </div>
-
-                            <div class="nwp-pension-history-summary-item">
-                                <span>Processing Mode</span>
-                                <strong>Simulation Only</strong>
-                            </div>
-
-                        </div>
-
-                        <div
-                            id="pensionContributionList"
-                            class="nwp-pension-request-list"
-                            aria-live="polite"
-                            aria-relevant="additions text"
-                        >
-
-                            <div class="nwp-pension-history-empty">
-                                <div
-                                    class="nwp-pension-history-empty-icon"
-                                    aria-hidden="true"
-                                >
-                                    &#128203;
-                                </div>
-
-                                <h4>No contribution requests yet</h4>
-
-                                <p>
-                                    Your submitted Pension contribution requests
-                                    will appear here.
-                                </p>
-                            </div>
-
-                        </div>
-
-                        <div class="nwp-pension-history-footer">
-                            <span
-                                class="nwp-pension-history-footer-icon"
-                                aria-hidden="true"
-                            >
-                                &#9432;
-                            </span>
-
-                            <p>
-                                Request approval does not mean that a payment
-                                has been received. No wallet deduction or
-                                Pension balance credit occurs in this simulation.
-                            </p>
-                        </div>
-
-                    </section>
-
+                <div class="information-item">
+                    <span>Account Number</span>
+                    <strong id="pensionAccountNumber">Not yet created</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Account Status</span>
+                    <strong id="pensionAccountStatus">Not yet created</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Member Sector</span>
+                    <strong id="pensionMemberSector">Pending verification</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Scheme Classification</span>
+                    <strong id="pensionClassification">Pending verification</strong>
                 </div>
 
             </section>
+
+            <section class="dashboard-panel pension-information-card">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Contribution Overview</h3>
+                        <p>Your confirmed contribution activity.</p>
+                    </div>
+                    <span class="card-icon">📊</span>
+                </div>
+
+                <div class="information-item">
+                    <span>Confirmed Contributions</span>
+                    <strong id="pensionContributionCount">0</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Last Contribution</span>
+                    <strong id="pensionLastContribution">Not available</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Maturity Period</span>
+                    <strong>One year per contribution</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Processing Mode</span>
+                    <strong>Simulation Only</strong>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- PENSION CONTRIBUTIONS -->
+
+        <section class="dashboard-panel pension-contribution-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Pension Contributions</h3>
+                    <p>Make a contribution directly into your single Pension balance.</p>
+                </div>
+                <span class="card-icon">📥</span>
+            </div>
+
+            <div class="nexus-pension-notice nexus-pension-notice--simulation" role="note">
+                <div class="nexus-pension-notice__icon" aria-hidden="true">&#9432;</div>
+                <div class="nexus-pension-notice__content">
+                    <h4 class="nexus-pension-notice__title">Test Payment Only</h4>
+                    <p class="nexus-pension-notice__text">
+                        Pension contributions use the dedicated test payment process.
+                        A contribution is credited only after the payment provider
+                        verifies it successfully.
+                    </p>
+                    <p class="nexus-pension-notice__text">
+                        A verified contribution is credited in full to your main
+                        Pension balance. It is not split into subaccounts and does
+                        not affect your Savings wallet.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                To make a contribution, select Pension Account in the Deposit
+                Money section of your dashboard.
+            </p>
+
+        </section>
+
+        <!-- MATURITY INFORMATION -->
+
+        <section class="dashboard-panel pension-information-card">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Contribution Maturity</h3>
+                    <p>Each contribution has its own one-year maturity period.</p>
+                </div>
+                <span class="card-icon">📅</span>
+            </div>
+
+            <div class="information-item">
+                <span>Total Matured Contributions</span>
+                <strong id="pensionMaturedContributionCount">0</strong>
+            </div>
+
+            <div class="information-item">
+                <span>Total Unmatured Contributions</span>
+                <strong id="pensionUnmaturedContributionCount">0</strong>
+            </div>
+
+            <p>
+                Only the matured, remaining amount may be considered for a
+                Pension withdrawal request. Final eligibility is checked by
+                the server.
+            </p>
+
+        </section>
+
+        <!-- PENSION WITHDRAWAL -->
+
+        <section class="dashboard-panel pension-information-card">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Pension Withdrawal</h3>
+                    <p>Request a withdrawal from your matured Pension balance.</p>
+                </div>
+                <span class="card-icon">📤</span>
+            </div>
+
+            <div class="nexus-pension-notice nexus-pension-notice--warning" role="note">
+                <div class="nexus-pension-notice__icon" aria-hidden="true">&#9432;</div>
+                <div class="nexus-pension-notice__content">
+                    <h4 class="nexus-pension-notice__title">Simulation Only</h4>
+                    <p class="nexus-pension-notice__text">
+                        Withdrawal requests are for controlled system testing.
+                        Submitting a request does not transfer money.
+                    </p>
+                    <p class="nexus-pension-notice__text">
+                        The server checks your matured balance and an
+                        administrator must review and approve the request.
+                    </p>
+                </div>
+            </div>
+
+            <div class="available-balance-card">
+                <span>Available Matured Balance</span>
+                <h2 id="pensionAvailableMaturedBalance">GH₵0.00</h2>
+            </div>
+
+            <form id="pensionWithdrawalForm">
+
+                <label for="pensionWithdrawalAmount">
+                    Amount to Withdraw (GHS)
+                </label>
+
+                <input
+                    type="number"
+                    id="pensionWithdrawalAmount"
+                    name="amount"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Enter withdrawal amount"
+                    required
+                >
+
+                <label for="pensionWithdrawalReason">
+                    Reason (Optional)
+                </label>
+
+                <textarea
+                    id="pensionWithdrawalReason"
+                    name="reason"
+                    maxlength="500"
+                    rows="3"
+                    placeholder="Enter an optional reason"
+                ></textarea>
+
+                <button type="submit" id="pensionWithdrawalSubmitButton">
+                    Submit Pension Withdrawal Request
+                </button>
+
+                <p id="pensionWithdrawalMessage" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+        <!-- PENSION CONTRIBUTION HISTORY -->
+
+        <section class="dashboard-panel pension-history-panel">
+
+            <div class="nwp-pension-history-heading">
+                <div class="nwp-pension-history-title-area">
+                    <span class="nwp-pension-eyebrow">ACCOUNT ACTIVITY</span>
+                    <h3>Pension Contribution History</h3>
+                    <p>Confirmed Pension contributions credited to your account.</p>
+                </div>
+                <div class="nwp-pension-history-icon" aria-hidden="true">&#128203;</div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Date Credited</th>
+                            <th>Amount</th>
+                            <th>Maturity Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pensionContributionList">
+                        <tr>
+                            <td colspan="5">Loading contribution history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- PENSION WITHDRAWAL HISTORY -->
+
+        <section class="dashboard-panel pension-history-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Pension Withdrawal Requests</h3>
+                    <p>Track your Pension withdrawal requests and their review status.</p>
+                </div>
+                <span class="card-icon">📄</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Date Requested</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pensionWithdrawalList">
+                        <tr>
+                            <td colspan="4">No Pension withdrawal requests yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- IMPORTANT INFORMATION -->
+
+        <div class="nexus-pension-notice nexus-pension-notice--warning" role="note">
+            <div class="nexus-pension-notice__icon" aria-hidden="true">!</div>
+            <div class="nexus-pension-notice__content">
+                <h4 class="nexus-pension-notice__title">Important Pension Information</h4>
+                <p class="nexus-pension-notice__text">
+                    Your Pension account is separate from your ordinary Savings
+                    wallet. Pension contributions do not increase or decrease
+                    your Savings wallet balance.
+                </p>
+                <p class="nexus-pension-notice__text">
+                    Real-money pension operations, provider payments and
+                    production withdrawals remain disabled. This interface is
+                    for simulation and testing only.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
 
 
             <!-- MEMBER PROFILE -->
