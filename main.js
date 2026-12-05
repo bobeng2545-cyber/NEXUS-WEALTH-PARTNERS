@@ -1534,6 +1534,9 @@ async function loadMemberPension(user) {
     const dashboardBalance =
         getElement("dashboardPensionBalance");
 
+    const pensionPageBalanceElement =
+       getElement("pensionAccountBalance");
+
     const accountNumberElement =
         getElement("pensionAccountNumber");
 
@@ -1609,6 +1612,11 @@ async function loadMemberPension(user) {
         unmaturedBalanceElement,
         availableMaturedElement
     ];
+
+   if (pensionPageBalanceElement) {
+      pensionPageBalanceElement.textContent =
+         formatMoney(pensionBalance);
+   }
 
     displayZero.forEach(element => {
         if (element) {
@@ -7619,6 +7627,8 @@ async function initializeWebsite() {
 
             await handleNexusPaymentCallback();
 
+            await handleNexusPensionPaymentCallback();
+
         } else {
 
             const url = new URL(window.location.href);
@@ -7630,18 +7640,29 @@ async function initializeWebsite() {
             const page = window.location.hash.toLowerCase();
 
             if (
-               reference &&
-               (
-                  reference.startsWith("NEXUS_") ||
-                  reference.startsWith("NWP-PEN-")
-               )
+                reference &&
+                (
+                    reference.startsWith("NEXUS_") ||
+                    reference.startsWith("NWP-PEN-")
+                )
             ) {
 
                 showLogin();
 
-                showMessage(
-                    "Please log in to verify your deposit and update your wallet."
-                );
+                if (reference.startsWith("NWP-PEN-")) {
+
+                    showMessage(
+                        "Please log in to view your Pension payment status. " +
+                        "Your Pension balance will update only after successful server-side Paystack verification."
+                    );
+
+                } else {
+
+                    showMessage(
+                        "Please log in to verify your Savings deposit and update your wallet."
+                    );
+
+                }
 
             } else if (page === "#register") {
 
