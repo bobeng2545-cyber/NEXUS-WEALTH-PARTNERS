@@ -131,6 +131,116 @@
             margin-top: 0;
         }
 
+        /* PENSION SUMMARY */
+
+        .pension-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            width: 100%;
+        }
+
+        .pension-summary-grid > .dashboard-card {
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .pension-summary-grid > .balance-card {
+            grid-column: 1 / -1;
+        }
+
+        .pension-page-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .pension-heading-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 54px;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: #e8f4ed;
+            font-size: 27px;
+        }
+
+        .pension-page-heading h3 {
+            margin: 4px 0;
+        }
+
+        .pension-page-heading p {
+            margin: 5px 0 0;
+        }
+
+        .nwp-pension-eyebrow {
+            color: #087443;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .pension-information-card,
+        .pension-history-panel,
+        .pension-contribution-panel {
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .pension-information-card {
+            margin-bottom: 20px;
+        }
+
+        .pension-history-panel {
+            margin-top: 20px;
+        }
+
+        .nwp-pension-history-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .nwp-pension-history-heading h3 {
+            margin: 5px 0;
+        }
+
+        .nwp-pension-history-heading p {
+            margin: 5px 0 0;
+        }
+
+        .nwp-pension-history-icon {
+            font-size: 27px;
+        }
+
+        .pension-dashboard-panel .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .pension-dashboard-panel table {
+            width: 100%;
+            min-width: 620px;
+            border-collapse: collapse;
+        }
+
+        .pension-dashboard-panel th,
+        .pension-dashboard-panel td {
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .pension-dashboard-panel form button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
         /* =================================================
            DESKTOP MEMBER SIDEBAR
         ================================================= */
@@ -150,14 +260,11 @@
                 padding: 35px 38px 65px calc(var(--member-sidebar-width) + 38px) !important;
             }
 
-            /* SIDEBAR */
-
             #memberDashboard .member-navigation {
                 position: fixed !important;
                 top: 0 !important;
                 left: 0 !important;
                 bottom: 0 !important;
-
                 z-index: 99999 !important;
 
                 display: flex !important;
@@ -184,115 +291,90 @@
                 box-shadow: 5px 0 24px rgba(0,0,0,.10) !important;
             }
 
-            /* REMOVE THE UNWANTED DUPLICATE COMPANY NAME ABOVE THE LOGO */
-            
             #memberDashboard .member-navigation::before {
                 content: none !important;
                 display: none !important;
             }
 
-            
-/* =========================================
-   DESKTOP SIDEBAR BRAND
-   LOGO LEFT, COMPANY NAME RIGHT
-========================================= */
+            /* DESKTOP SIDEBAR BRAND */
 
-#memberDashboard .member-sidebar-brand {
+            #memberDashboard .member-sidebar-brand {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
 
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
+                flex-wrap: nowrap !important;
+                gap: 10px !important;
 
-    flex-wrap: nowrap !important;
-    gap: 10px !important;
+                width: 100% !important;
+                min-width: 0 !important;
 
-    width: 100% !important;
-    min-width: 0 !important;
+                padding: 8px 4px 22px !important;
+                margin-bottom: 25px !important;
 
-    padding: 8px 4px 22px !important;
-    margin-bottom: 25px !important;
+                border-bottom: 1px solid rgba(255,255,255,.15) !important;
+                box-sizing: border-box !important;
+            }
 
-    border-bottom: 1px solid rgba(255,255,255,.15) !important;
-    box-sizing: border-box !important;
+            #memberDashboard .member-sidebar-logo {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
 
-}
+                flex: 0 0 42px !important;
 
-#memberDashboard .member-sidebar-logo {
+                width: 42px !important;
+                min-width: 42px !important;
+                height: 42px !important;
 
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+                background: #087443 !important;
+                color: #ffffff !important;
 
-    flex: 0 0 42px !important;
+                border-radius: 11px !important;
 
-    width: 42px !important;
-    min-width: 42px !important;
-    height: 42px !important;
+                font-size: 25px !important;
+                font-weight: 900 !important;
+            }
 
-    background: #087443 !important;
-    color: #ffffff !important;
+            #memberDashboard .member-sidebar-brand-text {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                justify-content: center !important;
 
-    border-radius: 11px !important;
+                flex: 1 1 auto !important;
+                min-width: 0 !important;
 
-    font-size: 25px !important;
-    font-weight: 900 !important;
+                gap: 3px !important;
+                white-space: nowrap !important;
+            }
 
-}
+            #memberDashboard .member-sidebar-brand-text strong {
+                display: block !important;
+                color: #ffffff !important;
+                font-size: 16px !important;
+                font-weight: 850 !important;
+                letter-spacing: .7px !important;
+                line-height: 1.2 !important;
+            }
 
-#memberDashboard .member-sidebar-brand-text {
-
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    justify-content: center !important;
-
-    flex: 1 1 auto !important;
-
-    min-width: 0 !important;
-
-    gap: 3px !important;
-    white-space: nowrap !important;
-
-}
-
-#memberDashboard .member-sidebar-brand-text strong {
-
-    display: block !important;
-
-    color: #ffffff !important;
-
-    font-size: 16px !important;
-    font-weight: 850 !important;
-    letter-spacing: .7px !important;
-    line-height: 1.2 !important;
-
-}
-
-#memberDashboard .member-sidebar-brand-text small {
-
-    display: block !important;
-
-    color: #a9c8b9 !important;
-
-    font-size: 9px !important;
-    font-weight: 700 !important;
-    letter-spacing: .8px !important;
-    line-height: 1.3 !important;
-
-}
-
+            #memberDashboard .member-sidebar-brand-text small {
+                display: block !important;
+                color: #a9c8b9 !important;
+                font-size: 9px !important;
+                font-weight: 700 !important;
+                letter-spacing: .8px !important;
+                line-height: 1.3 !important;
+            }
 
             /* MENU LABEL */
 
             #memberDashboard .member-sidebar-label {
                 display: block !important;
-
                 padding: 0 11px !important;
                 margin: 0 0 12px !important;
-
                 color: #91a8b8 !important;
-
                 font-size: 10px !important;
                 font-weight: 800 !important;
                 letter-spacing: 1.5px !important;
@@ -347,9 +429,7 @@
 
             #memberDashboard .member-navigation a > small {
                 display: inline-block !important;
-
                 color: inherit !important;
-
                 font-size: 13px !important;
                 font-weight: 650 !important;
                 line-height: 1.4 !important;
@@ -365,10 +445,8 @@
 
             #memberDashboard .member-sidebar-footer {
                 display: block !important;
-
                 margin-top: auto !important;
                 padding-top: 18px !important;
-
                 border-top: 1px solid rgba(255,255,255,.15) !important;
             }
 
@@ -404,8 +482,6 @@
                 font-size: 18px !important;
             }
 
-            /* HIDE DESKTOP-ONLY ELEMENTS ON MOBILE */
-
             #memberDashboard #mobileHomeHeader,
             #memberDashboard #mobileScreenHeader,
             #memberDashboard .mobile-screen-header,
@@ -417,8 +493,6 @@
                 display: revert !important;
             }
 
-            /* KEEP NOTIFICATION BELL IN DASHBOARD HEADING */
-
             #memberDashboard .dashboard-heading {
                 position: relative !important;
             }
@@ -428,12 +502,9 @@
                 align-items: center !important;
                 justify-content: flex-end !important;
             }
-
         }
 
-        /* =================================================
-           PHONE AND SMALL TABLET NAVIGATION
-        ================================================= */
+        /* PHONE AND SMALL TABLET NAVIGATION */
 
         @media screen and (max-width: 1023px) {
 
@@ -446,23 +517,25 @@
             #memberDashboard .desktop-sidebar-only {
                 display: none !important;
             }
-
         }
 
-        /* SMALL PHONE WALLET LAYOUT */
+        /* SMALL PHONE LAYOUT */
 
         @media (max-width: 480px) {
 
-            .dashboard-summary-cards {
+            .dashboard-summary-cards,
+            .pension-summary-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 10px;
             }
 
-            .dashboard-summary-cards > .balance-card {
+            .dashboard-summary-cards > .balance-card,
+            .pension-summary-grid > .balance-card {
                 grid-column: 1 / -1;
             }
 
-            .dashboard-summary-cards > .dashboard-card {
+            .dashboard-summary-cards > .dashboard-card,
+            .pension-summary-grid > .dashboard-card {
                 padding: 14px 10px;
             }
 
@@ -484,17 +557,27 @@
                 font-size: 13px;
             }
 
+            .pension-page-heading {
+                align-items: flex-start;
+            }
+
+            .pension-heading-icon {
+                flex-basis: 44px;
+                width: 44px;
+                height: 44px;
+                font-size: 23px;
+            }
+
+            .nwp-pension-history-heading {
+                align-items: flex-start;
+            }
         }
-
     </style>
-
 </head>
 
 <body class="account-page">
 
-    <!-- =========================================
-         ACCOUNT HEADER
-    ========================================== -->
+    <!-- ACCOUNT HEADER -->
 
     <header id="websiteHeader" class="public-header">
 
@@ -523,10 +606,7 @@
 
     </header>
 
-
-    <!-- =========================================
-         ACCOUNT CONTENT
-    ========================================== -->
+    <!-- ACCOUNT CONTENT -->
 
     <main id="accountMain">
 
@@ -542,7 +622,6 @@
                 </span>
 
                 <h2>Create Your Account</h2>
-
                 <p>Start building better financial habits today.</p>
             </div>
 
@@ -614,9 +693,7 @@
                 </button>
 
             </form>
-
         </section>
-
 
         <!-- LOGIN -->
 
@@ -630,7 +707,6 @@
                 </span>
 
                 <h2>Welcome Back</h2>
-
                 <p>Sign in to access your financial dashboard.</p>
             </div>
 
@@ -676,9 +752,7 @@
                 </button>
 
             </form>
-
         </section>
-
 
         <!-- FORGOT PASSWORD -->
 
@@ -728,13 +802,9 @@
                 </button>
 
             </form>
-
         </section>
 
-
-        <!-- =========================================
-             MEMBER DASHBOARD
-        ========================================== -->
+        <!-- MEMBER DASHBOARD -->
 
         <section id="memberDashboard" class="member-dashboard">
 
@@ -758,7 +828,6 @@
                 <h2 id="mobileScreenTitle">Transactions</h2>
             </div>
 
-
             <!-- DASHBOARD HEADING -->
 
             <div class="dashboard-heading home-dashboard-content">
@@ -778,8 +847,6 @@
                     </p>
 
                 </div>
-
-                <!-- NOTIFICATION BELL STAYS HERE -->
 
                 <div class="dashboard-account-actions">
 
@@ -809,7 +876,6 @@
                         >
 
                             <div class="notification-menu-header">
-
                                 <h3>Notifications</h3>
 
                                 <button
@@ -818,7 +884,6 @@
                                 >
                                     Mark all as read
                                 </button>
-
                             </div>
 
                             <div
@@ -836,9 +901,7 @@
                     </div>
 
                 </div>
-
             </div>
-
 
             <!-- FINANCIAL SUMMARY -->
 
@@ -883,7 +946,6 @@
 
             </div>
 
-
             <!-- WALLET ACTION BUTTONS -->
 
             <div class="wallet-actions home-dashboard-content">
@@ -898,7 +960,6 @@
 
             </div>
 
-
             <!-- CUSTOMER SUPPORT BUTTON -->
 
             <button
@@ -912,126 +973,110 @@
                 <small>Support</small>
             </button>
 
+            <!-- MEMBER SIDEBAR NAVIGATION -->
 
-            <!-- =========================================
-     MEMBER SIDEBAR NAVIGATION
-========================================== -->
+            <nav
+                class="member-navigation"
+                aria-label="Member Dashboard Navigation"
+            >
 
-<nav
-    class="member-navigation"
-    aria-label="Member Dashboard Navigation"
->
+                <div class="member-sidebar-brand">
 
-    
-<!-- SIDEBAR BRAND: LOGO AND COMPANY NAME -->
+                    <span class="member-sidebar-logo" aria-label="NEXUS logo">
+                        N
+                    </span>
 
-<div class="member-sidebar-brand">
+                    <div class="member-sidebar-brand-text">
+                        <strong>NEXUS</strong>
+                        <small>WEALTH PARTNERS</small>
+                    </div>
 
-    <span class="member-sidebar-logo" aria-label="NEXUS logo">
-        N
-    </span>
+                </div>
 
-    <div class="member-sidebar-brand-text">
-        <strong>NEXUS</strong>
-        <small>WEALTH PARTNERS</small>
-    </div>
+                <div class="member-sidebar-menu">
 
-</div>
+                    <div class="member-sidebar-label">
+                        MAIN MENU
+                    </div>
 
+                    <a
+                        href="#memberDashboard"
+                        data-screen="home"
+                        class="active"
+                    >
+                        <span aria-hidden="true">🏠</span>
+                        <small>Home</small>
+                    </a>
 
+                    <a
+                        href="#memberTransactions"
+                        data-screen="transactions"
+                    >
+                        <span aria-hidden="true">📄</span>
+                        <small>Transactions</small>
+                    </a>
 
-    <!-- SCROLLABLE MENU AREA -->
+                    <a
+                        href="#pendingWithdrawals"
+                        data-screen="pendingWithdrawals"
+                        class="desktop-sidebar-only"
+                    >
+                        <span aria-hidden="true">⏳</span>
+                        <small>Pending Withdrawals</small>
+                    </a>
 
-    <div class="member-sidebar-menu">
+                    <a
+                        href="#memberSavings"
+                        data-screen="savings"
+                    >
+                        <span aria-hidden="true">💰</span>
+                        <small>Savings</small>
+                    </a>
 
-        <div class="member-sidebar-label">
-            MAIN MENU
-        </div>
+                    <a
+                        href="#memberPension"
+                        data-screen="pension"
+                    >
+                        <span aria-hidden="true">🏛️</span>
+                        <small>Pension</small>
+                    </a>
 
-        <a
-            href="#memberDashboard"
-            data-screen="home"
-            class="active"
-        >
-            <span aria-hidden="true">🏠</span>
-            <small>Home</small>
-        </a>
+                    <a
+                        href="#memberProfile"
+                        data-screen="profile"
+                    >
+                        <span aria-hidden="true">👤</span>
+                        <small>Profile</small>
+                    </a>
 
-        <a
-            href="#memberTransactions"
-            data-screen="transactions"
-        >
-            <span aria-hidden="true">📄</span>
-            <small>Transactions</small>
-        </a>
+                    <a
+                        href="#memberSupport"
+                        data-screen="support"
+                        class="desktop-sidebar-only"
+                    >
+                        <span aria-hidden="true">💬</span>
+                        <small>Customer Support</small>
+                    </a>
 
-        <a
-            href="#pendingWithdrawals"
-            data-screen="pendingWithdrawals"
-            class="desktop-sidebar-only"
-        >
-            <span aria-hidden="true">⏳</span>
-            <small>Pending Withdrawals</small>
-        </a>
+                </div>
 
-        <a
-            href="#memberSavings"
-            data-screen="savings"
-        >
-            <span aria-hidden="true">💰</span>
-            <small>Savings</small>
-        </a>
+                <div class="member-sidebar-footer">
 
-        <a
-            href="#memberPension"
-            data-screen="pension"
-        >
-            <span aria-hidden="true">🏛️</span>
-            <small>Pension</small>
-        </a>
+                    <button
+                        type="button"
+                        id="memberLogoutButton"
+                        class="member-logout-button"
+                        aria-label="Log out of your member account"
+                    >
+                        <span class="logout-icon" aria-hidden="true">↪</span>
+                        <span>Logout</span>
+                    </button>
 
-        <a
-            href="#memberProfile"
-            data-screen="profile"
-        >
-            <span aria-hidden="true">👤</span>
-            <small>Profile</small>
-        </a>
+                </div>
 
-        <a
-            href="#memberSupport"
-            data-screen="support"
-            class="desktop-sidebar-only"
-        >
-            <span aria-hidden="true">💬</span>
-            <small>Customer Support</small>
-        </a>
+            </nav>
 
-    </div>
-
-
-    <!-- FIXED SIDEBAR LOGOUT -->
-
-    <div class="member-sidebar-footer">
-
-        <button
-            type="button"
-            id="memberLogoutButton"
-            class="member-logout-button"
-            aria-label="Log out of your member account"
-        >
-            <span class="logout-icon" aria-hidden="true">↪</span>
-            <span>Logout</span>
-        </button>
-
-    </div>
-
-</nav>
-
-
-            <!-- =========================================
-                 WALLET ACTIONS CARD
-            ========================================== -->
+            <!-- WALLET ACTIONS CARD -->
 
             <section
                 id="walletActionsCard"
@@ -1041,8 +1086,8 @@
                 <h3>Wallet Actions</h3>
 
                 <p>
-                    Deposit money into your Savings wallet or submit
-                    a withdrawal request.
+                    Deposit money into your Savings wallet or make a
+                    contribution to your separate Pension account.
                 </p>
 
                 <div
@@ -1077,7 +1122,6 @@
 
                 </div>
 
-
                 <!-- DEPOSIT PANEL -->
 
                 <section
@@ -1091,7 +1135,7 @@
 
                     <p>
                         Choose whether you want to deposit into your Savings
-                        wallet or submit a Pension contribution request.
+                        wallet or make a contribution to your Pension account.
                     </p>
 
                     <div class="available-balance-card">
@@ -1140,7 +1184,6 @@
                             required
                         >
 
-
                         <!-- SAVINGS PAYMENT DETAILS -->
 
                         <div id="depositPaymentDetails" hidden>
@@ -1170,8 +1213,7 @@
 
                         </div>
 
-
-                        <!-- PENSION REQUEST DETAILS -->
+                        <!-- PENSION PAYMENT DETAILS -->
 
                         <div id="depositPensionDetails" hidden>
 
@@ -1190,36 +1232,74 @@
                                 <div class="nexus-pension-notice__content">
 
                                     <h4 class="nexus-pension-notice__title">
-                                        Pension Simulation Only
+                                        Pension Test Payment
                                     </h4>
 
                                     <p class="nexus-pension-notice__text">
-                                        This submits a pension contribution request
-                                        for administrator review. It does not
-                                        initiate a payment or transfer money.
+                                        This is a test payment using the
+                                        dedicated Pension payment process.
+                                        Your Pension account is credited only
+                                        after the payment provider successfully
+                                        verifies the payment.
                                     </p>
 
                                     <p class="nexus-pension-notice__text">
-                                        <strong>Important:</strong> No wallet
-                                        deduction, pension balance credit or
-                                        pension ledger transaction will occur.
+                                        The full verified amount is credited
+                                        to your single Pension balance. No
+                                        amount is transferred from your
+                                        Savings wallet.
                                     </p>
 
                                 </div>
 
                             </div>
 
-                            <label for="depositPensionNote">
-                                Additional Note (Optional)
+                            <label for="pensionDepositMethod">
+                                Pension Payment Method
                             </label>
 
-                            <textarea
-                                id="depositPensionNote"
-                                name="pensionNote"
-                                maxlength="500"
-                                rows="3"
-                                placeholder="Enter an optional note"
-                            ></textarea>
+                            <select
+                                id="pensionDepositMethod"
+                                name="pensionPaymentMethod"
+                                required
+                            >
+                                <option value="">
+                                    Select Payment Method
+                                </option>
+
+                                <option value="mtn_momo">
+                                    MTN Mobile Money
+                                </option>
+
+                                <option value="telecel_cash">
+                                    Telecel Cash
+                                </option>
+
+                                <option value="at_money">
+                                    AT Money
+                                </option>
+                            </select>
+
+                            <label for="pensionDepositPhone">
+                                Pension Mobile Money Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="pensionDepositPhone"
+                                name="pensionPhone"
+                                placeholder="Enter your 10-digit mobile money number"
+                                autocomplete="tel"
+                                inputmode="numeric"
+                                pattern="0[0-9]{9}"
+                                maxlength="10"
+                                required
+                            >
+
+                            <p class="form-help-text">
+                                Enter the Ghana mobile money number to be
+                                used for this test payment.
+                            </p>
 
                         </div>
 
@@ -1230,14 +1310,14 @@
                     </form>
 
                     <p>
-                        Savings payments are verified by the payment provider
-                        before the Savings wallet is credited. Pension
-                        selections are simulation-only requests and do not
-                        collect money.
+                        Savings deposits use the Savings payment process.
+                        Pension contributions use a separate test payment
+                        process. Each Pension contribution is credited in
+                        full to the main Pension balance only after successful
+                        provider verification.
                     </p>
 
                 </section>
-
 
                 <!-- WITHDRAWAL PANEL -->
 
@@ -1252,7 +1332,7 @@
                     <h3>Withdraw from My Wallet</h3>
 
                     <p>
-                        Submit a request to withdraw money from your wallet.
+                        Submit a request to withdraw money from your Savings wallet.
                     </p>
 
                     <div class="available-balance-card">
@@ -1342,7 +1422,6 @@
 
             </section>
 
-
             <!-- SAVINGS OVERVIEW -->
 
             <div class="dashboard-content-grid home-dashboard-content">
@@ -1393,7 +1472,6 @@
 
                 </section>
 
-
                 <section class="dashboard-panel account-information">
 
                     <h3>Account Information</h3>
@@ -1419,7 +1497,6 @@
                 </section>
 
             </div>
-
 
             <!-- PENDING WITHDRAWALS -->
 
@@ -1459,7 +1536,6 @@
                 </div>
 
             </section>
-
 
             <!-- TRANSACTION HISTORY -->
 
@@ -1626,7 +1702,6 @@
 
             </section>
 
-
             <!-- MONTHLY SAVINGS -->
 
             <section id="memberSavings" class="dashboard-panel">
@@ -1673,399 +1748,12 @@
 
             </section>
 
-
-            
-<!-- =========================================
-     NEXUS PENSION ACCOUNT
-     SINGLE BALANCE MODEL
-========================================== -->
-
-<section
-    id="memberPension"
-    class="dashboard-panel pension-dashboard-panel"
->
-
-    <div class="mobile-page-heading">
-        <button
-            type="button"
-            class="mobile-back-button"
-            onclick="showMobileDashboardScreen('home')"
-            aria-label="Back to dashboard"
-        >
-            &#8592;
-        </button>
-        <h2>My Pension</h2>
-    </div>
-
-    <div class="pension-page-heading">
-        <div class="pension-heading-icon">🏛️</div>
-        <div>
-            <span class="nwp-pension-eyebrow">NEXUS WEALTH PARTNERS</span>
-            <h3 class="desktop-page-heading">My Pension Account</h3>
-            <p>Manage your separate Pension balance, contributions, maturity and withdrawal requests.</p>
-        </div>
-    </div>
-
-    <!-- CREATE PENSION ACCOUNT -->
-
-    <div
-        id="pensionAccountOpeningPanel"
-        class="dashboard-panel pension-information-card"
-    >
-        <h3>Create Your Pension Account</h3>
-        <p>Your Pension account is linked to your existing NEXUS member account. You do not need another registration or login.</p>
-        <p>Creating this account does not initiate a payment or transfer money from your Savings wallet.</p>
-
-        <button type="button" id="openPensionAccountButton">
-            Create Pension Account
-        </button>
-
-        <p id="pensionAccountOpeningMessage" role="status" aria-live="polite"></p>
-    </div>
-
-    <!-- EXISTING PENSION ACCOUNT -->
-
-    <div id="pensionAccountContent" hidden>
-
-        <!-- MAIN BALANCE -->
-
-        <div class="dashboard-cards pension-summary-grid">
-
-            <article class="dashboard-card balance-card">
-                <span class="card-icon">🏛️</span>
-                <p>My Pension Balance</p>
-                <h3 id="pensionAccountBalance">GH₵0.00</h3>
-                <small>Your single, separate Pension account balance</small>
-            </article>
-
-            <article class="dashboard-card">
-                <span class="card-icon">📥</span>
-                <p>Total Contributions</p>
-                <h3 id="pensionTotalContributions">GH₵0.00</h3>
-                <small>Confirmed Pension contributions</small>
-            </article>
-
-            <article class="dashboard-card">
-                <span class="card-icon">📅</span>
-                <p>Matured Balance</p>
-                <h3 id="pensionMaturedBalance">GH₵0.00</h3>
-                <small>Contributions that have completed one year</small>
-            </article>
-
-            <article class="dashboard-card">
-                <span class="card-icon">⏳</span>
-                <p>Unmatured Balance</p>
-                <h3 id="pensionUnmaturedBalance">GH₵0.00</h3>
-                <small>Contributions still within their one-year period</small>
-            </article>
-
-        </div>
-
-        <!-- ACCOUNT INFORMATION -->
-
-        <div class="dashboard-content-grid">
-
-            <section class="dashboard-panel pension-information-card">
-
-                <div class="panel-heading">
-                    <div>
-                        <h3>Account Information</h3>
-                        <p>Your registered Pension account details.</p>
-                    </div>
-                    <span class="card-icon">📋</span>
-                </div>
-
-                <div class="information-item">
-                    <span>Account Type</span>
-                    <strong>Single Pension Account</strong>
-                </div>
-
-                <div class="information-item">
-                    <span>Account Number</span>
-                    <strong id="pensionAccountNumber">Not yet created</strong>
-                </div>
-
-                <div class="information-item">
-                    <span>Account Status</span>
-                    <strong id="pensionAccountStatus">Not yet created</strong>
-                </div>
-
-                <div class="information-item">
-                    <span>Member Sector</span>
-                    <strong id="pensionMemberSector">Pending verification</strong>
-                </div>
-
-                <div class="information-item">
-                    <span>Scheme Classification</span>
-                    <strong id="pensionClassification">Pending verification</strong>
-                </div>
-
-            </section>
-
-            <section class="dashboard-panel pension-information-card">
-
-                <div class="panel-heading">
-                    <div>
-                        <h3>Contribution Overview</h3>
-                        <p>Your confirmed contribution activity.</p>
-                    </div>
-                    <span class="card-icon">📊</span>
-                </div>
-
-                <div class="information-item">
-                    <span>Confirmed Contributions</span>
-                    <strong id="pensionContributionCount">0</strong>
-                </div>
-
-                <div class="information-item">
-                    <span>Last Contribution</span>
-                    <strong id="pensionLastContribution">Not available</strong>
-                </div>
-
-                <div class="information-item">
-                    <span>Maturity Period</span>
-                    <strong>One year per contribution</strong>
-                </div>
-
-                <div class="information-item">
-                    <span>Processing Mode</span>
-                    <strong>Simulation Only</strong>
-                </div>
-
-            </section>
-
-        </div>
-
-        <!-- PENSION CONTRIBUTIONS -->
-
-        <section class="dashboard-panel pension-contribution-panel">
-
-            <div class="panel-heading">
-                <div>
-                    <h3>Pension Contributions</h3>
-                    <p>Make a contribution directly into your single Pension balance.</p>
-                </div>
-                <span class="card-icon">📥</span>
-            </div>
-
-            <div class="nexus-pension-notice nexus-pension-notice--simulation" role="note">
-                <div class="nexus-pension-notice__icon" aria-hidden="true">&#9432;</div>
-                <div class="nexus-pension-notice__content">
-                    <h4 class="nexus-pension-notice__title">Test Payment Only</h4>
-                    <p class="nexus-pension-notice__text">
-                        Pension contributions use the dedicated test payment process.
-                        A contribution is credited only after the payment provider
-                        verifies it successfully.
-                    </p>
-                    <p class="nexus-pension-notice__text">
-                        A verified contribution is credited in full to your main
-                        Pension balance. It is not split into subaccounts and does
-                        not affect your Savings wallet.
-                    </p>
-                </div>
-            </div>
-
-            <p>
-                To make a contribution, select Pension Account in the Deposit
-                Money section of your dashboard.
-            </p>
-
-        </section>
-
-        <!-- MATURITY INFORMATION -->
-
-        <section class="dashboard-panel pension-information-card">
-
-            <div class="panel-heading">
-                <div>
-                    <h3>Contribution Maturity</h3>
-                    <p>Each contribution has its own one-year maturity period.</p>
-                </div>
-                <span class="card-icon">📅</span>
-            </div>
-
-            <div class="information-item">
-                <span>Total Matured Contributions</span>
-                <strong id="pensionMaturedContributionCount">0</strong>
-            </div>
-
-            <div class="information-item">
-                <span>Total Unmatured Contributions</span>
-                <strong id="pensionUnmaturedContributionCount">0</strong>
-            </div>
-
-            <p>
-                Only the matured, remaining amount may be considered for a
-                Pension withdrawal request. Final eligibility is checked by
-                the server.
-            </p>
-
-        </section>
-
-        <!-- PENSION WITHDRAWAL -->
-
-        <section class="dashboard-panel pension-information-card">
-
-            <div class="panel-heading">
-                <div>
-                    <h3>Pension Withdrawal</h3>
-                    <p>Request a withdrawal from your matured Pension balance.</p>
-                </div>
-                <span class="card-icon">📤</span>
-            </div>
-
-            <div class="nexus-pension-notice nexus-pension-notice--warning" role="note">
-                <div class="nexus-pension-notice__icon" aria-hidden="true">&#9432;</div>
-                <div class="nexus-pension-notice__content">
-                    <h4 class="nexus-pension-notice__title">Simulation Only</h4>
-                    <p class="nexus-pension-notice__text">
-                        Withdrawal requests are for controlled system testing.
-                        Submitting a request does not transfer money.
-                    </p>
-                    <p class="nexus-pension-notice__text">
-                        The server checks your matured balance and an
-                        administrator must review and approve the request.
-                    </p>
-                </div>
-            </div>
-
-            <div class="available-balance-card">
-                <span>Available Matured Balance</span>
-                <h2 id="pensionAvailableMaturedBalance">GH₵0.00</h2>
-            </div>
-
-            <form id="pensionWithdrawalForm">
-
-                <label for="pensionWithdrawalAmount">
-                    Amount to Withdraw (GHS)
-                </label>
-
-                <input
-                    type="number"
-                    id="pensionWithdrawalAmount"
-                    name="amount"
-                    min="0.01"
-                    step="0.01"
-                    placeholder="Enter withdrawal amount"
-                    required
-                >
-
-                <label for="pensionWithdrawalReason">
-                    Reason (Optional)
-                </label>
-
-                <textarea
-                    id="pensionWithdrawalReason"
-                    name="reason"
-                    maxlength="500"
-                    rows="3"
-                    placeholder="Enter an optional reason"
-                ></textarea>
-
-                <button type="submit" id="pensionWithdrawalSubmitButton">
-                    Submit Pension Withdrawal Request
-                </button>
-
-                <p id="pensionWithdrawalMessage" role="status" aria-live="polite"></p>
-
-            </form>
-
-        </section>
-
-        <!-- PENSION CONTRIBUTION HISTORY -->
-
-        <section class="dashboard-panel pension-history-panel">
-
-            <div class="nwp-pension-history-heading">
-                <div class="nwp-pension-history-title-area">
-                    <span class="nwp-pension-eyebrow">ACCOUNT ACTIVITY</span>
-                    <h3>Pension Contribution History</h3>
-                    <p>Confirmed Pension contributions credited to your account.</p>
-                </div>
-                <div class="nwp-pension-history-icon" aria-hidden="true">&#128203;</div>
-            </div>
-
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Reference</th>
-                            <th>Date Credited</th>
-                            <th>Amount</th>
-                            <th>Maturity Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody id="pensionContributionList">
-                        <tr>
-                            <td colspan="5">Loading contribution history...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </section>
-
-        <!-- PENSION WITHDRAWAL HISTORY -->
-
-        <section class="dashboard-panel pension-history-panel">
-
-            <div class="panel-heading">
-                <div>
-                    <h3>Pension Withdrawal Requests</h3>
-                    <p>Track your Pension withdrawal requests and their review status.</p>
-                </div>
-                <span class="card-icon">📄</span>
-            </div>
-
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Reference</th>
-                            <th>Date Requested</th>
-                            <th>Amount</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody id="pensionWithdrawalList">
-                        <tr>
-                            <td colspan="4">No Pension withdrawal requests yet.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </section>
-
-        <!-- IMPORTANT INFORMATION -->
-
-        <div class="nexus-pension-notice nexus-pension-notice--warning" role="note">
-            <div class="nexus-pension-notice__icon" aria-hidden="true">!</div>
-            <div class="nexus-pension-notice__content">
-                <h4 class="nexus-pension-notice__title">Important Pension Information</h4>
-                <p class="nexus-pension-notice__text">
-                    Your Pension account is separate from your ordinary Savings
-                    wallet. Pension contributions do not increase or decrease
-                    your Savings wallet balance.
-                </p>
-                <p class="nexus-pension-notice__text">
-                    Real-money pension operations, provider payments and
-                    production withdrawals remain disabled. This interface is
-                    for simulation and testing only.
-                </p>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-
-
-            <!-- MEMBER PROFILE -->
-
-            <section id="memberProfile" class="dashboard-panel">
+            <!-- NEXUS PENSION ACCOUNT: SINGLE BALANCE MODEL -->
+
+            <section
+                id="memberPension"
+                class="dashboard-panel pension-dashboard-panel"
+            >
 
                 <div class="mobile-page-heading">
                     <button
@@ -2077,7 +1765,544 @@
                         &#8592;
                     </button>
 
+                    <h2>My Pension</h2>
+                </div>
+
+                <div class="pension-page-heading">
+                    <div class="pension-heading-icon">🏛️</div>
+
+                    <div>
+                        <span class="nwp-pension-eyebrow">
+                            NEXUS WEALTH PARTNERS
+                        </span>
+
+                        <h3 class="desktop-page-heading">
+                            My Pension Account
+                        </h3>
+
+                        <p>
+                            Manage your separate Pension balance,
+                            contributions, maturity and withdrawal requests.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CREATE PENSION ACCOUNT -->
+
+                <div
+                    id="pensionAccountOpeningPanel"
+                    class="dashboard-panel pension-information-card"
+                >
+
+                    <h3>Create Your Pension Account</h3>
+
+                    <p>
+                        Your Pension account is linked to your existing
+                        NEXUS member account. You do not need another
+                        registration or login.
+                    </p>
+
+                    <p>
+                        Creating this account does not initiate a payment
+                        or transfer money from your Savings wallet.
+                    </p>
+
+                    <button type="button" id="openPensionAccountButton">
+                        Create Pension Account
+                    </button>
+
+                    <p
+                        id="pensionAccountOpeningMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+                <!-- EXISTING PENSION ACCOUNT -->
+
+                <div id="pensionAccountContent" hidden>
+
+                    <!-- MAIN BALANCE -->
+
+                    <div class="dashboard-cards pension-summary-grid">
+
+                        <article class="dashboard-card balance-card">
+                            <span class="card-icon">🏛️</span>
+                            <p>My Pension Balance</p>
+                            <h3 id="pensionAccountBalance">GH₵0.00</h3>
+                            <small>
+                                Your single, separate Pension account balance
+                            </small>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <span class="card-icon">📥</span>
+                            <p>Total Contributions</p>
+                            <h3 id="pensionTotalContributions">GH₵0.00</h3>
+                            <small>Confirmed Pension contributions</small>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <span class="card-icon">📅</span>
+                            <p>Matured Balance</p>
+                            <h3 id="pensionMaturedBalance">GH₵0.00</h3>
+                            <small>
+                                Contributions that have completed one year
+                            </small>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <span class="card-icon">⏳</span>
+                            <p>Unmatured Balance</p>
+                            <h3 id="pensionUnmaturedBalance">GH₵0.00</h3>
+                            <small>
+                                Contributions still within their one-year period
+                            </small>
+                        </article>
+
+                    </div>
+
+                    <!-- ACCOUNT INFORMATION -->
+
+                    <div class="dashboard-content-grid">
+
+                        <section class="dashboard-panel pension-information-card">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Account Information</h3>
+                                    <p>Your registered Pension account details.</p>
+                                </div>
+
+                                <span class="card-icon">📋</span>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Account Type</span>
+                                <strong>Single Pension Account</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Account Number</span>
+                                <strong id="pensionAccountNumber">
+                                    Not yet created
+                                </strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Account Status</span>
+                                <strong id="pensionAccountStatus">
+                                    Not yet created
+                                </strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Member Sector</span>
+                                <strong id="pensionMemberSector">
+                                    Pending verification
+                                </strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Scheme Classification</span>
+                                <strong id="pensionClassification">
+                                    Pending verification
+                                </strong>
+                            </div>
+
+                        </section>
+
+                        <section class="dashboard-panel pension-information-card">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Contribution Overview</h3>
+                                    <p>Your confirmed contribution activity.</p>
+                                </div>
+
+                                <span class="card-icon">📊</span>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Confirmed Contributions</span>
+                                <strong id="pensionContributionCount">0</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Last Contribution</span>
+                                <strong id="pensionLastContribution">
+                                    Not available
+                                </strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Maturity Period</span>
+                                <strong>One year per contribution</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Processing Mode</span>
+                                <strong>Simulation Only</strong>
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <!-- PENSION CONTRIBUTIONS -->
+
+                    <section class="dashboard-panel pension-contribution-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Pension Contributions</h3>
+                                <p>
+                                    Make a contribution directly into your
+                                    single Pension balance.
+                                </p>
+                            </div>
+
+                            <span class="card-icon">📥</span>
+                        </div>
+
+                        <div
+                            class="nexus-pension-notice nexus-pension-notice--simulation"
+                            role="note"
+                        >
+
+                            <div
+                                class="nexus-pension-notice__icon"
+                                aria-hidden="true"
+                            >
+                                &#9432;
+                            </div>
+
+                            <div class="nexus-pension-notice__content">
+
+                                <h4 class="nexus-pension-notice__title">
+                                    Test Payment Only
+                                </h4>
+
+                                <p class="nexus-pension-notice__text">
+                                    Pension contributions use the dedicated
+                                    test payment process. A contribution is
+                                    credited only after the payment provider
+                                    verifies it successfully.
+                                </p>
+
+                                <p class="nexus-pension-notice__text">
+                                    A verified contribution is credited in
+                                    full to your main Pension balance. It is
+                                    not split into subaccounts and does not
+                                    affect your Savings wallet.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <p>
+                            To make a contribution, select Pension Account
+                            in the Deposit Money section of your dashboard.
+                        </p>
+
+                    </section>
+
+                    <!-- MATURITY INFORMATION -->
+
+                    <section class="dashboard-panel pension-information-card">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Contribution Maturity</h3>
+                                <p>
+                                    Each contribution has its own one-year
+                                    maturity period.
+                                </p>
+                            </div>
+
+                            <span class="card-icon">📅</span>
+                        </div>
+
+                        <div class="information-item">
+                            <span>Total Matured Contributions</span>
+                            <strong id="pensionMaturedContributionCount">
+                                0
+                            </strong>
+                        </div>
+
+                        <div class="information-item">
+                            <span>Total Unmatured Contributions</span>
+                            <strong id="pensionUnmaturedContributionCount">
+                                0
+                            </strong>
+                        </div>
+
+                        <p>
+                            Only the matured, remaining amount may be
+                            considered for a Pension withdrawal request.
+                            Final eligibility is checked by the server.
+                        </p>
+
+                    </section>
+
+                    <!-- PENSION WITHDRAWAL -->
+
+                    <section class="dashboard-panel pension-information-card">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Pension Withdrawal</h3>
+                                <p>
+                                    Request a withdrawal from your matured
+                                    Pension balance.
+                                </p>
+                            </div>
+
+                            <span class="card-icon">📤</span>
+                        </div>
+
+                        <div
+                            class="nexus-pension-notice nexus-pension-notice--warning"
+                            role="note"
+                        >
+
+                            <div
+                                class="nexus-pension-notice__icon"
+                                aria-hidden="true"
+                            >
+                                &#9432;
+                            </div>
+
+                            <div class="nexus-pension-notice__content">
+
+                                <h4 class="nexus-pension-notice__title">
+                                    Simulation Only
+                                </h4>
+
+                                <p class="nexus-pension-notice__text">
+                                    Withdrawal requests are for controlled
+                                    system testing. Submitting a request
+                                    does not transfer money.
+                                </p>
+
+                                <p class="nexus-pension-notice__text">
+                                    The server checks your matured balance
+                                    and an administrator must review and
+                                    approve the request.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="available-balance-card">
+                            <span>Available Matured Balance</span>
+                            <h2 id="pensionAvailableMaturedBalance">
+                                GH₵0.00
+                            </h2>
+                        </div>
+
+                        <form id="pensionWithdrawalForm">
+
+                            <label for="pensionWithdrawalAmount">
+                                Amount to Withdraw (GHS)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="pensionWithdrawalAmount"
+                                name="amount"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Enter withdrawal amount"
+                                required
+                            >
+
+                            <label for="pensionWithdrawalReason">
+                                Reason (Optional)
+                            </label>
+
+                            <textarea
+                                id="pensionWithdrawalReason"
+                                name="reason"
+                                maxlength="500"
+                                rows="3"
+                                placeholder="Enter an optional reason"
+                            ></textarea>
+
+                            <button
+                                type="submit"
+                                id="pensionWithdrawalSubmitButton"
+                            >
+                                Submit Pension Withdrawal Request
+                            </button>
+
+                            <p
+                                id="pensionWithdrawalMessage"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
+
+                        </form>
+
+                    </section>
+
+                    <!-- PENSION CONTRIBUTION HISTORY -->
+
+                    <section class="dashboard-panel pension-history-panel">
+
+                        <div class="nwp-pension-history-heading">
+
+                            <div class="nwp-pension-history-title-area">
+                                <span class="nwp-pension-eyebrow">
+                                    ACCOUNT ACTIVITY
+                                </span>
+
+                                <h3>Pension Contribution History</h3>
+
+                                <p>
+                                    Confirmed Pension contributions credited
+                                    to your account.
+                                </p>
+                            </div>
+
+                            <div
+                                class="nwp-pension-history-icon"
+                                aria-hidden="true"
+                            >
+                                &#128203;
+                            </div>
+
+                        </div>
+
+                        <div class="table-container">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Date Credited</th>
+                                        <th>Amount</th>
+                                        <th>Maturity Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="pensionContributionList">
+                                    <tr>
+                                        <td colspan="5">
+                                            Loading contribution history...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                    <!-- PENSION WITHDRAWAL HISTORY -->
+
+                    <section class="dashboard-panel pension-history-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Pension Withdrawal Requests</h3>
+                                <p>
+                                    Track your Pension withdrawal requests
+                                    and their review status.
+                                </p>
+                            </div>
+
+                            <span class="card-icon">📄</span>
+                        </div>
+
+                        <div class="table-container">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Date Requested</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="pensionWithdrawalList">
+                                    <tr>
+                                        <td colspan="4">
+                                            No Pension withdrawal requests yet.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                    <!-- IMPORTANT INFORMATION -->
+
+                    <div
+                        class="nexus-pension-notice nexus-pension-notice--warning"
+                        role="note"
+                    >
+
+                        <div
+                            class="nexus-pension-notice__icon"
+                            aria-hidden="true"
+                        >
+                            !
+                        </div>
+
+                        <div class="nexus-pension-notice__content">
+
+                            <h4 class="nexus-pension-notice__title">
+                                Important Pension Information
+                            </h4>
+
+                            <p class="nexus-pension-notice__text">
+                                Your Pension account is separate from your
+                                ordinary Savings wallet. Pension contributions
+                                do not increase or decrease your Savings
+                                wallet balance.
+                            </p>
+
+                            <p class="nexus-pension-notice__text">
+                                Real-money pension operations, provider
+                                payments and production withdrawals remain
+                                disabled. This interface is for simulation
+                                and testing only.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- MEMBER PROFILE -->
+
+            <section id="memberProfile" class="dashboard-panel">
+
+                <div class="mobile-page-heading">
+
+                    <button
+                        type="button"
+                        class="mobile-back-button"
+                        onclick="showMobileDashboardScreen('home')"
+                        aria-label="Back to dashboard"
+                    >
+                        &#8592;
+                    </button>
+
                     <h2>My Profile</h2>
+
                 </div>
 
                 <h3 class="desktop-page-heading">My Profile</h3>
@@ -2110,12 +2335,12 @@
 
             </section>
 
-
             <!-- CUSTOMER SUPPORT -->
 
             <section id="memberSupport" class="dashboard-panel">
 
                 <div class="mobile-page-heading">
+
                     <button
                         type="button"
                         class="mobile-back-button"
@@ -2126,9 +2351,11 @@
                     </button>
 
                     <h2>Customer Support</h2>
+
                 </div>
 
                 <div class="support-page-intro">
+
                     <h3 class="desktop-page-heading">
                         Customer Support
                     </h3>
@@ -2138,8 +2365,8 @@
                         Submit a report and our active tellers or
                         administrators will review and respond.
                     </p>
-                </div>
 
+                </div>
 
                 <div class="support-create-card">
 
@@ -2197,7 +2424,6 @@
 
                 </div>
 
-
                 <div class="support-ticket-area">
 
                     <div class="support-section-heading">
@@ -2221,7 +2447,6 @@
 
                 </div>
 
-
                 <div
                     id="supportConversation"
                     class="support-conversation"
@@ -2229,6 +2454,7 @@
                 >
 
                     <div class="support-conversation-heading">
+
                         <div>
                             <h3 id="supportConversationSubject">
                                 Report Conversation
@@ -2243,6 +2469,7 @@
                         >
                             Close Conversation
                         </button>
+
                     </div>
 
                     <div
@@ -2287,7 +2514,6 @@
 
     </main>
 
-
     <!-- LOGIN SCREEN DEFAULT -->
 
     <script>
@@ -2301,7 +2527,6 @@
             );
         }
     </script>
-
 
     <!-- SUPABASE LIBRARY -->
 
