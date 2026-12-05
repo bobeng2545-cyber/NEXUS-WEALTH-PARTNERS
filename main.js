@@ -27,8 +27,20 @@ const nexusSupabase = window.supabase.createClient(
 );
 
 
+
 /* =========================================
-   2. NEXUS PAYSTACK PAYMENT CALLBACK
+   2. NEXUS PAYSTACK PAYMENT CALLBACKS
+
+   SAVINGS: NEXUS_
+   PENSION: NWP-PEN-
+
+   Each payment type has a separate
+   verification process.
+========================================= */
+
+
+/* =========================================
+   SAVINGS PAYMENT CALLBACK
 ========================================= */
 
 let nexusPaymentCallbackStarted = false;
@@ -53,7 +65,7 @@ async function handleNexusPaymentCallback() {
 
     try {
 
-        console.log("NEXUS: Payment reference detected:", reference);
+        console.log("NEXUS: Savings payment reference detected:", reference);
 
         const {
             data: sessionData,
@@ -71,14 +83,12 @@ async function handleNexusPaymentCallback() {
             showLogin();
 
             showMessage(
-                "Please log in to verify your deposit. " +
+                "Please log in to verify your Savings deposit. " +
                 "Your payment reference has been preserved."
             );
 
             return;
         }
-
-        console.log("NEXUS: Customer authenticated.");
 
         const response = await fetch(
             `${SUPABASE_URL}/functions/v1/nexus-verify-deposit`,
@@ -99,14 +109,11 @@ async function handleNexusPaymentCallback() {
 
         const result = await response.json().catch(() => null);
 
-        console.log("NEXUS: Verification HTTP status:", response.status);
-        console.log("NEXUS: Verification response:", result);
-
         if (!response.ok || !result || result.success !== true) {
 
             throw new Error(
                 result?.message ||
-                `Deposit verification failed. HTTP status: ${response.status}`
+                `Savings deposit verification failed. HTTP status: ${response.status}`
             );
         }
 
@@ -119,30 +126,145 @@ async function handleNexusPaymentCallback() {
             url.pathname + url.search + url.hash
         );
 
-        console.log("NEXUS: Deposit successfully verified.");
-
         showMessage(
             result.already_processed
-                ? "This deposit has already been credited."
-                : "Deposit successful! Your wallet has been credited."
+                ? "This Savings deposit has already been credited."
+                : "Savings deposit successful! Your wallet has been credited."
         );
 
         await loadDashboard(session.user);
 
     } catch (error) {
 
-        console.error("NEXUS PAYMENT VERIFICATION ERROR:", error);
+        console.error("NEXUS SAVINGS VERIFICATION ERROR:", error);
 
         nexusPaymentCallbackStarted = false;
 
         showMessage(
-            "We could not complete your deposit verification.\n\n" +
+            "We could not complete your Savings deposit verification.\n\n" +
             "Reason: " + (error.message || "Unknown error") +
             "\n\nPayment reference: " + reference +
             "\n\nYour payment has not been marked as credited."
         );
     }
 }
+
+
+/* =========================================
+   PENSION PAYMENT CALLBACK
+
+   IMPORTANT:
+   Pension verification is performed by
+   the separate server-side Paystack webhook.
+
+   The browser must NEVER call the Savings
+   verification function for Pension payments.
+========================================= */
+
+let nexusPensionPaymentCallbackStarted = false;
+
+async function handleNexusPensionPaymentCallback() {
+
+    const url = new URL(window.location.href);
+
+    const reference =
+        url.searchParams.get("reference") ||
+        url.searchParams.get("trxref");
+
+    if (
+        !reference ||
+        !/^NWP-PEN-[A-F0-9]{32}$/i.test(reference)
+    ) {
+        return;
+    }
+
+    if (nexusPensionPaymentCallbackStarted) {
+        return;
+    }
+
+    nexusPensionPaymentCallbackStarted = true;
+
+    try {
+
+        console.log(
+            "NEXUS: Pension payment return detected:",
+            reference
+        );
+
+        const {
+            data: sessionData,
+            error: sessionError
+        } = await nexusSupabase.auth.getSession();
+
+        if (sessionError) {
+            throw sessionError;
+        }
+
+        const session = sessionData.session;
+
+        if (!session?.user) {
+
+            nexusPensionPaymentCallbackStarted = false;
+
+            showLogin();
+
+            showMessage(
+                "Please log in to view your Pension payment status. " +
+                "Your Pension payment reference has been preserved."
+            );
+
+            return;
+        }
+
+        /*
+           The separate Pension Paystack webhook
+           independently verifies the transaction.
+
+           Do not call nexus-verify-deposit here.
+           Do not credit the Pension balance here.
+        */
+
+        await loadDashboard(session.user);
+
+        url.searchParams.delete("reference");
+        url.searchParams.delete("trxref");
+
+        window.history.replaceState(
+            {},
+            document.title,
+            url.pathname + url.search + url.hash
+        );
+
+        showMessage(
+            "Your Pension payment return was received. " +
+            "NEXUS will credit your single Pension balance only " +
+            "after the separate server-side Paystack verification succeeds. " +
+            "If verification is still processing, refresh your account shortly."
+        );
+
+        console.log(
+            "NEXUS: Pension dashboard refreshed. " +
+            "Server-side verification remains authoritative."
+        );
+
+    } catch (error) {
+
+        console.error(
+            "NEXUS PENSION PAYMENT CALLBACK ERROR:",
+            error
+        );
+
+        nexusPensionPaymentCallbackStarted = false;
+
+        showMessage(
+            "We could not refresh your Pension payment status.\n\n" +
+            "Reason: " + (error.message || "Unknown error") +
+            "\n\nPayment reference: " + reference +
+            "\n\nYour Pension balance has not been credited by this browser callback."
+        );
+    }
+}
+
 
 
 /* =========================================
@@ -3492,8 +3614,10 @@ nexusSupabase.auth.onAuthStateChange((event, session) => {
         Promise.resolve().then(async () => {
 
             await loadDashboard(session.user);
-
+           
             await handleNexusPaymentCallback();
+           
+            await handleNexusPensionPaymentCallback();
 
         });
 
@@ -7816,7 +7940,13 @@ async function initializeWebsite() {
 
             const page = window.location.hash.toLowerCase();
 
-            if (reference && reference.startsWith("NEXUS_")) {
+            if (
+               reference &&
+               (
+                  reference.startsWith("NEXUS_") ||
+                  reference.startsWith("NWP-PEN-")
+               )
+            ) {
 
                 showLogin();
 
