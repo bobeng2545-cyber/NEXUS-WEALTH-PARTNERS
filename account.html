@@ -2540,5 +2540,90 @@
 
     <script src="main.js"></script>
 
+    <script>
+(function () {
+    "use strict";
+
+    const destination = document.getElementById(
+        "depositDestination"
+    );
+
+    const pensionDetails = document.getElementById(
+        "depositPensionDetails"
+    );
+
+    const pensionMethod = document.getElementById(
+        "pensionDepositMethod"
+    );
+
+    const pensionPhone = document.getElementById(
+        "pensionDepositPhone"
+    );
+
+    if (
+        !destination ||
+        !pensionDetails ||
+        !pensionMethod ||
+        !pensionPhone
+    ) {
+        console.error(
+            "NEXUS: Pension payment form controls could not be found."
+        );
+        return;
+    }
+
+    function updatePensionValidation() {
+
+        const pensionSelected =
+            destination.value === "pension";
+
+        const pensionSectionVisible =
+            !pensionDetails.hidden;
+
+        const pensionActive =
+            pensionSelected && pensionSectionVisible;
+
+        pensionMethod.disabled = !pensionActive;
+        pensionPhone.disabled = !pensionActive;
+
+        pensionMethod.required = pensionActive;
+        pensionPhone.required = pensionActive;
+
+        if (!pensionActive) {
+            pensionMethod.setCustomValidity("");
+            pensionPhone.setCustomValidity("");
+        }
+    }
+
+    destination.addEventListener(
+        "change",
+        updatePensionValidation
+    );
+
+    /*
+       Watch for existing main.js code that shows
+       or hides the pension payment section.
+    */
+
+    const observer = new MutationObserver(
+        updatePensionValidation
+    );
+
+    observer.observe(
+        pensionDetails,
+        {
+            attributes: true,
+            attributeFilter: ["hidden", "style", "class"]
+        }
+    );
+
+    updatePensionValidation();
+
+    console.log(
+        "NEXUS: Pension payment validation controller initialized."
+    );
+})();
+</script>
+
 </body>
 </html>
