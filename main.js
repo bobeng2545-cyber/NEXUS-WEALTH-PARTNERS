@@ -1605,18 +1605,14 @@ async function loadMemberPension(user) {
     ===================================== */
 
     const displayZero = [
-        balanceElement,
-        dashboardBalance,
-        contributionTotalElement,
-        maturedBalanceElement,
-        unmaturedBalanceElement,
-        availableMaturedElement
-    ];
-
-   if (pensionPageBalanceElement) {
-      pensionPageBalanceElement.textContent =
-         formatMoney(pensionBalance);
-   }
+    balanceElement,
+    dashboardBalance,
+    pensionPageBalanceElement,
+    contributionTotalElement,
+    maturedBalanceElement,
+    unmaturedBalanceElement,
+    availableMaturedElement
+];
 
     displayZero.forEach(element => {
         if (element) {
@@ -1934,6 +1930,11 @@ async function loadMemberPension(user) {
     if (dashboardBalance) {
         dashboardBalance.textContent =
             formatMoney(pensionBalance);
+    }
+
+    if (pensionPageBalanceElement) {
+        pensionPageBalanceElement.textContent =
+           formatMoney(pensionBalance);
     }
 
     if (accountNumberElement) {
