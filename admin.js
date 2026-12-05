@@ -26,6 +26,32 @@ const nexusAdminSupabase = window.supabase.createClient(
 );
 
 
+async function verifyMyNexusPensionClassification() {
+    const { data, error } = await nexusAdminSupabase.rpc(
+        "admin_configure_nexus_pension_subaccounts",
+        {
+            p_account_id: "a9bffe52-65c2-4f6f-8ead-dfe7f22d3e64",
+            p_member_sector: "formal",
+            p_mandatory_scheme_status: "covered",
+            p_note: "Administrator verified formal sector member with mandatory pension coverage."
+        }
+    );
+
+    if (error) {
+        console.error("Pension classification verification failed:", error);
+        alert("Verification failed: " + error.message);
+        return;
+    }
+
+    console.log("Pension verification result:", data);
+
+    alert(
+        data?.message ||
+        "Pension classification verification completed. Check the result."
+    );
+}
+
+
 /* =========================================================
    2. ADMINISTRATOR SETTINGS
 ========================================================= */
