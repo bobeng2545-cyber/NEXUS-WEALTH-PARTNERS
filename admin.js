@@ -7688,6 +7688,7 @@ function updateAdminPensionClassificationFields() {
 }
 
 
+
 function getAdminPensionAccountActionDetails(account, action) {
 
     const details = {
@@ -7712,13 +7713,19 @@ function getAdminPensionAccountActionDetails(account, action) {
         reactivate: {
             title: "Reactivate Pension Account",
             description:
-                "This restores the suspended account and only the subaccounts that were active before suspension. Existing balances will not be changed."
+                "This requests reactivation of a suspended pension account. Existing balances will not be changed."
         },
 
         close: {
             title: "Close Pension Account",
             description:
-                "This permanently closes an eligible account. The database will reject closure unless the main account and every subaccount have exactly zero balances. No balance will be withdrawn, transferred or cleared."
+                "This closes an eligible pension account. The database applies its closure rules. No balance will be withdrawn, transferred or cleared."
+        },
+
+        reopen: {
+            title: "Reopen Permanently Closed Pension Account",
+            description:
+                "This restores the account and its subaccounts to the statuses recorded in the original closure audit. Existing balances will not be changed. No payment or ledger transaction will be initiated."
         }
     };
 
@@ -7727,6 +7734,7 @@ function getAdminPensionAccountActionDetails(account, action) {
         description: "Select a valid account action."
     };
 }
+
 
 
 /* =========================================================
@@ -7743,14 +7751,17 @@ function openAdminPensionAccountActionPanel(accountId, action) {
 
         return;
     }
+   
+   
+   const allowedActions = [
+      "activate",
+      "configure",
+      "suspend",
+      "reactivate",
+      "close",
+      "reopen"
+   ];
 
-    const allowedActions = [
-        "activate",
-        "configure",
-        "suspend",
-        "reactivate",
-        "close"
-    ];
 
     if (!allowedActions.includes(action)) {
 
@@ -7761,27 +7772,33 @@ function openAdminPensionAccountActionPanel(accountId, action) {
 
     const status = normalizeAdminStatus(account.status);
 
-    const actionAllowed =
-        (
-            action === "activate" &&
-            status === "pending"
-        ) ||
-        (
-            action === "configure" &&
-            status === "active"
-        ) ||
-        (
-            action === "suspend" &&
-            status === "operational"
-        ) ||
-        (
-            action === "reactivate" &&
-            status === "suspended"
-        ) ||
-        (
-            action === "close" &&
-            ["operational", "suspended"].includes(status)
-        );
+    
+const actionAllowed =
+    (
+        action === "activate" &&
+        status === "pending"
+    ) ||
+    (
+        action === "configure" &&
+        status === "active"
+    ) ||
+    (
+        action === "suspend" &&
+        status === "operational"
+    ) ||
+    (
+        action === "reactivate" &&
+        status === "suspended"
+    ) ||
+    (
+        action === "close" &&
+        ["operational", "suspended"].includes(status)
+    ) ||
+    (
+        action === "reopen" &&
+        status === "closed"
+    );
+
 
     if (!actionAllowed) {
 
@@ -7918,16 +7935,20 @@ function openAdminPensionAccountActionPanel(accountId, action) {
         updateAdminPensionClassificationFields();
     }
 
-    submitButton.textContent =
-        action === "activate"
-            ? "Activate Account"
-            : action === "configure"
-                ? "Verify and Configure"
-                : action === "suspend"
-                    ? "Suspend Account"
-                    : action === "reactivate"
-                        ? "Reactivate Account"
-                        : "Close Account";
+    
+submitButton.textContent =
+    action === "activate"
+        ? "Activate Account"
+        : action === "configure"
+            ? "Verify and Configure"
+            : action === "suspend"
+                ? "Suspend Account"
+                : action === "reactivate"
+                    ? "Reactivate Account"
+                    : action === "close"
+                        ? "Close Account"
+                        : "Reopen Account";
+
 
     submitButton.disabled = false;
 
@@ -8004,37 +8025,44 @@ async function executeAdminPensionAccountAction() {
 
     const currentStatus = normalizeAdminStatus(account.status);
 
-    const actionRules = {
-        activate: {
-            status: "pending",
-            rpc: "admin_activate_nexus_pension_account",
-            description: "activate this pending pension account"
-        },
+    
+const actionRules = {
+    activate: {
+        status: "pending",
+        rpc: "admin_activate_nexus_pension_account",
+        description: "activate this pending pension account"
+    },
 
-        configure: {
-            status: "active",
-            rpc: "admin_configure_nexus_pension_subaccounts",
-            description: "verify classification and configure this pension account"
-        },
+    configure: {
+        status: "active",
+        rpc: "admin_configure_nexus_pension_subaccounts",
+        description: "verify classification and configure this pension account"
+    },
 
-        suspend: {
-            status: "operational",
-            rpc: "admin_suspend_nexus_pension_account",
-            description: "suspend this operational pension account"
-        },
+    suspend: {
+        status: "operational",
+        rpc: "admin_suspend_nexus_pension_account",
+        description: "suspend this operational pension account"
+    },
 
-        reactivate: {
-            status: "suspended",
-            rpc: "admin_reactivate_nexus_pension_account",
-            description: "reactivate this suspended pension account"
-        },
+    reactivate: {
+        status: "suspended",
+        rpc: "admin_reactivate_nexus_pension_account",
+        description: "reactivate this suspended pension account"
+    },
 
-        close: {
-            statuses: ["operational", "suspended"],
-            rpc: "admin_close_nexus_pension_account",
-            description: "permanently close this pension account"
-        }
-    };
+    close: {
+        statuses: ["operational", "suspended"],
+        rpc: "admin_close_nexus_pension_account",
+        description: "permanently close this pension account"
+    },
+
+    reopen: {
+        status: "closed",
+        rpc: "admin_reopen_closed_nexus_pension_account",
+        description: "reopen this permanently closed pension account"
+    }
+};
 
     const rule = actionRules[action];
 
@@ -8137,30 +8165,40 @@ async function executeAdminPensionAccountAction() {
         currentStatus.toUpperCase() +
         "\n\n";
 
-    if (action === "close") {
+    
+if (action === "close") {
 
-        confirmationMessage +=
-            "IMPORTANT: The database will only permit closure if the main account and every subaccount have exactly zero balances.\n\n" +
-            "No money will be withdrawn, transferred, cleared or altered.";
-    } else if (action === "suspend") {
+    confirmationMessage +=
+        "The database will apply its pension account closure rules. No money will be withdrawn, transferred or cleared.";
 
-        confirmationMessage +=
-            "The account and its active subaccounts will be suspended. Balances will remain unchanged.";
-    } else if (action === "reactivate") {
+} else if (action === "reopen") {
 
-        confirmationMessage +=
-            "Only subaccounts that were active before suspension will be restored. Balances will remain unchanged.";
-    } else if (action === "configure") {
+    confirmationMessage +=
+        "The account and its subaccounts will be restored to the statuses recorded in the original closure audit. Existing balances will remain unchanged. No payment, withdrawal, transfer or ledger posting will occur.";
 
-        confirmationMessage +=
-            "This creates the required zero-balance subaccounts and changes the account status to operational.\n\n" +
-            "Formal sector: retirement subaccount.\n" +
-            "Informal sector: retirement and personal savings subaccounts.";
-    } else if (action === "activate") {
+} else if (action === "suspend") {
 
-        confirmationMessage +=
-            "This changes the account status from pending to active. Classification and subaccount configuration will remain a separate step.";
-    }
+    confirmationMessage +=
+        "The account and its active subaccounts will be suspended. Balances will remain unchanged.";
+
+} else if (action === "reactivate") {
+
+    confirmationMessage +=
+        "This requests reactivation of the suspended account. Balances will remain unchanged.";
+
+} else if (action === "configure") {
+
+    confirmationMessage +=
+        "This creates the required zero-balance subaccounts and changes the account status to operational.\n\n" +
+        "Formal sector: retirement subaccount.\n" +
+        "Informal sector: retirement and personal savings subaccounts.";
+
+} else if (action === "activate") {
+
+    confirmationMessage +=
+        "This changes the account status from pending to active. Classification and subaccount configuration will remain a separate step.";
+}
+
 
     confirmationMessage +=
         "\n\nThis is a simulation-only pension management action. No real money will be processed.";
@@ -8548,18 +8586,27 @@ async function loadAdminPensionAccounts() {
                     label: "Close"
                 });
 
-            } else if (status === "suspended") {
+            
+} else if (status === "suspended") {
 
-                actions.push({
-                    action: "reactivate",
-                    label: "Reactivate"
-                });
+    actions.push({
+        action: "reactivate",
+        label: "Reactivate"
+    });
 
-                actions.push({
-                    action: "close",
-                    label: "Close"
-                });
-            }
+    actions.push({
+        action: "close",
+        label: "Close"
+    });
+
+} else if (status === "closed") {
+
+    actions.push({
+        action: "reopen",
+        label: "Reopen"
+    });
+}
+
 
             if (actions.length === 0) {
 
