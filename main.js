@@ -2084,151 +2084,201 @@ async function loadMemberPension(user) {
     }
 
 
-    /* =====================================
-       LOAD ACTUAL PENSION CONTRIBUTIONS
-       NOT CONTRIBUTION REQUESTS
-    ===================================== */
+    
+/* =====================================
+   LOAD ACTUAL PENSION CONTRIBUTIONS
+   USING SECURE MATURITY HISTORY RPC
+   NOT CONTRIBUTION REQUESTS
+===================================== */
 
-    const {
-        data: contributionRecords,
-        error: contributionError
-    } = await nexusSupabase
-        .from("nexus_pension_contributions")
-        .select(`
-            id,
-            amount,
-            currency,
-            payment_method,
-            provider_reference,
-            internal_reference,
-            status,
-            processed_at,
-            created_at
-        `)
-        .eq("account_id", account.id)
-        .eq("member_user_id", user.id)
-        .order("created_at", {
-            ascending: false
-        })
-        .limit(100);
+const {
+    data: contributionHistory,
+    error: contributionError
+} = await nexusSupabase.rpc(
+    "get_my_nexus_pension_test_contribution_history"
+);
 
 
-    if (contributionError) {
+if (contributionError) {
 
-        console.error(
-            "Pension contribution history error:",
-            contributionError
+    console.error(
+        "Pension contribution history error:",
+        contributionError
+    );
+
+    throw contributionError;
+}
+
+if (
+    !contributionHistory ||
+    contributionHistory.success !== true
+) {
+    throw new Error(
+        contributionHistory?.message ||
+        "Unable to load Pension contribution history."
+    );
+}
+
+const contributions =
+    Array.isArray(contributionHistory.contributions)
+        ? contributionHistory.contributions
+        : [];
+
+const postedContributions =
+    contributions.filter(contribution =>
+        String(contribution.status || "").toLowerCase() === "posted"
+    );
+
+
+/* =====================================
+   DISPLAY CONTRIBUTION COUNT
+===================================== */
+
+if (contributionCountElement) {
+
+    contributionCountElement.textContent =
+        postedContributions.length.toLocaleString("en-GH");
+}
+
+const historyTotalElement =
+    getElement("pensionHistoryTotal");
+
+if (historyTotalElement) {
+
+    historyTotalElement.textContent =
+        postedContributions.length.toLocaleString("en-GH");
+}
+
+
+/* =====================================
+   DISPLAY LAST SUCCESSFUL CONTRIBUTION
+===================================== */
+
+if (lastContributionElement) {
+
+    const latestContribution =
+        postedContributions[0];
+
+    lastContributionElement.textContent =
+        latestContribution
+            ? formatPensionDate(
+                latestContribution.date_credited
+            )
+            : "No successful contribution yet";
+}
+
+
+/* =====================================
+   DISPLAY CONTRIBUTION HISTORY
+   TABLE: 5 COLUMNS
+
+   1. Reference
+   2. Date Credited
+   3. Amount
+   4. Maturity Date
+   5. Status
+===================================== */
+
+if (contributionList) {
+
+    contributionList.replaceChildren();
+
+    if (postedContributions.length === 0) {
+
+        showTableMessage(
+            contributionList,
+            "No successful Pension contributions yet.",
+            5
         );
 
-        throw contributionError;
-    }
+    } else {
 
-    const contributions =
-        Array.isArray(contributionRecords)
-            ? contributionRecords
-            : [];
+        postedContributions.forEach(contribution => {
 
-    const postedContributions =
-        contributions.filter(item =>
-            String(item.status || "").toLowerCase() === "posted"
-        );
+            const row = document.createElement("tr");
 
+            const reference =
+                contribution.reference ||
+                "Reference unavailable";
 
-    /* =====================================
-       DISPLAY CONTRIBUTION COUNT
-    ===================================== */
+            const dateCredited =
+                contribution.date_credited
+                    ? formatPensionDate(
+                        contribution.date_credited
+                    )
+                    : "Date unavailable";
 
-    if (contributionCountElement) {
-        contributionCountElement.textContent =
-            postedContributions.length.toLocaleString("en-GH");
-    }
+            const amount =
+                formatMoney(
+                    Number(contribution.amount) || 0
+                );
 
-    const historyTotalElement =
-        getElement("pensionHistoryTotal");
+            const maturityDate =
+                contribution.maturity_date
+                    ? formatPensionDate(
+                        contribution.maturity_date
+                    )
+                    : "Not available";
 
-    if (historyTotalElement) {
-        historyTotalElement.textContent =
-            postedContributions.length.toLocaleString("en-GH");
-    }
+            const maturityStatus =
+                String(
+                    contribution.maturity_status || ""
+                ).trim().toLowerCase();
 
+            let statusLabel = "Status unavailable";
 
-    /* =====================================
-       DISPLAY LAST SUCCESSFUL CONTRIBUTION
-    ===================================== */
+            if (maturityStatus === "matured") {
 
-    if (lastContributionElement) {
+                statusLabel = "Matured";
 
-        const latestContribution =
-            postedContributions[0];
+            } else if (
+                maturityStatus === "not_yet_matured"
+            ) {
 
-        lastContributionElement.textContent =
-            latestContribution
-                ? formatPensionDate(
-                    latestContribution.processed_at ||
-                    latestContribution.created_at
-                )
-                : "No successful contribution yet";
-    }
+                statusLabel = "Not Yet Matured";
+            }
 
 
-    /* =====================================
-       DISPLAY CONTRIBUTION HISTORY
-       TABLE: 5 COLUMNS
-    ===================================== */
-
-    if (contributionList) {
-
-        contributionList.replaceChildren();
-
-        if (postedContributions.length === 0) {
-
-            showTableMessage(
-                contributionList,
-                "No successful Pension contributions yet.",
-                5
+            // 1. Reference
+            addTableCell(
+                row,
+                reference
             );
 
-        } else {
+            // 2. Date Credited
+            addTableCell(
+                row,
+                dateCredited
+            );
 
-            postedContributions.forEach(contribution => {
+            // 3. Amount
+            addTableCell(
+                row,
+                amount
+            );
 
-                const row = document.createElement("tr");
+            // 4. Maturity Date
+            addTableCell(
+                row,
+                maturityDate
+            );
 
-                const reference =
-                    contribution.provider_reference ||
-                    contribution.internal_reference ||
-                    "Reference unavailable";
+            // 5. Maturity Status
+            addTableCell(
+                row,
+                statusLabel
+            );
 
-                const method =
-                    String(contribution.payment_method || "Paystack")
-                        .replace(/[_-]+/g, " ")
-                        .replace(/\b\w/g, character =>
-                            character.toUpperCase()
-                        );
-
-                addTableCell(
-                    row,
-                    formatPensionDate(
-                        contribution.processed_at ||
-                        contribution.created_at
-                    )
-                );
-
-                addTableCell(
-                    row,
-                    formatMoney(Number(contribution.amount) || 0)
-                );
-
-                addTableCell(row, method);
-
-                addTableCell(row, reference);
-
-                addTableCell(row, "Posted");
-
-                contributionList.appendChild(row);
-            });
-        }
+            contributionList.appendChild(row);
+        });
     }
+}
+
+
+/* =====================================
+   END OF PENSION CONTRIBUTION HISTORY
+===================================== */
+
 
 
     /* =====================================
