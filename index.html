@@ -6,8 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-        content="Nexus Wealth Partners helps members build disciplined savings habits, manage their wallets and monitor their financial progress.">
+    <meta name="description" content="Nexus Wealth Partners provides digital savings, wallet management, pension account access and transparent financial account monitoring.">
 
     <meta name="theme-color" content="#102b46">
 
@@ -15,23 +14,28 @@
 
     <link rel="stylesheet" href="style.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         /* =========================================
            NEXUS WEALTH PARTNERS
-           PREMIUM HOMEPAGE DESIGN
+           PREMIUM PUBLIC HOMEPAGE
         ========================================= */
 
         :root {
-            --nexus-green: #087443;
-            --nexus-dark-green: #055a34;
             --nexus-navy: #102b46;
-            --nexus-gold: #d5ad58;
-            --nexus-light: #f5f8f6;
+            --nexus-deep: #0a1e32;
+            --nexus-green: #087443;
+            --nexus-green-light: #eaf5ef;
+            --nexus-gold: #c9a45c;
             --nexus-white: #ffffff;
-            --nexus-text: #344454;
-            --nexus-muted: #748292;
-            --nexus-border: #e7ece9;
-            --nexus-shadow: 0 15px 45px rgba(16, 43, 70, .08);
+            --nexus-text: #24364a;
+            --nexus-muted: #718096;
+            --nexus-bg: #f6f8fa;
+            --nexus-border: #e7edf0;
+            --nexus-shadow: 0 15px 45px rgba(16,43,70,.08);
         }
 
         * {
@@ -40,25 +44,33 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 90px;
+            scroll-padding-top: 85px;
         }
 
         body {
             margin: 0;
-            font-family: "Segoe UI", Arial, sans-serif;
+            font-family: "DM Sans", sans-serif;
             color: var(--nexus-text);
             background: #fff;
             line-height: 1.7;
             overflow-x: hidden;
         }
 
+        body, button, input {
+            font-family: "DM Sans", sans-serif;
+        }
+
         a {
             text-decoration: none;
         }
 
-        button,
-        a {
-            -webkit-tap-highlight-color: transparent;
+        button {
+            font: inherit;
+        }
+
+        .nexus-container {
+            width: min(1160px, calc(100% - 44px));
+            margin: auto;
         }
 
         /* =========================================
@@ -69,16 +81,17 @@
             position: sticky;
             top: 0;
             z-index: 1000;
+            width: 100%;
+            min-height: 82px;
+            padding: 0 max(calc((100% - 1160px) / 2), 22px);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 25px;
-            width: 100%;
-            min-height: 82px;
-            padding: 12px 7%;
             background: rgba(255,255,255,.97);
-            border-bottom: 1px solid var(--nexus-border);
-            box-shadow: 0 3px 15px rgba(0,0,0,.025);
+            border-bottom: 1px solid rgba(16,43,70,.07);
+            box-shadow: 0 3px 18px rgba(16,43,70,.035);
+            backdrop-filter: blur(15px);
         }
 
         .brand-logo {
@@ -92,49 +105,53 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 45px;
-            height: 45px;
-            background: var(--nexus-green);
-            color: #fff;
+            width: 46px;
+            height: 46px;
             border-radius: 12px;
-            font-size: 27px;
-            font-weight: 900;
+            color: white;
+            background: var(--nexus-green);
+            font-family: Manrope, sans-serif;
+            font-size: 29px;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(8,116,67,.2);
         }
 
         .brand-text {
             display: flex;
             flex-direction: column;
-            line-height: 1.25;
+            line-height: 1.2;
         }
 
         .brand-text strong {
             color: var(--nexus-navy);
+            font-family: Manrope, sans-serif;
             font-size: 19px;
-            font-weight: 900;
+            font-weight: 800;
             letter-spacing: 1px;
         }
 
         .brand-text small {
+            margin-top: 4px;
             color: var(--nexus-green);
             font-size: 9px;
             font-weight: 800;
-            letter-spacing: 1.6px;
+            letter-spacing: 2px;
         }
 
         .public-navigation ul {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 29px;
             padding: 0;
             margin: 0;
             list-style: none;
         }
 
         .public-navigation a {
-            color: #455466;
+            color: #536477;
             font-size: 13px;
             font-weight: 700;
-            transition: color .2s;
+            transition: color .2s ease;
         }
 
         .public-navigation a:hover {
@@ -150,11 +167,11 @@
         .header-login,
         .header-register {
             display: inline-flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             min-height: 43px;
             padding: 0 20px;
-            border-radius: 8px;
+            border-radius: 7px;
             font-size: 13px;
             font-weight: 800;
             transition: .2s ease;
@@ -166,17 +183,31 @@
         }
 
         .header-login:hover {
-            background: #eff8f2;
+            background: var(--nexus-green-light);
         }
 
         .header-register {
-            color: #fff;
+            color: white;
             background: var(--nexus-green);
         }
 
         .header-register:hover {
-            background: var(--nexus-dark-green);
+            background: #065b35;
             transform: translateY(-2px);
+        }
+
+        .mobile-menu-button {
+            display: none;
+            width: 43px;
+            height: 43px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--nexus-border);
+            border-radius: 8px;
+            background: white;
+            color: var(--nexus-navy);
+            font-size: 23px;
+            cursor: pointer;
         }
 
         /* =========================================
@@ -186,26 +217,30 @@
         .hero-section {
             position: relative;
             display: grid;
-            grid-template-columns: 1.05fr .95fr;
+            grid-template-columns: 1.08fr .92fr;
             align-items: center;
-            gap: 55px;
+            gap: 50px;
             min-height: 620px;
-            padding: 90px 8%;
-            overflow: hidden;
+            padding: 90px max(calc((100% - 1160px) / 2), 22px);
+            color: white;
             background:
-                radial-gradient(circle at 85% 15%, rgba(8,116,67,.13), transparent 32%),
-                linear-gradient(120deg, #f8fbf9 0%, #edf5ef 100%);
+                radial-gradient(circle at 80% 20%, rgba(8,116,67,.3), transparent 35%),
+                linear-gradient(120deg, #0a1e32 0%, #102b46 65%, #123c36 100%);
+            overflow: hidden;
         }
 
         .hero-section::before {
             content: "";
             position: absolute;
-            width: 400px;
-            height: 400px;
-            right: -180px;
-            bottom: -220px;
-            border: 1px solid rgba(8,116,67,.15);
+            width: 500px;
+            height: 500px;
+            right: -200px;
+            bottom: -300px;
+            border: 1px solid rgba(255,255,255,.1);
             border-radius: 50%;
+            box-shadow:
+                0 0 0 60px rgba(255,255,255,.025),
+                0 0 0 120px rgba(255,255,255,.02);
         }
 
         .hero-content {
@@ -214,39 +249,43 @@
             max-width: 620px;
         }
 
-        .hero-label,
-        .section-label {
-            display: inline-block;
-            color: var(--nexus-green);
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            color: #a6d6ba;
             font-size: 11px;
-            font-weight: 900;
+            font-weight: 800;
             letter-spacing: 2px;
         }
 
-        .hero-label {
-            padding: 9px 14px;
-            background: #e4f1e8;
-            border-radius: 5px;
+        .hero-label::before {
+            content: "";
+            width: 27px;
+            height: 2px;
+            background: var(--nexus-gold);
         }
 
         .hero-content h1 {
-            margin: 25px 0 20px;
-            color: var(--nexus-navy);
-            font-size: clamp(42px, 5vw, 67px);
-            line-height: 1.12;
-            letter-spacing: -2px;
-            font-weight: 900;
+            margin: 0;
+            font-family: Manrope, sans-serif;
+            font-size: clamp(43px, 5.2vw, 68px);
+            font-weight: 800;
+            line-height: 1.13;
+            letter-spacing: -2.5px;
         }
 
         .hero-content h1 span {
             display: block;
-            color: var(--nexus-green);
+            color: #8bc7a5;
         }
 
         .hero-description {
-            max-width: 520px;
-            color: #617080;
-            font-size: 16px;
+            max-width: 510px;
+            margin: 25px 0 30px;
+            color: #c0cfda;
+            font-size: 15px;
             line-height: 1.9;
         }
 
@@ -254,7 +293,6 @@
             display: flex;
             flex-wrap: wrap;
             gap: 13px;
-            margin-top: 32px;
         }
 
         .hero-primary-btn,
@@ -262,105 +300,93 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
             min-height: 52px;
             padding: 0 23px;
-            border-radius: 8px;
+            border-radius: 7px;
             font-size: 13px;
             font-weight: 800;
             transition: .25s ease;
         }
 
         .hero-primary-btn {
-            color: #fff;
+            color: white;
             background: var(--nexus-green);
-            box-shadow: 0 8px 20px rgba(8,116,67,.17);
         }
 
         .hero-primary-btn:hover {
-            background: var(--nexus-dark-green);
+            background: #0a9156;
             transform: translateY(-3px);
         }
 
-        .hero-primary-btn span {
-            font-size: 19px;
-        }
-
         .hero-secondary-btn {
-            color: var(--nexus-navy);
-            background: #fff;
-            border: 1px solid #dce7df;
+            color: white;
+            border: 1px solid rgba(255,255,255,.35);
         }
 
         .hero-secondary-btn:hover {
-            border-color: var(--nexus-green);
-            color: var(--nexus-green);
+            background: rgba(255,255,255,.1);
         }
 
         .hero-trust-text {
             display: flex;
             align-items: center;
-            gap: 9px;
-            margin-top: 28px;
-            color: #637469;
+            gap: 10px;
+            margin-top: 27px;
+            color: #c0d4ca;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .hero-trust-text span {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
             color: #fff;
             background: var(--nexus-green);
-            border-radius: 50%;
         }
 
-        /* HERO FINANCIAL VISUAL */
+        /* HERO VISUAL */
 
         .hero-visual {
             position: relative;
             display: flex;
-            align-items: center;
             justify-content: center;
-            min-height: 390px;
+            align-items: center;
+            min-height: 400px;
         }
 
         .hero-decoration {
             position: absolute;
-            width: 350px;
-            height: 350px;
-            background: linear-gradient(145deg, #0a8b50, #064c32);
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(255,255,255,.1);
             border-radius: 50%;
-            opacity: .12;
+            box-shadow:
+                0 0 0 35px rgba(255,255,255,.025),
+                0 0 0 70px rgba(255,255,255,.02);
         }
 
         .hero-finance-card {
             position: relative;
             z-index: 2;
-            width: 100%;
-            max-width: 420px;
-            padding: 30px;
-            color: #fff;
-            background: linear-gradient(145deg, #153c5c, #102b46 75%);
-            border: 1px solid rgba(255,255,255,.13);
-            border-radius: 20px;
-            box-shadow: 0 30px 65px rgba(16,43,70,.23);
-            transform: rotate(-2deg);
+            width: min(100%, 390px);
+            padding: 29px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 17px;
+            background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.06));
+            box-shadow: 0 30px 70px rgba(0,0,0,.25);
+            backdrop-filter: blur(18px);
         }
 
         .finance-card-top {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            padding-bottom: 22px;
-            border-bottom: 1px solid rgba(255,255,255,.15);
-        }
-
-        .finance-card-top span:first-child {
-            color: #b8cbbf;
+            align-items: center;
+            color: #b8d6c6;
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 1.5px;
@@ -372,24 +398,24 @@
         }
 
         .finance-card-main {
-            padding: 35px 0;
+            padding: 45px 0;
         }
 
         .finance-card-main > span {
-            color: #c3d4cb;
+            color: #b8d6c6;
             font-size: 12px;
         }
 
         .finance-card-main h2 {
-            margin: 8px 0 12px;
-            color: #fff;
-            font-size: 34px;
-            line-height: 1.2;
+            margin: 12px 0;
+            color: white;
+            font-family: Manrope, sans-serif;
+            font-size: 29px;
+            line-height: 1.3;
         }
 
         .finance-card-main p {
-            max-width: 310px;
-            color: #bdcbd3;
+            color: #c5d5dc;
             font-size: 13px;
             line-height: 1.8;
         }
@@ -397,69 +423,95 @@
         .finance-card-bottom {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            padding-top: 22px;
-            border-top: 1px solid rgba(255,255,255,.15);
+            gap: 8px;
+            padding-top: 19px;
+            border-top: 1px solid rgba(255,255,255,.16);
         }
 
         .finance-card-bottom span {
-            padding: 10px 5px;
-            color: #d9e8df;
-            background: rgba(255,255,255,.08);
-            border-radius: 6px;
             text-align: center;
+            color: #c8d9d1;
             font-size: 10px;
-            font-weight: 900;
-            letter-spacing: 1px;
-        }
-
-        .floating-note {
-            position: absolute;
-            z-index: 3;
-            right: -5px;
-            bottom: 18px;
-            padding: 15px 20px;
-            color: var(--nexus-navy);
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: var(--nexus-shadow);
-            font-size: 12px;
             font-weight: 800;
+            letter-spacing: 1.2px;
         }
 
-        .floating-note span {
+        /* =========================================
+           TRUST STRIP
+        ========================================= */
+
+        .trust-strip {
+            position: relative;
+            z-index: 3;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            width: min(1060px, calc(100% - 44px));
+            margin: -36px auto 0;
+            padding: 24px 30px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: var(--nexus-shadow);
+        }
+
+        .trust-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 13px;
+            padding: 8px;
+        }
+
+        .trust-item:not(:last-child) {
+            border-right: 1px solid var(--nexus-border);
+        }
+
+        .trust-icon {
+            font-size: 26px;
+        }
+
+        .trust-item strong {
             display: block;
-            color: var(--nexus-green);
+            color: var(--nexus-navy);
+            font-size: 13px;
+        }
+
+        .trust-item small {
+            display: block;
+            color: var(--nexus-muted);
             font-size: 11px;
         }
 
         /* =========================================
-           GENERAL SECTIONS
+           COMMON SECTION STYLING
         ========================================= */
 
-        .about-section,
-        .why-nexus-section,
-        .savings-section,
-        .pension-section {
-            padding: 90px 8%;
-        }
-
-        .why-nexus-section {
-            background: var(--nexus-light);
+        .nexus-section {
+            padding: 100px 0;
         }
 
         .section-heading {
-            max-width: 700px;
-            margin: 0 auto 45px;
+            max-width: 690px;
+            margin: 0 auto 50px;
             text-align: center;
         }
 
+        .section-label {
+            display: inline-block;
+            margin-bottom: 13px;
+            color: var(--nexus-green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
         .section-heading h2 {
-            margin: 13px 0;
+            margin: 0;
             color: var(--nexus-navy);
-            font-size: clamp(28px, 3.5vw, 39px);
+            font-family: Manrope, sans-serif;
+            font-size: clamp(29px, 3.5vw, 41px);
+            font-weight: 800;
             line-height: 1.25;
-            font-weight: 900;
+            letter-spacing: -1px;
         }
 
         .section-heading h2 span {
@@ -467,7 +519,8 @@
         }
 
         .section-heading p {
-            margin: 0;
+            margin: 17px auto 0;
+            max-width: 620px;
             color: var(--nexus-muted);
             font-size: 14px;
             line-height: 1.9;
@@ -477,26 +530,28 @@
            ABOUT
         ========================================= */
 
-        .about-content {
+        .about-section {
+            background: white;
+        }
+
+        .about-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 22px;
-            max-width: 1150px;
-            margin: auto;
         }
 
         .about-feature {
-            padding: 30px 25px;
-            background: #fff;
+            padding: 31px 27px;
             border: 1px solid var(--nexus-border);
-            border-radius: 13px;
+            border-radius: 12px;
+            background: white;
             transition: .25s ease;
         }
 
         .about-feature:hover {
             transform: translateY(-6px);
+            border-color: #a8d3b8;
             box-shadow: var(--nexus-shadow);
-            border-color: #b6d8c4;
         }
 
         .feature-icon {
@@ -505,15 +560,16 @@
             justify-content: center;
             width: 53px;
             height: 53px;
-            margin-bottom: 20px;
-            background: #e9f4ed;
+            margin-bottom: 23px;
             border-radius: 12px;
+            background: var(--nexus-green-light);
             font-size: 25px;
         }
 
         .about-feature h3 {
-            margin: 0 0 10px;
+            margin: 0 0 12px;
             color: var(--nexus-navy);
+            font-family: Manrope, sans-serif;
             font-size: 19px;
         }
 
@@ -525,51 +581,52 @@
         }
 
         /* =========================================
-           BENEFITS
+           SERVICES
         ========================================= */
 
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 18px;
-            max-width: 1200px;
-            margin: auto;
+        .services-section {
+            background: var(--nexus-bg);
         }
 
-        .benefit-card {
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .service-card {
             padding: 27px 22px;
-            background: #fff;
             border: 1px solid var(--nexus-border);
             border-radius: 12px;
+            background: white;
             transition: .25s ease;
         }
 
-        .benefit-card:hover {
+        .service-card:hover {
             transform: translateY(-5px);
             box-shadow: var(--nexus-shadow);
         }
 
-        .benefit-card > span {
+        .service-icon {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 48px;
-            height: 48px;
-            margin-bottom: 18px;
-            color: var(--nexus-green);
-            background: #eaf4ed;
+            width: 49px;
+            height: 49px;
+            margin-bottom: 20px;
             border-radius: 11px;
-            font-size: 22px;
-            font-weight: 900;
+            background: #eef5f2;
+            font-size: 23px;
         }
 
-        .benefit-card h3 {
-            margin: 0 0 9px;
+        .service-card h3 {
+            margin: 0 0 10px;
             color: var(--nexus-navy);
+            font-family: Manrope, sans-serif;
             font-size: 16px;
         }
 
-        .benefit-card p {
+        .service-card p {
             margin: 0;
             color: var(--nexus-muted);
             font-size: 12px;
@@ -581,24 +638,23 @@
         ========================================= */
 
         .savings-section {
-            background: #fff;
+            background: white;
         }
 
         .savings-plans-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 19px;
-            max-width: 1200px;
-            margin: auto;
         }
 
         .savings-plan-card {
             position: relative;
-            padding: 27px 23px;
-            background: #fff;
+            padding: 28px 23px;
             border: 1px solid var(--nexus-border);
-            border-radius: 13px;
+            border-radius: 12px;
+            background: white;
             transition: .25s ease;
+            overflow: hidden;
         }
 
         .savings-plan-card:hover {
@@ -610,152 +666,264 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 53px;
-            height: 53px;
-            margin-bottom: 20px;
-            color: var(--nexus-green);
-            background: #eaf4ed;
+            width: 50px;
+            height: 50px;
+            margin-bottom: 22px;
             border-radius: 12px;
-            font-size: 25px;
+            background: var(--nexus-green-light);
+            font-size: 23px;
         }
 
         .plan-frequency {
             color: var(--nexus-green);
-            font-size: 10px;
-            font-weight: 900;
-            letter-spacing: 1.2px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
         }
 
         .savings-plan-card h3 {
-            margin: 10px 0;
+            margin: 9px 0;
             color: var(--nexus-navy);
-            font-size: 19px;
+            font-family: Manrope, sans-serif;
+            font-size: 18px;
         }
 
         .savings-plan-card p {
             margin: 0;
             color: var(--nexus-muted);
-            font-size: 13px;
+            font-size: 12px;
             line-height: 1.9;
         }
 
         .featured-plan {
-            background: var(--nexus-navy);
-            border-color: var(--nexus-navy);
+            border-color: var(--nexus-green);
+            background: linear-gradient(145deg, #f3faf6, white);
         }
 
-        .featured-plan .plan-icon {
-            color: var(--nexus-gold);
-            background: rgba(255,255,255,.1);
-        }
-
-        .featured-plan .plan-frequency {
-            color: var(--nexus-gold);
-        }
-
-        .featured-plan h3 {
-            color: #fff;
-        }
-
-        .featured-plan p {
-            color: #bdcbd3;
+        .featured-plan::after {
+            content: "GOAL";
+            position: absolute;
+            top: 17px;
+            right: -27px;
+            width: 105px;
+            padding: 5px;
+            transform: rotate(42deg);
+            background: var(--nexus-green);
+            color: white;
+            text-align: center;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
         }
 
         /* =========================================
-           PENSION AND SAVINGS INFORMATION
+           PENSION SECTION
         ========================================= */
 
         .pension-section {
-            background: #f5f8f6;
+            position: relative;
+            padding: 90px 0;
+            background: linear-gradient(115deg, #102b46, #123e36);
+            overflow: hidden;
         }
 
-        .account-options-grid {
+        .pension-section::before {
+            content: "";
+            position: absolute;
+            right: -100px;
+            top: -150px;
+            width: 450px;
+            height: 450px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 50%;
+            box-shadow: 0 0 0 55px rgba(255,255,255,.025);
+        }
+
+        .pension-layout {
+            position: relative;
+            z-index: 2;
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 25px;
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        .account-option {
-            padding: 32px;
-            background: #fff;
-            border: 1px solid var(--nexus-border);
-            border-radius: 14px;
-            box-shadow: 0 8px 25px rgba(16,43,70,.04);
-        }
-
-        .account-option-icon {
-            display: flex;
+            grid-template-columns: 1fr 1fr;
             align-items: center;
-            justify-content: center;
-            width: 58px;
-            height: 58px;
-            margin-bottom: 20px;
-            background: #eaf4ed;
-            border-radius: 13px;
-            font-size: 27px;
+            gap: 65px;
         }
 
-        .account-option h3 {
-            margin: 0 0 12px;
-            color: var(--nexus-navy);
-            font-size: 22px;
+        .pension-content .section-label {
+            color: #a6d6ba;
         }
 
-        .account-option p {
-            color: var(--nexus-muted);
-            font-size: 13px;
+        .pension-content h2 {
+            margin: 0 0 20px;
+            color: white;
+            font-family: Manrope, sans-serif;
+            font-size: clamp(29px, 3.5vw, 42px);
+            line-height: 1.25;
+        }
+
+        .pension-content h2 span {
+            color: #9bd3ae;
+        }
+
+        .pension-content > p {
+            margin-bottom: 25px;
+            color: #c5d5dc;
+            font-size: 14px;
             line-height: 1.9;
         }
 
-        .account-option a {
-            display: inline-flex;
-            margin-top: 10px;
-            color: var(--nexus-green);
-            font-size: 13px;
-            font-weight: 800;
+        .pension-points {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
         }
 
-        .account-option a:hover {
-            color: var(--nexus-dark-green);
+        .pension-point {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #e4eee9;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .pension-point span {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: white;
+            background: var(--nexus-green);
+        }
+
+        .pension-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 49px;
+            padding: 0 23px;
+            border-radius: 7px;
+            color: white;
+            background: var(--nexus-green);
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+
+        .pension-button:hover {
+            background: #0b9155;
+            transform: translateY(-3px);
+        }
+
+        .pension-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .pension-card {
+            width: min(100%, 390px);
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,.17);
+            border-radius: 15px;
+            background: rgba(255,255,255,.09);
+            box-shadow: 0 25px 60px rgba(0,0,0,.18);
+            backdrop-filter: blur(12px);
+        }
+
+        .pension-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 23px;
+            border-bottom: 1px solid rgba(255,255,255,.17);
+        }
+
+        .pension-card-top strong {
+            color: white;
+            font-family: Manrope, sans-serif;
+            font-size: 16px;
+        }
+
+        .pension-card-top span {
+            color: var(--nexus-gold);
+            font-size: 24px;
+        }
+
+        .pension-card-main {
+            padding: 30px 0;
+        }
+
+        .pension-card-main small {
+            color: #b8d6c6;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .pension-card-main h3 {
+            margin: 10px 0;
+            color: white;
+            font-family: Manrope, sans-serif;
+            font-size: 25px;
+        }
+
+        .pension-card-main p {
+            margin: 0;
+            color: #c5d5dc;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .pension-card-footer {
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,.17);
+            color: #a9d0b8;
+            font-size: 11px;
+            font-weight: 700;
         }
 
         /* =========================================
            HOW IT WORKS
         ========================================= */
 
+        .how-section {
+            background: var(--nexus-bg);
+        }
+
         .steps-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
-            max-width: 1200px;
-            margin: auto;
         }
 
         .step-card {
             position: relative;
-            padding: 25px 20px;
-            border-left: 2px solid #dcebe1;
+            padding: 30px 23px;
+            border: 1px solid var(--nexus-border);
+            border-radius: 11px;
+            background: white;
         }
 
         .step-number {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 48px;
-            height: 48px;
-            margin-bottom: 18px;
-            color: #fff;
+            width: 44px;
+            height: 44px;
+            margin-bottom: 21px;
+            border-radius: 10px;
+            color: white;
             background: var(--nexus-green);
-            border-radius: 50%;
+            font-family: Manrope, sans-serif;
             font-size: 15px;
-            font-weight: 900;
+            font-weight: 800;
         }
 
         .step-card h3 {
             margin: 0 0 10px;
             color: var(--nexus-navy);
+            font-family: Manrope, sans-serif;
             font-size: 16px;
         }
 
@@ -767,46 +935,121 @@
         }
 
         /* =========================================
+           WHY NEXUS
+        ========================================= */
+
+        .why-section {
+            background: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .benefit-card {
+            padding: 25px 20px;
+            border-radius: 11px;
+            background: #f7f9fa;
+            transition: .2s ease;
+        }
+
+        .benefit-card:hover {
+            background: var(--nexus-green-light);
+            transform: translateY(-4px);
+        }
+
+        .benefit-card > span {
+            font-size: 25px;
+        }
+
+        .benefit-card h3 {
+            margin: 17px 0 8px;
+            color: var(--nexus-navy);
+            font-family: Manrope, sans-serif;
+            font-size: 15px;
+        }
+
+        .benefit-card p {
+            margin: 0;
+            color: var(--nexus-muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* =========================================
            CALL TO ACTION
         ========================================= */
 
         .cta-section {
-            padding: 75px 8%;
-            background: linear-gradient(120deg, #102b46, #075a39);
-            text-align: center;
+            padding: 80px 0;
+            background: #f4f8f5;
         }
 
-        .cta-section h2 {
-            margin: 0 0 13px;
-            color: #fff;
-            font-size: clamp(27px, 4vw, 39px);
+        .cta-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            padding: 49px;
+            border-radius: 15px;
+            background: linear-gradient(115deg, #102b46, #087443);
+            overflow: hidden;
+        }
+
+        .cta-box::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            right: -80px;
+            top: -150px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .cta-content h2 {
+            margin: 0 0 12px;
+            color: white;
+            font-family: Manrope, sans-serif;
+            font-size: clamp(25px, 3vw, 34px);
             line-height: 1.3;
         }
 
-        .cta-section p {
-            max-width: 600px;
-            margin: 0 auto;
-            color: #d0ded7;
-            font-size: 14px;
+        .cta-content p {
+            margin: 0;
+            color: #d1e2d9;
+            font-size: 13px;
+            line-height: 1.8;
         }
 
-        .cta-section a {
+        .cta-button {
+            position: relative;
+            z-index: 2;
             display: inline-flex;
+            flex-shrink: 0;
             align-items: center;
             justify-content: center;
-            min-height: 50px;
-            margin-top: 27px;
-            padding: 0 25px;
+            min-height: 49px;
+            padding: 0 24px;
+            border-radius: 7px;
             color: var(--nexus-navy);
-            background: var(--nexus-gold);
-            border-radius: 8px;
+            background: white;
             font-size: 13px;
-            font-weight: 900;
-            transition: .2s;
+            font-weight: 800;
+            transition: .2s ease;
         }
 
-        .cta-section a:hover {
-            background: #e6c77e;
+        .cta-button:hover {
+            background: #e9f4ed;
             transform: translateY(-3px);
         }
 
@@ -815,36 +1058,57 @@
         ========================================= */
 
         .faq-section {
-            padding: 90px 8%;
-            background: #fff;
+            background: white;
         }
 
-        .faq-container {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 17px;
-            max-width: 1100px;
+        .faq-list {
+            max-width: 850px;
             margin: auto;
+            display: grid;
+            gap: 13px;
         }
 
         .faq-item {
-            padding: 23px;
-            background: #fff;
             border: 1px solid var(--nexus-border);
-            border-radius: 10px;
+            border-radius: 9px;
+            background: white;
+            overflow: hidden;
         }
 
-        .faq-item h3 {
-            margin: 0 0 10px;
+        .faq-item summary {
+            position: relative;
+            padding: 19px 52px 19px 21px;
             color: var(--nexus-navy);
-            font-size: 15px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none;
         }
 
-        .faq-item p {
-            margin: 0;
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: "+";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--nexus-green);
+            font-size: 23px;
+            font-weight: 500;
+        }
+
+        .faq-item[open] summary::after {
+            content: "−";
+        }
+
+        .faq-answer {
+            padding: 0 21px 19px;
             color: var(--nexus-muted);
             font-size: 13px;
-            line-height: 1.8;
+            line-height: 1.9;
         }
 
         /* =========================================
@@ -852,29 +1116,29 @@
         ========================================= */
 
         .public-footer {
-            color: #d0dbe3;
-            background: #0c2136;
+            color: #c3d0d9;
+            background: var(--nexus-deep);
         }
 
         .footer-main {
             display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-            gap: 40px;
-            padding: 70px 8% 55px;
+            grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+            gap: 45px;
+            padding: 75px max(calc((100% - 1160px) / 2), 22px);
         }
 
         .footer-logo .brand-text strong {
-            color: #fff;
+            color: white;
         }
 
         .footer-logo .brand-text small {
-            color: #9bc9ac;
+            color: #8bc7a5;
         }
 
         .footer-brand p {
-            max-width: 320px;
-            margin-top: 20px;
-            color: #aebdca;
+            max-width: 290px;
+            margin-top: 23px;
+            color: #9cabb8;
             font-size: 12px;
             line-height: 1.9;
         }
@@ -887,135 +1151,129 @@
         }
 
         .footer-links h3 {
-            margin: 0 0 8px;
-            color: #fff;
+            margin: 0 0 10px;
+            color: white;
+            font-family: Manrope, sans-serif;
             font-size: 15px;
         }
 
         .footer-links a {
-            color: #b5c4d0;
+            color: #9cabb8;
             font-size: 12px;
-            transition: color .2s;
+            transition: .2s ease;
         }
 
         .footer-links a:hover {
-            color: var(--nexus-gold);
+            color: #8bc7a5;
         }
 
         .footer-links p {
             margin: 0;
-            color: #aebdca;
+            color: #9cabb8;
             font-size: 12px;
             line-height: 1.9;
         }
 
         .footer-bottom {
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             gap: 15px;
-            padding: 22px 8%;
-            border-top: 1px solid rgba(255,255,255,.12);
+            padding: 20px max(calc((100% - 1160px) / 2), 22px);
+            border-top: 1px solid rgba(255,255,255,.1);
         }
 
         .footer-bottom p {
             margin: 0;
-            color: #aebdca;
+            color: #8395a3;
             font-size: 11px;
         }
 
         /* =========================================
-           ACCESSIBILITY
+           RESPONSIVE DESIGN
         ========================================= */
 
-        a:focus-visible {
-            outline: 3px solid var(--nexus-gold);
-            outline-offset: 4px;
-        }
-
-        /* =========================================
-           TABLET
-        ========================================= */
-
-        @media (max-width: 1000px) {
-
-            .public-header {
-                padding-left: 4%;
-                padding-right: 4%;
-            }
+        @media (max-width: 1050px) {
 
             .public-navigation ul {
-                gap: 16px;
+                gap: 15px;
             }
 
             .public-navigation a {
                 font-size: 12px;
             }
 
-            .hero-section {
-                padding: 75px 5%;
-                gap: 30px;
-            }
-
-            .about-section,
-            .why-nexus-section,
-            .savings-section,
-            .pension-section,
-            .faq-section {
-                padding: 75px 5%;
-            }
-
-            .benefits-grid,
+            .services-grid,
             .savings-plans-grid,
-            .steps-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+            .steps-grid,
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .footer-main {
-                padding-left: 5%;
-                padding-right: 5%;
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        /* =========================================
-           MOBILE NAVIGATION
-        ========================================= */
-
-        @media (max-width: 700px) {
+        @media (max-width: 760px) {
 
             .public-header {
-                flex-wrap: wrap;
                 min-height: 72px;
-                padding: 11px 5%;
-                gap: 12px;
+                padding: 0 20px;
+                gap: 10px;
             }
 
             .brand-symbol {
                 width: 40px;
                 height: 40px;
-                font-size: 24px;
+                font-size: 25px;
             }
 
             .brand-text strong {
                 font-size: 17px;
             }
 
-            .public-navigation {
+            .brand-text small {
+                font-size: 8px;
+            }
+
+            .mobile-menu-button {
+                display: flex;
                 order: 3;
-                width: 100%;
-                overflow-x: auto;
+            }
+
+            .public-navigation {
+                display: none;
+                position: absolute;
+                top: 71px;
+                left: 0;
+                right: 0;
+                z-index: 1001;
+                padding: 12px 20px 22px;
+                border-top: 1px solid var(--nexus-border);
+                background: white;
+                box-shadow: 0 15px 20px rgba(0,0,0,.08);
+            }
+
+            .public-navigation.open {
+                display: block;
             }
 
             .public-navigation ul {
-                justify-content: flex-start;
-                gap: 23px;
-                width: max-content;
-                padding: 5px 0;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+            }
+
+            .public-navigation li {
+                border-bottom: 1px solid var(--nexus-border);
             }
 
             .public-navigation a {
-                white-space: nowrap;
-                font-size: 11px;
+                display: block;
+                padding: 13px 5px;
+                font-size: 14px;
             }
 
             .header-actions {
@@ -1025,139 +1283,260 @@
 
             .header-login,
             .header-register {
-                min-height: 36px;
+                min-height: 37px;
                 padding: 0 11px;
                 font-size: 11px;
             }
 
             .hero-section {
                 grid-template-columns: 1fr;
-                gap: 35px;
-                padding: 65px 6% 70px;
+                gap: 25px;
+                padding: 70px 22px 75px;
+                text-align: center;
+            }
+
+            .hero-content {
+                margin: auto;
             }
 
             .hero-content h1 {
                 font-size: clamp(40px, 10vw, 55px);
+                letter-spacing: -1.7px;
+            }
+
+            .hero-label {
+                justify-content: center;
+                font-size: 9px;
             }
 
             .hero-description {
-                font-size: 14px;
+                margin-left: auto;
+                margin-right: auto;
+                font-size: 13px;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-trust-text {
+                justify-content: center;
             }
 
             .hero-visual {
-                min-height: 330px;
+                min-height: 350px;
             }
 
             .hero-finance-card {
-                max-width: 390px;
-                padding: 25px;
+                max-width: 360px;
+                text-align: left;
             }
 
-            .floating-note {
-                right: 0;
+            .hero-decoration {
+                width: 270px;
+                height: 270px;
             }
 
-            .about-section,
-            .why-nexus-section,
-            .savings-section,
-            .pension-section,
-            .faq-section {
-                padding: 65px 6%;
+            .trust-strip {
+                grid-template-columns: 1fr;
+                margin-top: -25px;
+                padding: 14px 22px;
             }
 
-            .about-content {
+            .trust-item {
+                justify-content: flex-start;
+                padding: 12px 5px;
+            }
+
+            .trust-item:not(:last-child) {
+                border-right: none;
+                border-bottom: 1px solid var(--nexus-border);
+            }
+
+            .nexus-section {
+                padding: 70px 0;
+            }
+
+            .section-heading {
+                margin-bottom: 35px;
+            }
+
+            .about-grid {
                 grid-template-columns: 1fr;
             }
 
-            .benefits-grid,
-            .savings-plans-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 12px;
-            }
-
-            .steps-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-            }
-
-            .account-options-grid {
+            .pension-layout {
                 grid-template-columns: 1fr;
+                gap: 40px;
             }
 
-            .faq-container {
-                grid-template-columns: 1fr;
+            .pension-content {
+                text-align: center;
+            }
+
+            .pension-content > p {
+                font-size: 13px;
+            }
+
+            .pension-points {
+                text-align: left;
+                max-width: 380px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .pension-visual {
+                width: 100%;
+            }
+
+            .pension-card {
+                max-width: 360px;
+                text-align: left;
+            }
+
+            .cta-box {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 35px 25px;
             }
 
             .footer-main {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 30px;
-                padding: 55px 6% 40px;
+                gap: 35px 20px;
+                padding-top: 55px;
+                padding-bottom: 55px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .nexus-container {
+                width: calc(100% - 32px);
+            }
+
+            .public-header {
+                padding: 0 12px;
+            }
+
+            .brand-logo {
+                gap: 7px;
+            }
+
+            .brand-symbol {
+                width: 36px;
+                height: 36px;
+                font-size: 22px;
+                border-radius: 9px;
+            }
+
+            .brand-text strong {
+                font-size: 14px;
+            }
+
+            .brand-text small {
+                font-size: 7px;
+                letter-spacing: 1.2px;
+            }
+
+            .header-login,
+            .header-register {
+                min-height: 34px;
+                padding: 0 9px;
+                font-size: 10px;
+            }
+
+            .mobile-menu-button {
+                width: 35px;
+                height: 35px;
+                font-size: 19px;
+            }
+
+            .hero-section {
+                padding: 58px 17px 65px;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-primary-btn,
+            .hero-secondary-btn {
+                min-height: 47px;
+                padding: 0 14px;
+                font-size: 11px;
+            }
+
+            .hero-finance-card {
+                padding: 23px;
+            }
+
+            .finance-card-main {
+                padding: 30px 0;
+            }
+
+            .finance-card-main h2 {
+                font-size: 25px;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .services-grid,
+            .savings-plans-grid,
+            .steps-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card,
+            .savings-plan-card,
+            .step-card {
+                padding: 24px;
+            }
+
+            .about-feature {
+                padding: 25px 22px;
+            }
+
+            .pension-section {
+                padding: 70px 0;
+            }
+
+            .pension-content h2 {
+                font-size: 31px;
+            }
+
+            .cta-section {
+                padding: 55px 0;
+            }
+
+            .cta-box {
+                padding: 30px 21px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px 15px;
+                padding-left: 20px;
+                padding-right: 20px;
             }
 
             .footer-bottom {
                 flex-direction: column;
                 align-items: flex-start;
-                padding: 20px 6%;
+                padding: 20px;
             }
         }
-
-        /* =========================================
-           SMALL PHONES
-        ========================================= */
-
-        @media (max-width: 380px) {
-
-            .brand-text strong {
-                font-size: 15px;
-            }
-
-            .brand-text small {
-                font-size: 8px;
-            }
-
-            .header-login,
-            .header-register {
-                padding: 0 8px;
-                font-size: 10px;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-            }
-
-            .hero-actions a {
-                width: 100%;
-            }
-
-            .benefits-grid,
-            .savings-plans-grid,
-            .steps-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .finance-card-main h2 {
-                font-size: 28px;
-            }
-
-            .footer-main {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* =========================================
-           REDUCED MOTION
-        ========================================= */
 
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
             *::after {
                 scroll-behavior: auto !important;
-                animation-duration: .01ms !important;
                 transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
             }
         }
-
     </style>
 </head>
 
@@ -1184,15 +1563,16 @@
 
         </div>
 
-        <nav class="public-navigation" aria-label="Main Navigation">
+        <nav class="public-navigation" id="publicNavigation"
+             aria-label="Main Navigation">
 
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
                 <li><a href="#savings">Savings</a></li>
                 <li><a href="#pension">Pension</a></li>
                 <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="#faq">FAQs</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
@@ -1205,19 +1585,30 @@
             </a>
 
             <a href="account.html#register" class="header-register">
-                Register
+                Get Started
             </a>
 
         </div>
+
+        <button
+            type="button"
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="publicNavigation"
+        >
+            ☰
+        </button>
 
     </header>
 
 
     <main id="publicMain">
 
-        <!-- =========================================
+        <!-- =====================================
              HERO SECTION
-        ========================================= -->
+        ====================================== -->
 
         <section id="home" class="hero-section">
 
@@ -1234,35 +1625,29 @@
                 </h1>
 
                 <p class="hero-description">
-                    Take control of your financial future with
-                    disciplined savings, transparent transactions
-                    and convenient wallet management.
+                    Take control of your financial journey with
+                    disciplined savings, convenient wallet management
+                    and a digital platform designed to help you
+                    monitor your financial activities.
                 </p>
 
                 <div class="hero-actions">
 
-                    <a href="account.html#login"
+                    <a href="account.html#register"
                        class="hero-primary-btn">
-
-                        Member Login <span>→</span>
-
+                        Open an Account <span>→</span>
                     </a>
 
-                    <a href="account.html#register"
+                    <a href="account.html#login"
                        class="hero-secondary-btn">
-
-                        Open an Account
-
+                        Member Login
                     </a>
 
                 </div>
 
                 <div class="hero-trust-text">
-
                     <span>✓</span>
-
                     Save consistently. Monitor your progress.
-
                 </div>
 
             </div>
@@ -1275,18 +1660,18 @@
                 <div class="hero-finance-card">
 
                     <div class="finance-card-top">
-
                         <span>YOUR FINANCIAL JOURNEY</span>
-
                         <span class="finance-card-icon">✦</span>
-
                     </div>
 
                     <div class="finance-card-main">
 
                         <span>Build better saving habits</span>
 
-                        <h2>Start with a goal.</h2>
+                        <h2>
+                            Start with a goal.
+                            Grow with discipline.
+                        </h2>
 
                         <p>
                             Every step towards saving is a step
@@ -1296,18 +1681,523 @@
                     </div>
 
                     <div class="finance-card-bottom">
-
                         <span>PLAN</span>
                         <span>SAVE</span>
                         <span>TRACK</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             TRUST STRIP
+        ====================================== -->
+
+        <section class="trust-strip" aria-label="Platform features">
+
+            <div class="trust-item">
+                <span class="trust-icon">🔐</span>
+                <div>
+                    <strong>Member Accounts</strong>
+                    <small>Personal account access</small>
+                </div>
+            </div>
+
+            <div class="trust-item">
+                <span class="trust-icon">📊</span>
+                <div>
+                    <strong>Financial Tracking</strong>
+                    <small>Monitor account activities</small>
+                </div>
+            </div>
+
+            <div class="trust-item">
+                <span class="trust-icon">🎯</span>
+                <div>
+                    <strong>Financial Discipline</strong>
+                    <small>Build consistent habits</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ABOUT US
+        ====================================== -->
+
+        <section id="about" class="nexus-section about-section">
+
+            <div class="nexus-container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">ABOUT NEXUS</span>
+
+                    <h2>
+                        A Better Way to Manage
+                        <span>Your Financial Journey</span>
+                    </h2>
+
+                    <p>
+                        Nexus Wealth Partners is designed to help
+                        members develop consistent savings habits,
+                        monitor their contributions and keep track
+                        of their financial activities through a
+                        convenient digital platform.
+                    </p>
+
+                </div>
+
+
+                <div class="about-grid">
+
+                    <article class="about-feature">
+
+                        <div class="feature-icon">🎯</div>
+
+                        <h3>Our Mission</h3>
+
+                        <p>
+                            To encourage financial discipline by
+                            providing members with convenient tools
+                            to manage and monitor their savings.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-feature">
+
+                        <div class="feature-icon">👁</div>
+
+                        <h3>Our Vision</h3>
+
+                        <p>
+                            To become a trusted platform that supports
+                            individuals in developing better financial
+                            habits and working towards their goals.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-feature">
+
+                        <div class="feature-icon">🤝</div>
+
+                        <h3>Our Values</h3>
+
+                        <p>
+                            We value transparency, accountability,
+                            reliability, security and financial
+                            discipline in our operations.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SERVICES
+        ====================================== -->
+
+        <section id="services"
+                 class="nexus-section services-section">
+
+            <div class="nexus-container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        WHAT WE OFFER
+                    </span>
+
+                    <h2>
+                        Financial Services
+                        <span>Designed Around You</span>
+                    </h2>
+
+                    <p>
+                        Access useful financial management tools
+                        through your NEXUS member account.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+
+                        <div class="service-icon">💰</div>
+
+                        <h3>Savings Management</h3>
+
+                        <p>
+                            Organise your savings activities and
+                            monitor your contributions through
+                            your member account.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">👛</div>
+
+                        <h3>Wallet Management</h3>
+
+                        <p>
+                            Access your wallet information and
+                            monitor available funds through
+                            your personal dashboard.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">🏦</div>
+
+                        <h3>Pension Account</h3>
+
+                        <p>
+                            Access your separate pension account
+                            and monitor your pension balance
+                            and contribution records.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">📈</div>
+
+                        <h3>Transaction Monitoring</h3>
+
+                        <p>
+                            Review your available deposit,
+                            withdrawal and account transaction
+                            records.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SAVINGS PLANS
+        ====================================== -->
+
+        <section id="savings"
+                 class="nexus-section savings-section">
+
+            <div class="nexus-container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        OUR SAVINGS OPTIONS
+                    </span>
+
+                    <h2>
+                        Build a Savings Habit
+                        <span>That Works for You</span>
+                    </h2>
+
+                    <p>
+                        Choose a savings routine that fits your
+                        financial plans and personal goals.
+                    </p>
+
+                </div>
+
+
+                <div class="savings-plans-grid">
+
+                    <article class="savings-plan-card">
+
+                        <div class="plan-icon">☀</div>
+
+                        <span class="plan-frequency">
+                            EVERY DAY
+                        </span>
+
+                        <h3>Daily Savings</h3>
+
+                        <p>
+                            Develop a consistent habit by setting
+                            aside money regularly.
+                        </p>
+
+                    </article>
+
+
+                    <article class="savings-plan-card">
+
+                        <div class="plan-icon">📅</div>
+
+                        <span class="plan-frequency">
+                            EVERY WEEK
+                        </span>
+
+                        <h3>Weekly Savings</h3>
+
+                        <p>
+                            Organise your contributions around
+                            a weekly savings routine.
+                        </p>
+
+                    </article>
+
+
+                    <article class="savings-plan-card">
+
+                        <div class="plan-icon">🗓</div>
+
+                        <span class="plan-frequency">
+                            EVERY MONTH
+                        </span>
+
+                        <h3>Monthly Savings</h3>
+
+                        <p>
+                            Work towards your financial goals
+                            through planned monthly contributions.
+                        </p>
+
+                    </article>
+
+
+                    <article class="savings-plan-card featured-plan">
+
+                        <div class="plan-icon">🎯</div>
+
+                        <span class="plan-frequency">
+                            YOUR FINANCIAL GOAL
+                        </span>
+
+                        <h3>Target Savings</h3>
+
+                        <p>
+                            Set a target and monitor your progress
+                            as you work towards achieving it.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PENSION ACCOUNT
+        ====================================== -->
+
+        <section id="pension" class="pension-section">
+
+            <div class="nexus-container pension-layout">
+
+                <div class="pension-content">
+
+                    <span class="section-label">
+                        PENSION ACCOUNT
+                    </span>
+
+                    <h2>
+                        Plan Ahead.
+                        <span>Prepare for Tomorrow.</span>
+                    </h2>
+
+                    <p>
+                        NEXUS provides a separate pension account
+                        experience designed to help eligible members
+                        manage and monitor their pension contributions.
+                    </p>
+
+                    <div class="pension-points">
+
+                        <div class="pension-point">
+                            <span>✓</span>
+                            Separate pension account
+                        </div>
+
+                        <div class="pension-point">
+                            <span>✓</span>
+                            Pension balance monitoring
+                        </div>
+
+                        <div class="pension-point">
+                            <span>✓</span>
+                            Contribution record tracking
+                        </div>
+
+                        <div class="pension-point">
+                            <span>✓</span>
+                            Member account access
+                        </div>
+
+                    </div>
+
+                    <a href="account.html#register"
+                       class="pension-button">
+                        Explore Member Account →
+                    </a>
+
+                </div>
+
+
+                <div class="pension-visual">
+
+                    <div class="pension-card">
+
+                        <div class="pension-card-top">
+
+                            <strong>
+                                NEXUS PENSION
+                            </strong>
+
+                            <span>✦</span>
+
+                        </div>
+
+                        <div class="pension-card-main">
+
+                            <small>
+                                YOUR FUTURE MATTERS
+                            </small>
+
+                            <h3>
+                                Think Long Term.
+                            </h3>
+
+                            <p>
+                                Build financial awareness and
+                                monitor your pension account
+                                through your member dashboard.
+                            </p>
+
+                        </div>
+
+                        <div class="pension-card-footer">
+                            PLAN TODAY • PREPARE FOR TOMORROW
+                        </div>
 
                     </div>
 
                 </div>
 
-                <div class="floating-note">
-                    Your goals matter.
-                    <span>Start your journey today.</span>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             HOW IT WORKS
+        ====================================== -->
+
+        <section id="how-it-works"
+                 class="nexus-section how-section">
+
+            <div class="nexus-container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        GETTING STARTED
+                    </span>
+
+                    <h2>
+                        Your Journey With
+                        <span>NEXUS</span>
+                    </h2>
+
+                    <p>
+                        Getting started with your financial
+                        management journey is simple.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+
+                        <div class="step-number">01</div>
+
+                        <h3>Create Your Account</h3>
+
+                        <p>
+                            Register using your name, email address
+                            and phone number.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card">
+
+                        <div class="step-number">02</div>
+
+                        <h3>Access Your Dashboard</h3>
+
+                        <p>
+                            Sign in to your member account and
+                            view your available account information.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card">
+
+                        <div class="step-number">03</div>
+
+                        <h3>Make a Deposit</h3>
+
+                        <p>
+                            Follow the available payment instructions
+                            to complete your deposit.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card">
+
+                        <div class="step-number">04</div>
+
+                        <h3>Monitor Your Progress</h3>
+
+                        <p>
+                            Review confirmed transactions and
+                            monitor your savings activities.
+                        </p>
+
+                    </article>
+
                 </div>
 
             </div>
@@ -1315,530 +2205,260 @@
         </section>
 
 
-        <!-- =========================================
-             ABOUT US
-        ========================================= -->
-
-        <section id="about" class="about-section">
-
-            <div class="section-heading">
-
-                <span class="section-label">ABOUT NEXUS</span>
-
-                <h2>
-                    A Better Way to Manage
-                    <span>Your Financial Journey</span>
-                </h2>
-
-                <p>
-                    Nexus Wealth Partners is designed to help members
-                    develop consistent savings habits, monitor their
-                    contributions and keep track of their financial
-                    activities through a convenient digital platform.
-                </p>
-
-            </div>
-
-
-            <div class="about-content">
-
-                <article class="about-feature">
-
-                    <div class="feature-icon">🎯</div>
-
-                    <h3>Our Mission</h3>
-
-                    <p>
-                        To encourage financial discipline by providing
-                        members with convenient tools to manage and
-                        monitor their savings.
-                    </p>
-
-                </article>
-
-
-                <article class="about-feature">
-
-                    <div class="feature-icon">👁</div>
-
-                    <h3>Our Vision</h3>
-
-                    <p>
-                        To become a trusted platform that supports
-                        individuals in developing better financial
-                        habits and working towards their goals.
-                    </p>
-
-                </article>
-
-
-                <article class="about-feature">
-
-                    <div class="feature-icon">🤝</div>
-
-                    <h3>Our Values</h3>
-
-                    <p>
-                        We value transparency, accountability,
-                        reliability, security and financial discipline.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
+        <!-- =====================================
              WHY CHOOSE NEXUS
-        ========================================= -->
+        ====================================== -->
 
-        <section class="why-nexus-section">
+        <section class="nexus-section why-section">
 
-            <div class="section-heading">
+            <div class="nexus-container">
 
-                <span class="section-label">
-                    THE NEXUS EXPERIENCE
-                </span>
+                <div class="section-heading">
 
-                <h2>Manage Your Savings With Confidence</h2>
-
-                <p>
-                    Get access to useful tools that help you stay
-                    organised and informed about your financial activities.
-                </p>
-
-            </div>
-
-
-            <div class="benefits-grid">
-
-                <article class="benefit-card">
-
-                    <span>🔐</span>
-
-                    <h3>Account Access</h3>
-
-                    <p>
-                        Access your personal account through your
-                        registered login details.
-                    </p>
-
-                </article>
-
-
-                <article class="benefit-card">
-
-                    <span>💳</span>
-
-                    <h3>Wallet Management</h3>
-
-                    <p>
-                        Monitor your wallet balance and available funds.
-                    </p>
-
-                </article>
-
-
-                <article class="benefit-card">
-
-                    <span>📊</span>
-
-                    <h3>Transaction Records</h3>
-
-                    <p>
-                        View your deposit and withdrawal records
-                        from your member dashboard.
-                    </p>
-
-                </article>
-
-
-                <article class="benefit-card">
-
-                    <span>🎯</span>
-
-                    <h3>Savings Progress</h3>
-
-                    <p>
-                        Keep track of your savings activities and
-                        financial goals.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             SAVINGS OPTIONS
-        ========================================= -->
-
-        <section id="savings" class="savings-section">
-
-            <div class="section-heading">
-
-                <span class="section-label">
-                    OUR SAVINGS OPTIONS
-                </span>
-
-                <h2>Choose Your Savings Approach</h2>
-
-                <p>
-                    Build a savings routine that fits your financial
-                    plans and personal goals.
-                </p>
-
-            </div>
-
-
-            <div class="savings-plans-grid">
-
-                <article class="savings-plan-card">
-
-                    <div class="plan-icon">☀</div>
-
-                    <span class="plan-frequency">EVERY DAY</span>
-
-                    <h3>Daily Savings</h3>
-
-                    <p>
-                        Develop a consistent habit by setting aside
-                        money regularly.
-                    </p>
-
-                </article>
-
-
-                <article class="savings-plan-card">
-
-                    <div class="plan-icon">📅</div>
-
-                    <span class="plan-frequency">EVERY WEEK</span>
-
-                    <h3>Weekly Savings</h3>
-
-                    <p>
-                        Organise your contributions around a
-                        weekly savings routine.
-                    </p>
-
-                </article>
-
-
-                <article class="savings-plan-card">
-
-                    <div class="plan-icon">🗓</div>
-
-                    <span class="plan-frequency">EVERY MONTH</span>
-
-                    <h3>Monthly Savings</h3>
-
-                    <p>
-                        Work towards your financial goals through
-                        planned monthly contributions.
-                    </p>
-
-                </article>
-
-
-                <article class="savings-plan-card featured-plan">
-
-                    <div class="plan-icon">🎯</div>
-
-                    <span class="plan-frequency">
-                        YOUR FINANCIAL GOAL
+                    <span class="section-label">
+                        THE NEXUS EXPERIENCE
                     </span>
 
-                    <h3>Target Savings</h3>
+                    <h2>
+                        Manage Your Finances
+                        <span>With Confidence</span>
+                    </h2>
 
                     <p>
-                        Set a target and monitor your progress
-                        as you work towards achieving it.
+                        Get access to useful tools that help you
+                        stay organised and informed about your
+                        financial activities.
                     </p>
 
-                </article>
+                </div>
+
+
+                <div class="benefits-grid">
+
+                    <article class="benefit-card">
+
+                        <span>🔐</span>
+
+                        <h3>Account Access</h3>
+
+                        <p>
+                            Access your personal account using
+                            your registered login details.
+                        </p>
+
+                    </article>
+
+
+                    <article class="benefit-card">
+
+                        <span>💳</span>
+
+                        <h3>Wallet Management</h3>
+
+                        <p>
+                            Monitor your wallet balance and
+                            available funds.
+                        </p>
+
+                    </article>
+
+
+                    <article class="benefit-card">
+
+                        <span>📊</span>
+
+                        <h3>Transaction History</h3>
+
+                        <p>
+                            Review your available deposit
+                            and withdrawal records.
+                        </p>
+
+                    </article>
+
+
+                    <article class="benefit-card">
+
+                        <span>🎯</span>
+
+                        <h3>Savings Progress</h3>
+
+                        <p>
+                            Keep track of your savings activities
+                            and financial goals.
+                        </p>
+
+                    </article>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- =========================================
-             SAVINGS AND PENSION ACCOUNTS
-        ========================================= -->
-
-        <section id="pension" class="pension-section">
-
-            <div class="section-heading">
-
-                <span class="section-label">
-                    FINANCIAL ACCOUNT OPTIONS
-                </span>
-
-                <h2>Plan for Today and Tomorrow</h2>
-
-                <p>
-                    Access your available account services and
-                    monitor your financial progress through
-                    your Nexus member dashboard.
-                </p>
-
-            </div>
-
-
-            <div class="account-options-grid">
-
-                <article class="account-option">
-
-                    <div class="account-option-icon">💰</div>
-
-                    <h3>Savings Account</h3>
-
-                    <p>
-                        Manage your savings through your member wallet.
-                        Make deposits, monitor your available balance
-                        and review your transaction history.
-                    </p>
-
-                    <a href="account.html#login">
-                        Access Savings Account →
-                    </a>
-
-                </article>
-
-
-                <article class="account-option">
-
-                    <div class="account-option-icon">🏦</div>
-
-                    <h3>Pension Account</h3>
-
-                    <p>
-                        Access your separate pension account,
-                        monitor your pension balance and review
-                        your pension contribution activities.
-                    </p>
-
-                    <a href="account.html#login">
-                        Access Pension Account →
-                    </a>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             HOW IT WORKS
-        ========================================= -->
-
-        <section id="how-it-works" class="about-section">
-
-            <div class="section-heading">
-
-                <span class="section-label">GETTING STARTED</span>
-
-                <h2>How Nexus Works</h2>
-
-                <p>
-                    Getting started with your financial journey
-                    is simple.
-                </p>
-
-            </div>
-
-
-            <div class="steps-grid">
-
-                <article class="step-card">
-
-                    <div class="step-number">01</div>
-
-                    <h3>Create Your Account</h3>
-
-                    <p>
-                        Register with your name, email address
-                        and phone number to create your account.
-                    </p>
-
-                </article>
-
-
-                <article class="step-card">
-
-                    <div class="step-number">02</div>
-
-                    <h3>Access Your Dashboard</h3>
-
-                    <p>
-                        Sign in to your member account and
-                        view your available account services.
-                    </p>
-
-                </article>
-
-
-                <article class="step-card">
-
-                    <div class="step-number">03</div>
-
-                    <h3>Make a Deposit</h3>
-
-                    <p>
-                        Select your preferred account and follow
-                        the available payment instructions.
-                    </p>
-
-                </article>
-
-
-                <article class="step-card">
-
-                    <div class="step-number">04</div>
-
-                    <h3>Monitor Your Progress</h3>
-
-                    <p>
-                        Review your confirmed transactions,
-                        account balances and savings activities.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
+        <!-- =====================================
              CALL TO ACTION
-        ========================================= -->
+        ====================================== -->
 
         <section class="cta-section">
 
-            <h2>Your Financial Journey Starts Here.</h2>
+            <div class="nexus-container">
 
-            <p>
-                Take the first step towards better financial
-                discipline. Create your Nexus account and
-                start managing your financial activities.
-            </p>
+                <div class="cta-box">
 
-            <a href="account.html#register">
-                Create Your Account →
-            </a>
+                    <div class="cta-content">
+
+                        <h2>
+                            Your Financial Journey
+                            Starts With One Step.
+                        </h2>
+
+                        <p>
+                            Join NEXUS WEALTH PARTNERS and take
+                            a more organised approach to managing
+                            your financial activities.
+                        </p>
+
+                    </div>
+
+                    <a href="account.html#register"
+                       class="cta-button">
+                        Create Your Account →
+                    </a>
+
+                </div>
+
+            </div>
 
         </section>
 
 
-        <!-- =========================================
-             FREQUENTLY ASKED QUESTIONS
-        ========================================= -->
+        <!-- =====================================
+             FAQ
+        ====================================== -->
 
-        <section id="faq" class="faq-section">
+        <section id="faq" class="nexus-section faq-section">
 
-            <div class="section-heading">
+            <div class="nexus-container">
 
-                <span class="section-label">
-                    FREQUENTLY ASKED QUESTIONS
-                </span>
+                <div class="section-heading">
 
-                <h2>Questions About Nexus?</h2>
+                    <span class="section-label">
+                        FREQUENTLY ASKED QUESTIONS
+                    </span>
 
-                <p>
-                    Find answers to some common questions
-                    about the Nexus platform.
-                </p>
-
-            </div>
-
-
-            <div class="faq-container">
-
-                <article class="faq-item">
-
-                    <h3>How do I join Nexus?</h3>
+                    <h2>
+                        Questions About
+                        <span>NEXUS?</span>
+                    </h2>
 
                     <p>
-                        Select Register on the homepage and
-                        complete the registration process
-                        with your personal details.
+                        Find answers to some common questions
+                        about using our platform.
                     </p>
 
-                </article>
+                </div>
 
 
-                <article class="faq-item">
+                <div class="faq-list">
 
-                    <h3>How can I deposit money?</h3>
+                    <details class="faq-item">
 
-                    <p>
-                        Sign in to your account, select the
-                        account you want to fund and follow
-                        the available payment instructions.
-                    </p>
+                        <summary>
+                            How do I join NEXUS WEALTH PARTNERS?
+                        </summary>
 
-                </article>
+                        <div class="faq-answer">
+                            Select Get Started or Register on the
+                            homepage to access the registration
+                            page. Complete the required information
+                            to create your account.
+                        </div>
 
-
-                <article class="faq-item">
-
-                    <h3>Can I monitor my transactions?</h3>
-
-                    <p>
-                        Yes. Your member dashboard provides
-                        access to your available transaction
-                        records and account information.
-                    </p>
-
-                </article>
+                    </details>
 
 
-                <article class="faq-item">
+                    <details class="faq-item">
 
-                    <h3>Does Nexus have a pension account?</h3>
+                        <summary>
+                            How can I deposit money?
+                        </summary>
 
-                    <p>
-                        Yes. Members can access a separate
-                        pension account through the member
-                        dashboard, subject to account eligibility
-                        and activation.
-                    </p>
+                        <div class="faq-answer">
+                            Sign in to your member account and
+                            navigate to the deposit section.
+                            Follow the available payment instructions
+                            to complete your deposit.
+                        </div>
 
-                </article>
-
-
-                <article class="faq-item">
-
-                    <h3>How do I request a withdrawal?</h3>
-
-                    <p>
-                        Sign in and submit a withdrawal request
-                        through your member dashboard.
-                        Requests are subject to the platform's
-                        approval process.
-                    </p>
-
-                </article>
+                    </details>
 
 
-                <article class="faq-item">
+                    <details class="faq-item">
 
-                    <h3>How can I access my account?</h3>
+                        <summary>
+                            Does NEXUS provide a separate pension account?
+                        </summary>
 
-                    <p>
-                        Select Login and enter your registered
-                        account details to access your member
-                        dashboard.
-                    </p>
+                        <div class="faq-answer">
+                            Yes. NEXUS has a separate pension
+                            account feature for eligible members.
+                            Account access and available pension
+                            operations are subject to account
+                            classification and platform requirements.
+                        </div>
 
-                </article>
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Can I monitor my savings and pension balances?
+                        </summary>
+
+                        <div class="faq-answer">
+                            Your member dashboard provides access
+                            to your available savings and pension
+                            account balances and contribution records,
+                            subject to account availability.
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            How do I request a withdrawal?
+                        </summary>
+
+                        <div class="faq-answer">
+                            Sign in and submit a withdrawal request
+                            through your member dashboard.
+                            Withdrawal requests are subject to
+                            the applicable review and approval process.
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            How can I contact NEXUS?
+                        </summary>
+
+                        <div class="faq-answer">
+                            Use the official NEXUS WEALTH PARTNERS
+                            contact channels for enquiries,
+                            assistance and account-related questions.
+                        </div>
+
+                    </details>
+
+                </div>
 
             </div>
 
@@ -1870,8 +2490,8 @@
 
                 <p>
                     Building better financial habits through
-                    consistent savings, responsible financial
-                    management and transparent account activities.
+                    consistent savings, separate pension account
+                    management and transparent financial monitoring.
                 </p>
 
             </div>
@@ -1883,10 +2503,10 @@
 
                 <a href="#home">Home</a>
                 <a href="#about">About Us</a>
+                <a href="#services">Our Services</a>
                 <a href="#savings">Savings Options</a>
                 <a href="#pension">Pension Account</a>
                 <a href="#how-it-works">How It Works</a>
-                <a href="#faq">FAQs</a>
 
             </div>
 
@@ -1895,19 +2515,28 @@
 
                 <h3>Member Account</h3>
 
-                <a href="account.html#login">Member Login</a>
-                <a href="account.html#register">Create Account</a>
+                <a href="account.html#login">
+                    Member Login
+                </a>
+
+                <a href="account.html#register">
+                    Create Account
+                </a>
+
+                <a href="account.html#login">
+                    Access Dashboard
+                </a>
 
             </div>
 
 
             <div class="footer-links">
 
-                <h3 id="contact">Contact</h3>
+                <h3 id="contact">Contact Us</h3>
 
                 <p>
                     For enquiries and assistance, please use
-                    the official Nexus Wealth Partners
+                    the official NEXUS WEALTH PARTNERS
                     contact channels.
                 </p>
 
@@ -1919,11 +2548,13 @@
         <div class="footer-bottom">
 
             <p>
-                &copy; 2026 Nexus Wealth Partners.
-                All rights reserved.
+                &copy; <span id="copyrightYear">2026</span>
+                Nexus Wealth Partners. All rights reserved.
             </p>
 
-            <p>Secure. Transparent. Reliable.</p>
+            <p>
+                Secure. Transparent. Reliable.
+            </p>
 
         </div>
 
@@ -1931,21 +2562,101 @@
 
 
     <!-- =========================================
-         PAYSTACK CALLBACK REDIRECT
-         PRESERVED FROM ORIGINAL HOMEPAGE
+         HOMEPAGE JAVASCRIPT
     ========================================= -->
 
     <script>
 
-        const paymentUrl = new URL(window.location.href);
+        /* MOBILE NAVIGATION */
+
+        const mobileMenuButton =
+            document.getElementById("mobileMenuButton");
+
+        const publicNavigation =
+            document.getElementById("publicNavigation");
+
+
+        if (mobileMenuButton && publicNavigation) {
+
+            mobileMenuButton.addEventListener("click", function () {
+
+                const isOpen =
+                    publicNavigation.classList.toggle("open");
+
+                mobileMenuButton.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+                mobileMenuButton.setAttribute(
+                    "aria-label",
+                    isOpen
+                        ? "Close navigation menu"
+                        : "Open navigation menu"
+                );
+
+                mobileMenuButton.textContent =
+                    isOpen ? "✕" : "☰";
+
+            });
+
+
+            publicNavigation.querySelectorAll("a").forEach(
+                function (link) {
+
+                    link.addEventListener("click", function () {
+
+                        publicNavigation.classList.remove("open");
+
+                        mobileMenuButton.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                        mobileMenuButton.setAttribute(
+                            "aria-label",
+                            "Open navigation menu"
+                        );
+
+                        mobileMenuButton.textContent = "☰";
+
+                    });
+
+                }
+            );
+
+        }
+
+
+        /* DYNAMIC COPYRIGHT YEAR */
+
+        const copyrightYear =
+            document.getElementById("copyrightYear");
+
+        if (copyrightYear) {
+            copyrightYear.textContent =
+                new Date().getFullYear();
+        }
+
+
+        /* =========================================
+           PAYSTACK CALLBACK REDIRECT
+
+           Preserve the existing payment reference
+           and redirect members to account.html.
+        ========================================= */
+
+        const paymentUrl =
+            new URL(window.location.href);
 
         const paymentReference =
             paymentUrl.searchParams.get("reference") ||
             paymentUrl.searchParams.get("trxref");
 
+
         if (
             paymentReference &&
-            /^NEXUS_[a-f0-9]{32}$/i.test(paymentReference)
+            /^NEXUS[-_][a-f0-9]{32}$/i.test(paymentReference)
         ) {
 
             window.location.replace(
