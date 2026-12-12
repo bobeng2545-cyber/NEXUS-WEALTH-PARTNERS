@@ -5123,36 +5123,53 @@ function getMemberStatementPeriodLabel() {
 
 
 
+
 /* =========================================
    31. MEMBER STATEMENT PDF EXPORT
 ========================================= */
 
-function escapeStatementHTML(value) {
-    return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
-
 function downloadMemberStatementPDF() {
 
+    // HTML escaping is local to this function.
+    // This prevents ReferenceError issues caused by scope.
+    const escapeStatementHTML = (value) => {
+
+        return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    };
+
     try {
+
+        /* =========================================
+           1. LOAD STATEMENT DATA
+        ========================================= */
 
         const exportData = getMemberStatementExportData();
 
         if (!exportData) {
-            alert("Unable to prepare your account statement. Please try again.");
+
+            alert(
+                "Unable to prepare your account statement. Please try again."
+            );
+
             return;
+
         }
 
         if (!memberStatementAccount) {
+
             alert(
                 "Member account details are not available. " +
                 "Please refresh your dashboard and try again."
             );
+
             return;
+
         }
 
         const transactions = Array.isArray(exportData.transactions)
@@ -5162,11 +5179,21 @@ function downloadMemberStatementPDF() {
         const totals = exportData.totals;
 
         if (!totals) {
-            alert("Statement totals could not be loaded. Please try again.");
+
+            alert(
+                "Statement totals could not be loaded. Please try again."
+            );
+
             return;
+
         }
 
         const account = memberStatementAccount;
+
+
+        /* =========================================
+           2. OPEN PRINT WINDOW
+        ========================================= */
 
         const printWindow = window.open(
             "",
@@ -5175,12 +5202,20 @@ function downloadMemberStatementPDF() {
         );
 
         if (!printWindow) {
+
             alert(
                 "Your browser blocked the statement window. " +
                 "Please allow pop-ups for this website and try again."
             );
+
             return;
+
         }
+
+
+        /* =========================================
+           3. STATEMENT INFORMATION
+        ========================================= */
 
         const generatedDate = new Date();
 
@@ -5193,7 +5228,12 @@ function downloadMemberStatementPDF() {
                 .replace(/[-:TZ.]/g, "")
                 .slice(0, 14);
 
-        const safeMoney = value => {
+
+        /* =========================================
+           4. SAFE CURRENCY FORMAT
+        ========================================= */
+
+        const safeMoney = (value) => {
 
             const amount = Number(value);
 
@@ -5202,6 +5242,11 @@ function downloadMemberStatementPDF() {
                 : "0.00";
 
         };
+
+
+        /* =========================================
+           5. BUILD TRANSACTION ROWS
+        ========================================= */
 
         const rows = transactions.map(transaction => {
 
@@ -5229,9 +5274,14 @@ function downloadMemberStatementPDF() {
 
             return `
                 <tr>
-                    <td>${escapeStatementHTML(transactionLabel)}</td>
 
-                    <td>${escapeStatementHTML(reference || "—")}</td>
+                    <td>
+                        ${escapeStatementHTML(transactionLabel)}
+                    </td>
+
+                    <td>
+                        ${escapeStatementHTML(reference || "—")}
+                    </td>
 
                     <td>
                         ${escapeStatementHTML(
@@ -5249,14 +5299,24 @@ function downloadMemberStatementPDF() {
                         GH₵${safeMoney(amount)}
                     </td>
 
-                    <td>${escapeStatementHTML(statusLabel)}</td>
+                    <td>
+                        ${escapeStatementHTML(statusLabel)}
+                    </td>
+
                 </tr>
             `;
 
         }).join("");
 
+
+        /* =========================================
+           6. BUILD STATEMENT HTML
+        ========================================= */
+
         const html = `
+
             <!DOCTYPE html>
+
             <html lang="en">
 
             <head>
@@ -5418,6 +5478,8 @@ function downloadMemberStatementPDF() {
                         color: white;
                         font-size: 10px;
                         text-transform: uppercase;
+                        -webkit-print-color-adjust: exact;
+                        print-color-adjust: exact;
                     }
 
                     tbody tr:nth-child(even) {
@@ -5461,11 +5523,6 @@ function downloadMemberStatementPDF() {
 
                         tr {
                             page-break-inside: avoid;
-                        }
-
-                        th {
-                            -webkit-print-color-adjust: exact;
-                            print-color-adjust: exact;
                         }
 
                     }
@@ -5525,6 +5582,7 @@ function downloadMemberStatementPDF() {
 
                     </div>
 
+
                     <div class="account-section">
 
                         <h3 class="section-title">
@@ -5534,6 +5592,7 @@ function downloadMemberStatementPDF() {
                         <div class="account-grid">
 
                             <div>
+
                                 <div class="detail-label">
                                     Account Holder
                                 </div>
@@ -5541,9 +5600,11 @@ function downloadMemberStatementPDF() {
                                 <div class="detail-value">
                                     ${escapeStatementHTML(account.full_name)}
                                 </div>
+
                             </div>
 
                             <div>
+
                                 <div class="detail-label">
                                     Member ID
                                 </div>
@@ -5551,9 +5612,11 @@ function downloadMemberStatementPDF() {
                                 <div class="detail-value">
                                     ${escapeStatementHTML(account.member_id)}
                                 </div>
+
                             </div>
 
                             <div>
+
                                 <div class="detail-label">
                                     Registered Phone Number
                                 </div>
@@ -5561,9 +5624,11 @@ function downloadMemberStatementPDF() {
                                 <div class="detail-value">
                                     ${escapeStatementHTML(account.phone)}
                                 </div>
+
                             </div>
 
                             <div>
+
                                 <div class="detail-label">
                                     Registered Email Address
                                 </div>
@@ -5571,9 +5636,11 @@ function downloadMemberStatementPDF() {
                                 <div class="detail-value">
                                     ${escapeStatementHTML(account.email)}
                                 </div>
+
                             </div>
 
                             <div>
+
                                 <div class="detail-label">
                                     Account Status
                                 </div>
@@ -5581,15 +5648,18 @@ function downloadMemberStatementPDF() {
                                 <div class="detail-value">
                                     ${escapeStatementHTML(account.account_status)}
                                 </div>
+
                             </div>
 
                         </div>
 
                     </div>
 
+
                     <div class="statement-meta">
 
                         <div>
+
                             <div class="detail-label">
                                 Statement Period
                             </div>
@@ -5599,9 +5669,11 @@ function downloadMemberStatementPDF() {
                                     getMemberStatementPeriodLabel()
                                 )}
                             </div>
+
                         </div>
 
                         <div>
+
                             <div class="detail-label">
                                 Statement Reference
                             </div>
@@ -5609,9 +5681,11 @@ function downloadMemberStatementPDF() {
                             <div class="detail-value">
                                 ${escapeStatementHTML(statementReference)}
                             </div>
+
                         </div>
 
                         <div>
+
                             <div class="detail-label">
                                 Date Generated
                             </div>
@@ -5619,9 +5693,11 @@ function downloadMemberStatementPDF() {
                             <div class="detail-value">
                                 ${escapeStatementHTML(generatedAt)}
                             </div>
+
                         </div>
 
                     </div>
+
 
                     <h3 class="section-title">
                         TRANSACTION SUMMARY
@@ -5631,7 +5707,9 @@ function downloadMemberStatementPDF() {
 
                         <div class="summary-card">
 
-                            <span>Total Successful Deposits</span>
+                            <span>
+                                Total Successful Deposits
+                            </span>
 
                             <strong>
                                 GH₵${safeMoney(totals.totalDeposits)}
@@ -5641,7 +5719,9 @@ function downloadMemberStatementPDF() {
 
                         <div class="summary-card">
 
-                            <span>Total Wallet Debits</span>
+                            <span>
+                                Total Wallet Debits
+                            </span>
 
                             <strong>
                                 GH₵${safeMoney(totals.totalWithdrawals)}
@@ -5651,7 +5731,9 @@ function downloadMemberStatementPDF() {
 
                         <div class="summary-card">
 
-                            <span>Matching Transactions</span>
+                            <span>
+                                Matching Transactions
+                            </span>
 
                             <strong>
                                 ${Number(totals.transactionCount) || 0}
@@ -5660,6 +5742,7 @@ function downloadMemberStatementPDF() {
                         </div>
 
                     </div>
+
 
                     <h3 class="section-title">
                         TRANSACTION DETAILS
@@ -5693,9 +5776,12 @@ function downloadMemberStatementPDF() {
 
                     </table>
 
+
                     <div class="footer">
 
-                        <strong>NEXUS WEALTH PARTNERS</strong>
+                        <strong>
+                            NEXUS WEALTH PARTNERS
+                        </strong>
 
                         <p>
                             This statement is generated from the
@@ -5720,49 +5806,92 @@ function downloadMemberStatementPDF() {
             </body>
 
             </html>
+
         `;
 
+
+        /* =========================================
+           7. WRITE STATEMENT INTO PRINT WINDOW
+        ========================================= */
+
         printWindow.document.open();
-printWindow.document.write(html);
-printWindow.document.close();
 
-// Confirm the document was written successfully.
-if (!printWindow.document.body ||
-    !printWindow.document.body.innerHTML.trim()) {
+        printWindow.document.write(html);
 
-    printWindow.close();
+        printWindow.document.close();
 
-    throw new Error(
-        "The statement document could not be rendered."
-    );
-}
 
-// Allow the browser to render the statement before printing.
-const startPrinting = () => {
+        /* =========================================
+           8. VERIFY STATEMENT DOCUMENT
+        ========================================= */
 
-    printWindow.focus();
+        if (
+            !printWindow.document.body ||
+            !printWindow.document.body.innerHTML.trim()
+        ) {
 
-    setTimeout(() => {
+            printWindow.close();
 
-        printWindow.print();
+            throw new Error(
+                "The statement document could not be rendered."
+            );
 
-    }, 800);
+        }
 
-};
 
-if (printWindow.document.readyState === "complete") {
+        /* =========================================
+           9. START PRINTING AFTER RENDERING
+        ========================================= */
 
-    startPrinting();
+        let printStarted = false;
 
-} else {
+        const startPrinting = () => {
 
-    printWindow.addEventListener(
-        "load",
-        startPrinting,
-        { once: true }
-    );
+            if (printStarted || printWindow.closed) {
+                return;
+            }
 
-}
+            printStarted = true;
+
+            printWindow.focus();
+
+            setTimeout(() => {
+
+                if (printWindow.closed) {
+                    return;
+                }
+
+                printWindow.print();
+
+            }, 800);
+
+        };
+
+
+        if (
+            printWindow.document.readyState === "complete"
+        ) {
+
+            startPrinting();
+
+        } else {
+
+            printWindow.addEventListener(
+                "load",
+                startPrinting,
+                { once: true }
+            );
+
+            // Fallback in case the load event has already passed.
+            setTimeout(() => {
+
+                if (!printStarted && !printWindow.closed) {
+                    startPrinting();
+                }
+
+            }, 1000);
+
+        }
 
     } catch (error) {
 
@@ -5779,6 +5908,7 @@ if (printWindow.document.readyState === "complete") {
     }
 
 }
+
 
 
 
