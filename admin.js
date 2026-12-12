@@ -2172,42 +2172,116 @@ async function verifyNexusDeposit(depositId, button) {
 }
 
 
+
 /* =========================================================
    21. DISPLAY DEPOSIT RECORDS
+   SAVINGS DEPOSITS + PENSION CONTRIBUTIONS
 ========================================================= */
 
 function displayAdminDeposits(
     deposits = [],
-    profiles = []
+    profiles = [],
+    pensionTransactions = []
 ) {
     const table =
         document.getElementById("depositsTable");
 
     if (!table) return;
 
-    const sortedDeposits = [...deposits].sort(
-        (a, b) => {
-            return new Date(
-                getAdminFinancialDate(b, "deposit") || 0
-            ) - new Date(
-                getAdminFinancialDate(a, "deposit") || 0
-            );
-        }
-    );
+
+    /* =====================================================
+       21.1 PREPARE SAVINGS DEPOSITS
+    ===================================================== */
+
+    const combinedDeposits = deposits.map(deposit => ({
+        ...deposit,
+        is_pension_transaction: false,
+        display_user_id: deposit.user_id,
+        display_payment_method: deposit.payment_method,
+        display_payment_phone: deposit.payment_phone || "",
+        display_date: getAdminFinancialDate(
+            deposit,
+            "deposit"
+        )
+    }));
+
+
+    /* =====================================================
+       21.2 ADD PENSION CONTRIBUTIONS
+    ===================================================== */
+
+    pensionTransactions
+        .filter(transaction =>
+            String(transaction.direction || "")
+                .trim()
+                .toLowerCase() === "credit"
+        )
+        .forEach(transaction => {
+
+            combinedDeposits.push({
+                id: transaction.id,
+
+                reference: transaction.reference,
+
+                amount: transaction.amount,
+
+                status: "Posted",
+
+                created_at: transaction.created_at,
+
+                is_pension_transaction: true,
+
+                display_user_id:
+                    transaction.member_user_id,
+
+                display_payment_method:
+                    "Pension Ledger",
+
+                display_payment_phone: "",
+
+                display_date: transaction.created_at
+            });
+
+        });
+
+
+    /* =====================================================
+       21.3 SORT ALL DEPOSITS BY DATE
+    ===================================================== */
+
+    const sortedDeposits =
+        [...combinedDeposits].sort((a, b) => {
+
+            return new Date(b.display_date || 0) -
+                new Date(a.display_date || 0);
+
+        });
+
 
     if (!sortedDeposits.length) {
+
         showAdminTableMessage(
             "depositsTable",
             8,
             "No deposit transactions found in the selected period."
         );
+
         return;
     }
+
+
+    /* =====================================================
+       21.4 RENDER DEPOSIT TABLE
+    ===================================================== */
 
     table.replaceChildren();
 
     sortedDeposits.forEach(deposit => {
+
         const row = document.createElement("tr");
+
+
+        /* REFERENCE */
 
         row.appendChild(
             createAdminTableCell(
@@ -2215,14 +2289,20 @@ function displayAdminDeposits(
             )
         );
 
+
+        /* MEMBER */
+
         row.appendChild(
             createAdminTableCell(
                 getAdminMemberName(
-                    deposit.user_id,
+                    deposit.display_user_id,
                     profiles
                 )
             )
         );
+
+
+        /* AMOUNT */
 
         row.appendChild(
             createAdminTableCell(
@@ -2230,87 +2310,163 @@ function displayAdminDeposits(
             )
         );
 
+
+        /* PAYMENT METHOD */
+
         row.appendChild(
             createAdminTableCell(
-                getAdminPaymentMethodLabel(
-                    deposit.payment_method
-                )
+                deposit.display_payment_method === "Pension Ledger"
+                    ? "Pension Ledger"
+                    : getAdminPaymentMethodLabel(
+                        deposit.display_payment_method
+                    )
             )
         );
 
+
+        /* PAYMENT PHONE */
+
         row.appendChild(
-            createAdminTableCell(deposit.payment_phone)
+            createAdminTableCell(
+                deposit.display_payment_phone
+            )
         );
+
+
+        /* STATUS */
 
         row.appendChild(
             createAdminStatusCell(deposit.status)
         );
 
+
+        /* DATE */
+
         row.appendChild(
             createAdminTableCell(
                 formatAdminDateTime(
-                    getAdminFinancialDate(deposit, "deposit")
+                    deposit.display_date
                 )
             )
         );
 
+
+        /* =================================================
+           21.5 TRANSACTION ACTIONS
+        ================================================= */
+
         const actionCell =
             document.createElement("td");
 
-        const status =
-            normalizeAdminStatus(deposit.status);
 
-        if (status === "pending") {
-            const verifyButton =
-                document.createElement("button");
+        if (deposit.is_pension_transaction) {
 
-            verifyButton.type = "button";
-            verifyButton.textContent = "Verify Deposit";
-            verifyButton.className = "admin-action-button";
-
-            verifyButton.addEventListener("click", () => {
-                verifyNexusDeposit(
-                    deposit.id,
-                    verifyButton
-                );
-            });
-
-            actionCell.appendChild(verifyButton);
-
-        } else if (status === "successful") {
-            const creditedLabel =
-                document.createElement("span");
-
-            creditedLabel.textContent = "Credited";
-            actionCell.appendChild(creditedLabel);
+            // Pension ledger entries are read-only here.
+            actionCell.textContent = "Ledger Entry";
 
         } else {
-            actionCell.textContent = "No action";
+
+            const status =
+                normalizeAdminStatus(deposit.status);
+
+
+            if (status === "pending") {
+
+                const verifyButton =
+                    document.createElement("button");
+
+                verifyButton.type = "button";
+
+                verifyButton.textContent =
+                    "Verify Deposit";
+
+                verifyButton.className =
+                    "admin-action-button";
+
+                verifyButton.addEventListener("click", () => {
+
+                    verifyNexusDeposit(
+                        deposit.id,
+                        verifyButton
+                    );
+
+                });
+
+                actionCell.appendChild(verifyButton);
+
+
+            } else if (status === "successful") {
+
+                const creditedLabel =
+                    document.createElement("span");
+
+                creditedLabel.textContent =
+                    "Credited";
+
+                actionCell.appendChild(creditedLabel);
+
+
+            } else {
+
+                actionCell.textContent =
+                    "No action";
+
+            }
+
+
+            /* DELETE SAVINGS DEPOSIT */
+
+            const deleteButton =
+                document.createElement("button");
+
+            deleteButton.type = "button";
+
+            deleteButton.textContent = "Delete";
+
+            deleteButton.className =
+                "admin-action-button reject";
+
+            deleteButton.style.marginLeft = "6px";
+
+            deleteButton.addEventListener("click", () => {
+
+                moveDepositToTrash(
+                    deposit.id,
+                    deleteButton
+                );
+
+            });
+
+            actionCell.appendChild(deleteButton);
+
         }
 
-        const deleteButton =
-            document.createElement("button");
 
-        deleteButton.type = "button";
-        deleteButton.textContent = "Delete";
-        deleteButton.className =
-            "admin-action-button reject";
-
-        deleteButton.style.marginLeft = "6px";
-
-        deleteButton.addEventListener("click", () => {
-            moveDepositToTrash(
-                deposit.id,
-                deleteButton
-            );
-        });
-
-        actionCell.appendChild(deleteButton);
         row.appendChild(actionCell);
 
         table.appendChild(row);
+
     });
+
+
+    console.log(
+        "Admin deposits displayed:",
+        {
+            savingsDeposits: deposits.length,
+
+            pensionContributions:
+                pensionTransactions.filter(transaction =>
+                    String(transaction.direction || "")
+                        .trim()
+                        .toLowerCase() === "credit"
+                ).length,
+
+            total: sortedDeposits.length
+        }
+    );
+
 }
+
 
 
 /* =========================================================
@@ -3075,7 +3231,8 @@ function renderAdminDateFilteredDashboard() {
     if (adminDepositsAvailable) {
         displayAdminDeposits(
             deposits,
-            profiles
+            profiles,
+            pensionTransactions
         );
     } else {
         showAdminTableMessage(
