@@ -2933,7 +2933,8 @@ function displayAdminTransactions(
                         isDeposit ? "deposit" : "withdrawal",
                         transaction.id,
                         transaction.amount,
-                        actionButton
+                        actionButton,
+                        transaction.payment_method
                     );
                 });
 
