@@ -3186,7 +3186,12 @@ let memberStatementAccount = null;
    TRANSACTION DISPLAY HELPERS
 ========================================= */
 
+
 function getMemberTransactionReference(transaction) {
+
+    if (transaction.is_pension_transaction) {
+        return transaction.reference || "";
+    }
 
     return transaction.type === "deposit"
         ? transaction.reference || ""
@@ -3195,6 +3200,22 @@ function getMemberTransactionReference(transaction) {
 
 
 function getMemberTransactionLabel(transaction) {
+
+    if (transaction.is_pension_transaction) {
+
+        const pensionLabels = {
+            contribution: "Contribution",
+            withdrawal: "Withdrawal"
+        };
+
+        const label =
+            pensionLabels[transaction.pension_transaction_type] ||
+            String(
+                transaction.pension_transaction_type || "Transaction"
+            ).replace(/_/g, " ");
+
+        return "Pension Account - " + label;
+    }
 
     const depositMethods = {
         mtn: "MTN Mobile Money",
@@ -3238,6 +3259,8 @@ function getMemberTransactionStatusLabel(status) {
         processing: "Approved - Processing Payment",
         successful: "Successful",
         completed: "Payment Completed",
+        posted: "Posted",
+        simulation_processed: "Simulation Processed",
         failed: "Failed",
         rejected: "Rejected",
         reversed: "Reversed"
@@ -3246,22 +3269,6 @@ function getMemberTransactionStatusLabel(status) {
     return statuses[status] || status || "Unknown";
 }
 
-
-function escapeStatementHTML(value) {
-
-    return String(value ?? "").replace(/[&<>"']/g, character => {
-
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
-
-        return entities[character];
-    });
-}
 
 
 
@@ -3610,9 +3617,12 @@ function renderMemberTransactions() {
         receiptButton.className = "view-receipt-button";
 
         const canViewReceipt =
-            transaction.type === "deposit"
-                ? transaction.status === "successful"
-                : transaction.status === "completed";
+           !transaction.is_pension_transaction &&
+           (
+              transaction.type === "deposit"
+              ? transaction.status === "successful"
+              : transaction.status === "completed"
+           );
 
         receiptButton.disabled = !canViewReceipt;
 
@@ -3684,6 +3694,7 @@ function updateMemberStatementSummary(transactions) {
    LOAD MEMBER TRANSACTIONS
 ========================================= */
 
+
 async function loadMemberTransactions(user) {
 
     const transactionList = getElement("transactionList");
@@ -3699,6 +3710,10 @@ async function loadMemberTransactions(user) {
     initializeTransactionFilters();
 
     try {
+
+        /* =========================================
+           1. LOAD SAVINGS DEPOSITS
+        ========================================= */
 
         const { data: deposits, error: depositError } =
             await nexusSupabase
@@ -3717,6 +3732,10 @@ async function loadMemberTransactions(user) {
 
         if (depositError) throw depositError;
 
+
+        /* =========================================
+           2. LOAD SAVINGS WITHDRAWALS
+        ========================================= */
 
         const { data: withdrawals, error: withdrawalError } =
             await nexusSupabase
@@ -3738,28 +3757,118 @@ async function loadMemberTransactions(user) {
         if (withdrawalError) throw withdrawalError;
 
 
+        /* =========================================
+           3. LOAD POSTED PENSION TRANSACTIONS
+        ========================================= */
+
+        const {
+            data: pensionTransactions,
+            error: pensionError
+        } = await nexusSupabase
+            .from("nexus_pension_transactions")
+            .select(`
+                id,
+                account_id,
+                member_user_id,
+                contribution_id,
+                transaction_type,
+                direction,
+                amount,
+                balance_before,
+                balance_after,
+                currency,
+                reference,
+                description,
+                metadata,
+                created_at
+            `)
+            .eq("member_user_id", user.id)
+            .order("created_at", { ascending: false });
+
+        if (pensionError) throw pensionError;
+
+
+        /* =========================================
+           4. COMBINE ALL TRANSACTIONS
+        ========================================= */
+
+        const savingsDeposits =
+            (deposits || []).map(item => ({
+                ...item,
+                type: "deposit",
+                is_pension_transaction: false
+            }));
+
+        const savingsWithdrawals =
+            (withdrawals || []).map(item => ({
+                ...item,
+                type: "withdrawal",
+                is_pension_transaction: false
+            }));
+
+        const pensionLedgerTransactions =
+            (pensionTransactions || []).map(item => ({
+
+                ...item,
+
+                user_id: item.member_user_id,
+
+                type:
+                    item.direction === "credit"
+                        ? "deposit"
+                        : "withdrawal",
+
+                account_type: "Pension Account",
+
+                is_pension_transaction: true,
+
+                pension_transaction_type:
+                    item.transaction_type,
+
+                status:
+                    item.metadata?.simulation_only === true &&
+                    item.direction === "debit"
+                        ? "simulation_processed"
+                        : "posted"
+
+            }));
+
+
+        /* =========================================
+           5. UPDATE SHARED TRANSACTION CACHE
+        ========================================= */
+
         memberTransactionsCache = [
 
-            ...(deposits || []).map(item => ({
-                ...item,
-                type: "deposit"
-            })),
+            ...savingsDeposits,
 
-            ...(withdrawals || []).map(item => ({
-                ...item,
-                type: "withdrawal"
-            }))
+            ...savingsWithdrawals,
+
+            ...pensionLedgerTransactions
+
         ];
 
-        memberTransactionsCache.sort((a, b) =>
-            new Date(b.created_at) - new Date(a.created_at)
-        );
+        memberTransactionsCache.sort((a, b) => {
+
+            const dateA = new Date(a.created_at || 0).getTime();
+            const dateB = new Date(b.created_at || 0).getTime();
+
+            return dateB - dateA;
+        });
+
+
+        /* =========================================
+           6. RENDER TRANSACTION TABLE
+        ========================================= */
 
         renderMemberTransactions();
 
     } catch (error) {
 
-        console.error("Transaction loading error:", error);
+        console.error(
+            "Transaction loading error:",
+            error
+        );
 
         memberTransactionsCache = [];
 
@@ -3773,14 +3882,17 @@ async function loadMemberTransactions(user) {
 
         updateMemberStatementSummary([]);
 
-        const message = getElement("statementFilterMessage");
+        const message =
+            getElement("statementFilterMessage");
 
         if (message) {
+
             message.textContent =
                 "Unable to load your transaction statement.";
         }
     }
 }
+
 
 /* =========================================
    26. LOAD PENDING WITHDRAWALS
@@ -5054,44 +5166,52 @@ function downloadMemberStatementPDF() {
             .replace(/[-:TZ.]/g, "")
             .slice(0, 14);
 
-    const rows = transactions.map(transaction => {
+    
+const rows = transactions.map(transaction => {
 
-        const reference =
-            getMemberTransactionReference(transaction);
+    const reference =
+        getMemberTransactionReference(transaction);
 
-        const amount = Number(transaction.amount) || 0;
+    const amount = Number(transaction.amount) || 0;
 
-        return `
-            <tr>
-                <td>${escapeStatementHTML(
-                    getMemberTransactionLabel(transaction)
-                )}</td>
+    const transactionDate = transaction.created_at
+        ? new Date(transaction.created_at)
+        : null;
 
-                <td>${escapeStatementHTML(reference || "—")}</td>
+    const validDate =
+        transactionDate &&
+        !Number.isNaN(transactionDate.getTime());
 
-                <td>${escapeStatementHTML(
-                    new Date(transaction.created_at).toLocaleString(
-                        "en-GH",
-                        {
-                            dateStyle: "medium",
-                            timeStyle: "short"
-                        }
-                    )
-                )}</td>
+    return `
+        <tr>
+            <td>${escapeStatementHTML(
+                getMemberTransactionLabel(transaction)
+            )}</td>
 
-                <td class="amount">
-                    ${transaction.type === "deposit" ? "+" : "-"}
-                    GH₵${amount.toFixed(2)}
-                </td>
+            <td>${escapeStatementHTML(reference || "—")}</td>
 
-                <td>${escapeStatementHTML(
-                    getMemberTransactionStatusLabel(
-                        transaction.status
-                    )
-                )}</td>
-            </tr>
-        `;
-    }).join("");
+            <td>${escapeStatementHTML(
+                validDate
+                    ? transactionDate.toLocaleString("en-GH", {
+                        dateStyle: "medium",
+                        timeStyle: "short"
+                    })
+                    : "—"
+            )}</td>
+
+            <td class="amount">
+                ${transaction.type === "deposit" ? "+" : "-"}
+                GH₵${amount.toFixed(2)}
+            </td>
+
+            <td>${escapeStatementHTML(
+                getMemberTransactionStatusLabel(
+                    transaction.status
+                )
+            )}</td>
+        </tr>
+    `;
+}).join("");
 
     const html = `
         <!DOCTYPE html>
@@ -5698,25 +5818,27 @@ function downloadMemberStatementExcel() {
             !Number.isNaN(transactionDate.getTime());
 
 
-        let walletAction = "—";
+        
+let walletAction = "—";
 
+if (
+    transaction.type === "withdrawal" &&
+    !transaction.is_pension_transaction
+) {
 
-        if (transaction.type === "withdrawal") {
+    const debited =
+        transaction.wallet_debited === true;
 
-            const debited =
-                transaction.wallet_debited === true;
+    const restored =
+        transaction.wallet_restored === true;
 
-            const restored =
-                transaction.wallet_restored === true;
+    walletAction =
+        "Debited: " +
+        (debited ? "Yes" : "No") +
+        " | Restored: " +
+        (restored ? "Yes" : "No");
+}
 
-
-            walletAction =
-                "Debited: " +
-                (debited ? "Yes" : "No") +
-                " | Restored: " +
-                (restored ? "Yes" : "No");
-
-        }
 
 
         worksheetData.push([
@@ -5729,9 +5851,17 @@ function downloadMemberStatementExcel() {
 
             validDate ? transactionDate : "—",
 
-            transaction.type === "deposit"
-                ? "Deposit"
-                : "Withdrawal",
+            transaction.is_pension_transaction
+    ? (
+        transaction.type === "deposit"
+            ? "Pension Credit"
+            : "Pension Debit"
+    )
+    : (
+        transaction.type === "deposit"
+            ? "Savings Deposit"
+            : "Savings Withdrawal"
+    ),
 
             amount,
 
