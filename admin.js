@@ -781,8 +781,7 @@ function formatAdminDateKey(dateKey) {
 function getAdminFinancialDate(record, type) {
     if (!record) return null;
 
-    const status =
-        normalizeAdminStatus(record.status);
+    const status = normalizeAdminStatus(record.status);
 
     if (type === "deposit") {
         if (status === "successful") {
@@ -797,6 +796,10 @@ function getAdminFinancialDate(record, type) {
             return record.completed_at || record.created_at;
         }
 
+        return record.created_at;
+    }
+
+    if (type === "pension") {
         return record.created_at;
     }
 
@@ -844,6 +847,15 @@ function getAdminFilteredWithdrawals() {
         isAdminRecordWithinDateRange(
             withdrawal,
             "withdrawal"
+        )
+    );
+}
+
+function getAdminFilteredPensionTransactions() {
+    return adminPensionTransactionsCache.filter(transaction =>
+        isAdminRecordWithinDateRange(
+            transaction,
+            "pension"
         )
     );
 }
@@ -2701,10 +2713,12 @@ async function reverseNexusTransaction(
    24. DISPLAY ALL FINANCIAL TRANSACTIONS
 ========================================================= */
 
+
 function displayAdminTransactions(
     deposits = [],
     withdrawals = [],
-    profiles = []
+    profiles = [],
+    pensionTransactions = []
 ) {
     const table =
         document.getElementById("transactionsTable");
@@ -2716,20 +2730,17 @@ function displayAdminTransactions(
         return;
     }
 
-    const parentTable =
-        table.closest("table");
+    const parentTable = table.closest("table");
 
     if (parentTable) {
-        let thead =
-            parentTable.querySelector("thead");
+        let thead = parentTable.querySelector("thead");
 
         if (!thead) {
             thead = document.createElement("thead");
             parentTable.prepend(thead);
         }
 
-        const headingRow =
-            document.createElement("tr");
+        const headingRow = document.createElement("tr");
 
         [
             "Transaction Reference",
@@ -2763,7 +2774,8 @@ function displayAdminTransactions(
             created_at: getAdminFinancialDate(
                 deposit,
                 "deposit"
-            )
+            ),
+            is_pension_transaction: false
         });
     });
 
@@ -2771,8 +2783,7 @@ function displayAdminTransactions(
         transactions.push({
             id: withdrawal.id,
             reference:
-                "WDR-" +
-                String(withdrawal.id).slice(0, 8),
+                "WDR-" + String(withdrawal.id).slice(0, 8),
             user_id: withdrawal.user_id,
             type: "Withdrawal",
             amount: withdrawal.amount,
@@ -2781,7 +2792,27 @@ function displayAdminTransactions(
             created_at: getAdminFinancialDate(
                 withdrawal,
                 "withdrawal"
-            )
+            ),
+            is_pension_transaction: false
+        });
+    });
+
+    pensionTransactions.forEach(transaction => {
+        transactions.push({
+            id: transaction.id,
+            reference: transaction.reference,
+            user_id: transaction.member_user_id,
+            type:
+                transaction.direction === "credit"
+                    ? "Pension Contribution"
+                    : transaction.direction === "debit"
+                        ? "Pension Withdrawal"
+                        : "Pension Transaction",
+            amount: transaction.amount,
+            payment_method: "Pension Ledger",
+            status: "Posted",
+            created_at: transaction.created_at,
+            is_pension_transaction: true
         });
     });
 
@@ -2819,11 +2850,13 @@ function displayAdminTransactions(
             )
         );
 
-        const typeCell =
-            createAdminTableCell(transaction.type);
+        const typeCell = createAdminTableCell(
+            transaction.type
+        );
 
         typeCell.className =
-            transaction.type === "Deposit"
+            transaction.type === "Deposit" ||
+            transaction.type === "Pension Contribution"
                 ? "transaction-type deposit"
                 : "transaction-type withdrawal";
 
@@ -2837,9 +2870,7 @@ function displayAdminTransactions(
 
         row.appendChild(
             createAdminTableCell(
-                getAdminPaymentMethodLabel(
-                    transaction.payment_method
-                )
+                transaction.payment_method
             )
         );
 
@@ -2853,56 +2884,58 @@ function displayAdminTransactions(
             )
         );
 
-        const actionCell =
-            document.createElement("td");
+        const actionCell = document.createElement("td");
 
-        const normalizedStatus =
-            normalizeAdminStatus(transaction.status);
-
-        const isDeposit =
-            transaction.type === "Deposit";
-
-        const canReverseDeposit =
-            isDeposit &&
-            normalizedStatus === "successful";
-
-        const canCancelWithdrawal =
-            !isDeposit &&
-            normalizedStatus === "pending";
-
-        if (canReverseDeposit || canCancelWithdrawal) {
-            const actionButton =
-                document.createElement("button");
-
-            actionButton.type = "button";
-            actionButton.className =
-                "admin-action-button reject";
-
-            actionButton.textContent = isDeposit
-                ? "Reverse Deposit"
-                : "Cancel Withdrawal";
-
-            actionButton.addEventListener("click", () => {
-               reverseNexusTransaction(
-                  isDeposit ? "deposit" : "withdrawal",
-                  transaction.id,
-                  transaction.amount,
-                  actionButton,
-                  transaction.payment_method
-               );
-            });
-
-            actionCell.appendChild(actionButton);
-
-        } else if (
-            !isDeposit &&
-            ["processing", "completed"].includes(normalizedStatus)
-        ) {
-            actionCell.textContent =
-                "Payout verification required";
-
+        if (transaction.is_pension_transaction) {
+            actionCell.textContent = "Ledger Entry";
         } else {
-            actionCell.textContent = "No action";
+            const normalizedStatus =
+                normalizeAdminStatus(transaction.status);
+
+            const isDeposit =
+                transaction.type === "Deposit";
+
+            const canReverseDeposit =
+                isDeposit &&
+                normalizedStatus === "successful";
+
+            const canCancelWithdrawal =
+                !isDeposit &&
+                normalizedStatus === "pending";
+
+            if (canReverseDeposit || canCancelWithdrawal) {
+                const actionButton =
+                    document.createElement("button");
+
+                actionButton.type = "button";
+                actionButton.className =
+                    "admin-action-button reject";
+
+                actionButton.textContent = isDeposit
+                    ? "Reverse Deposit"
+                    : "Cancel Withdrawal";
+
+                actionButton.addEventListener("click", () => {
+                    reverseNexusTransaction(
+                        isDeposit ? "deposit" : "withdrawal",
+                        transaction.id,
+                        transaction.amount,
+                        actionButton
+                    );
+                });
+
+                actionCell.appendChild(actionButton);
+
+            } else if (
+                !isDeposit &&
+                ["processing", "completed"].includes(normalizedStatus)
+            ) {
+                actionCell.textContent =
+                    "Payout verification required";
+
+            } else {
+                actionCell.textContent = "No action";
+            }
         }
 
         row.appendChild(actionCell);
@@ -2914,10 +2947,12 @@ function displayAdminTransactions(
         {
             deposits: deposits.length,
             withdrawals: withdrawals.length,
+            pensionTransactions: pensionTransactions.length,
             total: transactions.length
         }
     );
 }
+
 
 
 /* =========================================================
@@ -2933,6 +2968,9 @@ function renderAdminDateFilteredDashboard() {
 
     const profiles =
         adminProfilesCache;
+
+    const pensionTransactions =
+       getAdminFilteredPensionTransactions();
 
     updateAdminDateFilterSummary();
 
@@ -3041,7 +3079,8 @@ function renderAdminDateFilteredDashboard() {
     displayAdminTransactions(
         deposits,
         withdrawals,
-        profiles
+        profiles,
+        pensionTransactions
     );
 
     const openModal =
@@ -3781,6 +3820,7 @@ if (refreshTrashButton) {
 
 
 
+
 /* =========================================================
    32. LOAD ALL DASHBOARD RECORDS
    REFRESH REQUESTS ARE QUEUED SAFELY
@@ -3831,7 +3871,8 @@ async function loadAdminDashboardData() {
                     profilesResult,
                     walletsResult,
                     withdrawalsResult,
-                    depositsResult
+                    depositsResult,
+                    pensionTransactionsResult
                 ] = await Promise.all([
 
                     // Member profiles
@@ -3861,13 +3902,36 @@ async function loadAdminDashboardData() {
                             ascending: false
                         }),
 
-                    // Active deposit transactions
+                    // Active savings deposit transactions
                     nexusAdminSupabase
                         .from("deposit_transactions")
                         .select(
                             "id, user_id, amount, payment_method, payment_phone, reference, status, created_at, paid_at, deleted_at"
                         )
                         .is("deleted_at", null)
+                        .order("created_at", {
+                            ascending: false
+                        }),
+
+                    // Pension ledger transactions
+                    nexusAdminSupabase
+                        .from("nexus_pension_transactions")
+                        .select(`
+                            id,
+                            account_id,
+                            member_user_id,
+                            contribution_id,
+                            transaction_type,
+                            direction,
+                            amount,
+                            balance_before,
+                            balance_after,
+                            currency,
+                            reference,
+                            description,
+                            metadata,
+                            created_at
+                        `)
                         .order("created_at", {
                             ascending: false
                         })
@@ -3889,6 +3953,12 @@ async function loadAdminDashboardData() {
 
                 if (withdrawalsResult.error) {
                     throw withdrawalsResult.error;
+                }
+
+                // Pension ledger is required for the admin
+                // transaction section to display pension activity.
+                if (pensionTransactionsResult.error) {
+                    throw pensionTransactionsResult.error;
                 }
 
 
@@ -3915,6 +3985,10 @@ async function loadAdminDashboardData() {
                         ? (depositsResult.data || [])
                         : [];
 
+                // Pension transactions from the pension ledger
+                const pensionTransactions =
+                    pensionTransactionsResult.data || [];
+
 
                 /* =================================================
                    32.4 UPDATE DASHBOARD CACHES
@@ -3927,6 +4001,9 @@ async function loadAdminDashboardData() {
                 adminDepositsCache = deposits;
 
                 adminWithdrawalsCache = withdrawals;
+
+                adminPensionTransactionsCache =
+                    pensionTransactions;
 
                 adminDepositsAvailable =
                     depositsAvailable;
@@ -4025,8 +4102,13 @@ async function loadAdminDashboardData() {
 
                         withdrawalRequests: withdrawals.length,
 
+                        pensionTransactions:
+                            pensionTransactions.length,
+
                         totalFinancialTransactions:
-                            deposits.length + withdrawals.length,
+                            deposits.length +
+                            withdrawals.length +
+                            pensionTransactions.length,
 
                         depositsAvailable:
                             depositsAvailable,
@@ -4087,6 +4169,7 @@ async function loadAdminDashboardData() {
 /* =========================================================
    END OF SECTION 32
 ========================================================= */
+
 
 
 
