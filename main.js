@@ -5714,21 +5714,46 @@ function downloadMemberStatementPDF() {
         `;
 
         printWindow.document.open();
-        printWindow.document.write(html);
-        printWindow.document.close();
+printWindow.document.write(html);
+printWindow.document.close();
 
-        // Wait until the new document is fully rendered.
-        printWindow.onload = function() {
+// Confirm the document was written successfully.
+if (!printWindow.document.body ||
+    !printWindow.document.body.innerHTML.trim()) {
 
-            printWindow.focus();
+    printWindow.close();
 
-            setTimeout(function() {
+    throw new Error(
+        "The statement document could not be rendered."
+    );
+}
 
-                printWindow.print();
+// Allow the browser to render the statement before printing.
+const startPrinting = () => {
 
-            }, 500);
+    printWindow.focus();
 
-        };
+    setTimeout(() => {
+
+        printWindow.print();
+
+    }, 800);
+
+};
+
+if (printWindow.document.readyState === "complete") {
+
+    startPrinting();
+
+} else {
+
+    printWindow.addEventListener(
+        "load",
+        startPrinting,
+        { once: true }
+    );
+
+}
 
     } catch (error) {
 
