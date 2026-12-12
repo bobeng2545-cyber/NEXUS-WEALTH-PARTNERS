@@ -5122,532 +5122,630 @@ function getMemberStatementPeriodLabel() {
 }
 
 
+
 /* =========================================
    31. MEMBER STATEMENT PDF EXPORT
 ========================================= */
 
-
 function downloadMemberStatementPDF() {
 
-    const exportData = getMemberStatementExportData();
+    try {
 
-    if (!exportData) return;
+        const exportData = getMemberStatementExportData();
 
-    if (!memberStatementAccount) {
-        alert("Member account details are not available. Please refresh your dashboard and try again.");
-        return;
-    }
+        if (!exportData) {
+            alert("Unable to prepare your account statement. Please try again.");
+            return;
+        }
 
-    const printWindow = window.open(
-        "",
-        "_blank",
-        "width=1000,height=750"
-    );
+        if (!memberStatementAccount) {
+            alert(
+                "Member account details are not available. " +
+                "Please refresh your dashboard and try again."
+            );
+            return;
+        }
 
-    if (!printWindow) {
-        alert(
-            "Your browser blocked the statement window. " +
-            "Please allow pop-ups for this website and try again."
+        const transactions = Array.isArray(exportData.transactions)
+            ? exportData.transactions
+            : [];
+
+        const totals = exportData.totals;
+
+        if (!totals) {
+            alert("Statement totals could not be loaded. Please try again.");
+            return;
+        }
+
+        const account = memberStatementAccount;
+
+        const printWindow = window.open(
+            "",
+            "_blank",
+            "width=1100,height=850"
         );
-        return;
-    }
 
-    const transactions = exportData.transactions;
-    const totals = exportData.totals;
-    const account = memberStatementAccount;
+        if (!printWindow) {
+            alert(
+                "Your browser blocked the statement window. " +
+                "Please allow pop-ups for this website and try again."
+            );
+            return;
+        }
 
-    const generatedDate = new Date();
+        const generatedDate = new Date();
 
-    const generatedAt = generatedDate.toLocaleString("en-GH");
+        const generatedAt =
+            generatedDate.toLocaleString("en-GH");
 
-    const statementReference =
-        "NWP-STMT-" +
-        generatedDate.toISOString()
-            .replace(/[-:TZ.]/g, "")
-            .slice(0, 14);
+        const statementReference =
+            "NWP-STMT-" +
+            generatedDate.toISOString()
+                .replace(/[-:TZ.]/g, "")
+                .slice(0, 14);
 
-    
-const rows = transactions.map(transaction => {
+        const safeMoney = value => {
 
-    const reference =
-        getMemberTransactionReference(transaction);
+            const amount = Number(value);
 
-    const amount = Number(transaction.amount) || 0;
+            return Number.isFinite(amount)
+                ? amount.toFixed(2)
+                : "0.00";
 
-    const transactionDate = transaction.created_at
-        ? new Date(transaction.created_at)
-        : null;
+        };
 
-    const validDate =
-        transactionDate &&
-        !Number.isNaN(transactionDate.getTime());
+        const rows = transactions.map(transaction => {
 
-    return `
-        <tr>
-            <td>${escapeStatementHTML(
-                getMemberTransactionLabel(transaction)
-            )}</td>
+            const reference =
+                getMemberTransactionReference(transaction);
 
-            <td>${escapeStatementHTML(reference || "—")}</td>
+            const amount =
+                Number(transaction.amount) || 0;
 
-            <td>${escapeStatementHTML(
-                validDate
-                    ? transactionDate.toLocaleString("en-GH", {
-                        dateStyle: "medium",
-                        timeStyle: "short"
-                    })
-                    : "—"
-            )}</td>
+            const transactionDate = transaction.created_at
+                ? new Date(transaction.created_at)
+                : null;
 
-            <td class="amount">
-                ${transaction.type === "deposit" ? "+" : "-"}
-                GH₵${amount.toFixed(2)}
-            </td>
+            const validDate =
+                transactionDate &&
+                !Number.isNaN(transactionDate.getTime());
 
-            <td>${escapeStatementHTML(
+            const transactionLabel =
+                getMemberTransactionLabel(transaction);
+
+            const statusLabel =
                 getMemberTransactionStatusLabel(
                     transaction.status
-                )
-            )}</td>
-        </tr>
-    `;
-}).join("");
+                );
 
-    const html = `
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
+            return `
+                <tr>
+                    <td>${escapeStatementHTML(transactionLabel)}</td>
 
-            <meta name="viewport"
-                content="width=device-width, initial-scale=1.0">
+                    <td>${escapeStatementHTML(reference || "—")}</td>
 
-            <title>NEXUS WEALTH PARTNERS - Account Statement</title>
+                    <td>
+                        ${escapeStatementHTML(
+                            validDate
+                                ? transactionDate.toLocaleString("en-GH", {
+                                    dateStyle: "medium",
+                                    timeStyle: "short"
+                                })
+                                : "—"
+                        )}
+                    </td>
 
-            <style>
+                    <td class="amount">
+                        ${transaction.type === "deposit" ? "+" : "-"}
+                        GH₵${safeMoney(amount)}
+                    </td>
 
-                * {
-                    box-sizing: border-box;
-                }
+                    <td>${escapeStatementHTML(statusLabel)}</td>
+                </tr>
+            `;
 
-                body {
-                    font-family: Arial, sans-serif;
-                    color: #263747;
-                    margin: 0;
-                    padding: 35px;
-                    background: #fff;
-                }
+        }).join("");
 
-                .statement {
-                    max-width: 1050px;
-                    margin: auto;
-                }
+        const html = `
+            <!DOCTYPE html>
+            <html lang="en">
 
-                .header {
-                    border-bottom: 4px solid #087443;
-                    padding-bottom: 18px;
-                    margin-bottom: 25px;
-                }
+            <head>
 
-                .brand {
-                    color: #102b46;
-                    font-size: 25px;
-                    font-weight: 800;
-                    letter-spacing: 1px;
-                    margin: 0;
-                }
+                <meta charset="UTF-8">
 
-                .brand-subtitle {
-                    color: #64748b;
-                    font-size: 12px;
-                    margin-top: 6px;
-                    letter-spacing: 2px;
-                }
+                <meta name="viewport"
+                    content="width=device-width, initial-scale=1.0">
 
-                .document-title {
-                    text-align: right;
-                    margin-top: 22px;
-                }
+                <title>
+                    NEXUS WEALTH PARTNERS - Account Statement
+                </title>
 
-                .document-title h2 {
-                    color: #102b46;
-                    margin: 0 0 5px;
-                    font-size: 21px;
-                }
+                <style>
 
-                .document-title p {
-                    margin: 0;
-                    color: #64748b;
-                    font-size: 12px;
-                }
+                    * {
+                        box-sizing: border-box;
+                    }
 
-                .account-section {
-                    border: 1px solid #dce4eb;
-                    border-radius: 7px;
-                    padding: 18px;
-                    margin-bottom: 22px;
-                }
-
-                .section-title {
-                    color: #102b46;
-                    font-size: 14px;
-                    font-weight: 700;
-                    border-bottom: 1px solid #e2e8f0;
-                    padding-bottom: 10px;
-                    margin: 0 0 14px;
-                }
-
-                .account-grid {
-                    display: grid;
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: 15px 30px;
-                }
-
-                .detail-label {
-                    color: #64748b;
-                    font-size: 10px;
-                    text-transform: uppercase;
-                    letter-spacing: .5px;
-                    margin-bottom: 5px;
-                }
-
-                .detail-value {
-                    color: #102b46;
-                    font-size: 13px;
-                    font-weight: 700;
-                    overflow-wrap: anywhere;
-                }
-
-                .statement-meta {
-                    background: #f8fafc;
-                    padding: 14px 18px;
-                    border-radius: 6px;
-                    margin-bottom: 22px;
-                    display: grid;
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: 12px;
-                }
-
-                .summary {
-                    display: grid;
-                    grid-template-columns: repeat(3, 1fr);
-                    gap: 12px;
-                    margin: 20px 0;
-                }
-
-                .summary-card {
-                    border: 1px solid #dce4eb;
-                    border-radius: 6px;
-                    padding: 14px;
-                }
-
-                .summary-card span {
-                    display: block;
-                    color: #64748b;
-                    font-size: 11px;
-                }
-
-                .summary-card strong {
-                    display: block;
-                    color: #102b46;
-                    font-size: 17px;
-                    margin-top: 8px;
-                }
-
-                table {
-                    width: 100%;
-                    border-collapse: collapse;
-                    margin-top: 18px;
-                    font-size: 11px;
-                }
-
-                th, td {
-                    border: 1px solid #dce4eb;
-                    padding: 10px 8px;
-                    text-align: left;
-                }
-
-                th {
-                    background: #102b46;
-                    color: white;
-                    font-size: 10px;
-                    text-transform: uppercase;
-                }
-
-                tbody tr:nth-child(even) {
-                    background: #f8fafc;
-                }
-
-                .amount {
-                    white-space: nowrap;
-                    font-weight: 700;
-                }
-
-                .footer {
-                    border-top: 1px solid #dce4eb;
-                    margin-top: 35px;
-                    padding-top: 15px;
-                    color: #64748b;
-                    font-size: 10px;
-                    line-height: 1.7;
-                    text-align: center;
-                }
-
-                @media print {
                     body {
-                        padding: 10px;
+                        font-family: Arial, sans-serif;
+                        color: #263747;
+                        margin: 0;
+                        padding: 35px;
+                        background: #ffffff;
                     }
 
                     .statement {
-                        max-width: none;
+                        max-width: 1050px;
+                        margin: auto;
                     }
 
-                    thead {
-                        display: table-header-group;
+                    .header {
+                        border-bottom: 4px solid #087443;
+                        padding-bottom: 18px;
+                        margin-bottom: 25px;
                     }
 
-                    tr {
-                        page-break-inside: avoid;
-                    }
-                }
-
-                @media (max-width: 600px) {
-                    body {
-                        padding: 15px;
+                    .brand {
+                        color: #102b46;
+                        font-size: 25px;
+                        font-weight: 800;
+                        letter-spacing: 1px;
+                        margin: 0;
                     }
 
-                    .account-grid,
+                    .brand-subtitle {
+                        color: #64748b;
+                        font-size: 12px;
+                        margin-top: 6px;
+                        letter-spacing: 2px;
+                    }
+
+                    .document-title {
+                        text-align: right;
+                        margin-top: 22px;
+                    }
+
+                    .document-title h2 {
+                        color: #102b46;
+                        margin: 0 0 5px;
+                        font-size: 21px;
+                    }
+
+                    .document-title p {
+                        margin: 0;
+                        color: #64748b;
+                        font-size: 12px;
+                    }
+
+                    .account-section {
+                        border: 1px solid #dce4eb;
+                        border-radius: 7px;
+                        padding: 18px;
+                        margin-bottom: 22px;
+                    }
+
+                    .section-title {
+                        color: #102b46;
+                        font-size: 14px;
+                        font-weight: 700;
+                        border-bottom: 1px solid #e2e8f0;
+                        padding-bottom: 10px;
+                        margin: 0 0 14px;
+                    }
+
+                    .account-grid {
+                        display: grid;
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: 15px 30px;
+                    }
+
+                    .detail-label {
+                        color: #64748b;
+                        font-size: 10px;
+                        text-transform: uppercase;
+                        letter-spacing: .5px;
+                        margin-bottom: 5px;
+                    }
+
+                    .detail-value {
+                        color: #102b46;
+                        font-size: 13px;
+                        font-weight: 700;
+                        overflow-wrap: anywhere;
+                    }
+
                     .statement-meta {
-                        grid-template-columns: 1fr;
+                        background: #f8fafc;
+                        padding: 14px 18px;
+                        border-radius: 6px;
+                        margin-bottom: 22px;
+                        display: grid;
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: 12px;
                     }
 
                     .summary {
-                        grid-template-columns: 1fr;
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 12px;
+                        margin: 20px 0;
+                    }
+
+                    .summary-card {
+                        border: 1px solid #dce4eb;
+                        border-radius: 6px;
+                        padding: 14px;
+                    }
+
+                    .summary-card span {
+                        display: block;
+                        color: #64748b;
+                        font-size: 11px;
+                    }
+
+                    .summary-card strong {
+                        display: block;
+                        color: #102b46;
+                        font-size: 17px;
+                        margin-top: 8px;
                     }
 
                     table {
-                        font-size: 9px;
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-top: 18px;
+                        font-size: 11px;
                     }
 
                     th, td {
-                        padding: 6px 4px;
+                        border: 1px solid #dce4eb;
+                        padding: 10px 8px;
+                        text-align: left;
                     }
-                }
 
-            </style>
-        </head>
+                    th {
+                        background: #102b46;
+                        color: white;
+                        font-size: 10px;
+                        text-transform: uppercase;
+                    }
 
-        <body>
+                    tbody tr:nth-child(even) {
+                        background: #f8fafc;
+                    }
 
-            <div class="statement">
+                    .amount {
+                        white-space: nowrap;
+                        font-weight: 700;
+                    }
 
-                <div class="header">
+                    .empty-row {
+                        text-align: center;
+                        padding: 25px;
+                        color: #64748b;
+                    }
 
-                    <h1 class="brand">
-                        NEXUS WEALTH PARTNERS
-                    </h1>
+                    .footer {
+                        border-top: 1px solid #dce4eb;
+                        margin-top: 35px;
+                        padding-top: 15px;
+                        color: #64748b;
+                        font-size: 10px;
+                        line-height: 1.7;
+                        text-align: center;
+                    }
 
-                    <div class="brand-subtitle">
-                        FINANCIAL SERVICES
+                    @media print {
+
+                        body {
+                            padding: 10px;
+                        }
+
+                        .statement {
+                            max-width: none;
+                        }
+
+                        thead {
+                            display: table-header-group;
+                        }
+
+                        tr {
+                            page-break-inside: avoid;
+                        }
+
+                        th {
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
+
+                    }
+
+                    @media (max-width: 600px) {
+
+                        body {
+                            padding: 15px;
+                        }
+
+                        .account-grid,
+                        .statement-meta {
+                            grid-template-columns: 1fr;
+                        }
+
+                        .summary {
+                            grid-template-columns: 1fr;
+                        }
+
+                        table {
+                            font-size: 9px;
+                        }
+
+                        th, td {
+                            padding: 6px 4px;
+                        }
+
+                    }
+
+                </style>
+
+            </head>
+
+            <body>
+
+                <div class="statement">
+
+                    <div class="header">
+
+                        <h1 class="brand">
+                            NEXUS WEALTH PARTNERS
+                        </h1>
+
+                        <div class="brand-subtitle">
+                            FINANCIAL SERVICES
+                        </div>
+
+                        <div class="document-title">
+
+                            <h2>ACCOUNT STATEMENT</h2>
+
+                            <p>
+                                Official Member Transaction Record
+                            </p>
+
+                        </div>
+
                     </div>
 
-                    <div class="document-title">
-                        <h2>ACCOUNT STATEMENT</h2>
-                        <p>Official Member Transaction Record</p>
+                    <div class="account-section">
+
+                        <h3 class="section-title">
+                            ACCOUNT HOLDER INFORMATION
+                        </h3>
+
+                        <div class="account-grid">
+
+                            <div>
+                                <div class="detail-label">
+                                    Account Holder
+                                </div>
+
+                                <div class="detail-value">
+                                    ${escapeStatementHTML(account.full_name)}
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="detail-label">
+                                    Member ID
+                                </div>
+
+                                <div class="detail-value">
+                                    ${escapeStatementHTML(account.member_id)}
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="detail-label">
+                                    Registered Phone Number
+                                </div>
+
+                                <div class="detail-value">
+                                    ${escapeStatementHTML(account.phone)}
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="detail-label">
+                                    Registered Email Address
+                                </div>
+
+                                <div class="detail-value">
+                                    ${escapeStatementHTML(account.email)}
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="detail-label">
+                                    Account Status
+                                </div>
+
+                                <div class="detail-value">
+                                    ${escapeStatementHTML(account.account_status)}
+                                </div>
+                            </div>
+
+                        </div>
+
                     </div>
 
-                </div>
+                    <div class="statement-meta">
 
-                <div class="account-section">
+                        <div>
+                            <div class="detail-label">
+                                Statement Period
+                            </div>
+
+                            <div class="detail-value">
+                                ${escapeStatementHTML(
+                                    getMemberStatementPeriodLabel()
+                                )}
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="detail-label">
+                                Statement Reference
+                            </div>
+
+                            <div class="detail-value">
+                                ${escapeStatementHTML(statementReference)}
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="detail-label">
+                                Date Generated
+                            </div>
+
+                            <div class="detail-value">
+                                ${escapeStatementHTML(generatedAt)}
+                            </div>
+                        </div>
+
+                    </div>
 
                     <h3 class="section-title">
-                        ACCOUNT HOLDER INFORMATION
+                        TRANSACTION SUMMARY
                     </h3>
 
-                    <div class="account-grid">
+                    <div class="summary">
 
-                        <div>
-                            <div class="detail-label">
-                                Account Holder
-                            </div>
+                        <div class="summary-card">
 
-                            <div class="detail-value">
-                                ${escapeStatementHTML(account.full_name)}
-                            </div>
+                            <span>Total Successful Deposits</span>
+
+                            <strong>
+                                GH₵${safeMoney(totals.totalDeposits)}
+                            </strong>
+
                         </div>
 
-                        <div>
-                            <div class="detail-label">
-                                Member ID
-                            </div>
+                        <div class="summary-card">
 
-                            <div class="detail-value">
-                                ${escapeStatementHTML(account.member_id)}
-                            </div>
+                            <span>Total Wallet Debits</span>
+
+                            <strong>
+                                GH₵${safeMoney(totals.totalWithdrawals)}
+                            </strong>
+
                         </div>
 
-                        <div>
-                            <div class="detail-label">
-                                Registered Phone Number
-                            </div>
+                        <div class="summary-card">
 
-                            <div class="detail-value">
-                                ${escapeStatementHTML(account.phone)}
-                            </div>
-                        </div>
+                            <span>Matching Transactions</span>
 
-                        <div>
-                            <div class="detail-label">
-                                Registered Email Address
-                            </div>
+                            <strong>
+                                ${Number(totals.transactionCount) || 0}
+                            </strong>
 
-                            <div class="detail-value">
-                                ${escapeStatementHTML(account.email)}
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="detail-label">
-                                Account Status
-                            </div>
-
-                            <div class="detail-value">
-                                ${escapeStatementHTML(account.account_status)}
-                            </div>
                         </div>
 
                     </div>
 
-                </div>
+                    <h3 class="section-title">
+                        TRANSACTION DETAILS
+                    </h3>
 
-                <div class="statement-meta">
+                    <table>
 
-                    <div>
-                        <div class="detail-label">
-                            Statement Period
-                        </div>
+                        <thead>
 
-                        <div class="detail-value">
-                            ${escapeStatementHTML(
-                                getMemberStatementPeriodLabel()
-                            )}
-                        </div>
-                    </div>
+                            <tr>
+                                <th>Transaction</th>
+                                <th>Reference</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
 
-                    <div>
-                        <div class="detail-label">
-                            Statement Reference
-                        </div>
+                        </thead>
 
-                        <div class="detail-value">
+                        <tbody>
+
+                            ${rows || `
+                                <tr>
+                                    <td colspan="5" class="empty-row">
+                                        No matching transactions found.
+                                    </td>
+                                </tr>
+                            `}
+
+                        </tbody>
+
+                    </table>
+
+                    <div class="footer">
+
+                        <strong>NEXUS WEALTH PARTNERS</strong>
+
+                        <p>
+                            This statement is generated from the
+                            transaction records available in your
+                            NEXUS member account.
+                        </p>
+
+                        <p>
+                            This document is intended for account
+                            information and record-keeping purposes.
+                        </p>
+
+                        <p>
+                            Statement Reference:
                             ${escapeStatementHTML(statementReference)}
-                        </div>
-                    </div>
+                        </p>
 
-                    <div>
-                        <div class="detail-label">
-                            Date Generated
-                        </div>
-
-                        <div class="detail-value">
-                            ${escapeStatementHTML(generatedAt)}
-                        </div>
                     </div>
 
                 </div>
 
-                <h3 class="section-title">
-                    TRANSACTION SUMMARY
-                </h3>
+            </body>
 
-                <div class="summary">
+            </html>
+        `;
 
-                    <div class="summary-card">
-                        <span>Total Successful Deposits</span>
+        printWindow.document.open();
+        printWindow.document.write(html);
+        printWindow.document.close();
 
-                        <strong>
-                            GH₵${totals.totalDeposits.toFixed(2)}
-                        </strong>
-                    </div>
+        // Wait until the new document is fully rendered.
+        printWindow.onload = function() {
 
-                    <div class="summary-card">
-                        <span>Total Wallet Debits</span>
+            printWindow.focus();
 
-                        <strong>
-                            GH₵${totals.totalWithdrawals.toFixed(2)}
-                        </strong>
-                    </div>
+            setTimeout(function() {
 
-                    <div class="summary-card">
-                        <span>Matching Transactions</span>
+                printWindow.print();
 
-                        <strong>
-                            ${totals.transactionCount}
-                        </strong>
-                    </div>
+            }, 500);
 
-                </div>
+        };
 
-                <h3 class="section-title">
-                    TRANSACTION DETAILS
-                </h3>
+    } catch (error) {
 
-                <table>
+        console.error(
+            "Member statement PDF export error:",
+            error
+        );
 
-                    <thead>
-                        <tr>
-                            <th>Transaction</th>
-                            <th>Reference</th>
-                            <th>Date</th>
-                            <th>Amount</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+        alert(
+            "Unable to generate your account statement. " +
+            "Please refresh the dashboard and try again."
+        );
 
-                    <tbody>
-                        ${rows}
-                    </tbody>
+    }
 
-                </table>
-
-                <div class="footer">
-
-                    <strong>NEXUS WEALTH PARTNERS</strong>
-
-                    <p>
-                        This statement is generated from the
-                        transaction records available in your
-                        NEXUS member account.
-                    </p>
-
-                    <p>
-                        This document is intended for account
-                        information and record-keeping purposes.
-                    </p>
-
-                    <p>
-                        Statement Reference:
-                        ${escapeStatementHTML(statementReference)}
-                    </p>
-
-                </div>
-
-            </div>
-
-            <script>
-                window.onload = function() {
-                    window.print();
-                };
-            <\/script>
-
-        </body>
-        </html>
-    `;
-
-    printWindow.document.open();
-    printWindow.document.write(html);
-    printWindow.document.close();
 }
+
 
 
 
