@@ -341,19 +341,29 @@ function parseAdminWithdrawalPaymentDetails(value) {
 }
 
 
+
 /* =========================================================
    6. DASHBOARD CACHES AND LOADING STATE
 ========================================================= */
 
 let adminProfilesCache = [];
+
 let adminWalletsCache = [];
+
 let adminDepositsCache = [];
+
 let adminWithdrawalsCache = [];
+
+// Pension ledger transaction cache
+let adminPensionTransactionsCache = [];
+
 let adminTellersCache = [];
 
 
 let adminDepositsAvailable = true;
+
 let currentAdminUserId = null;
+
 
 /*
    These promises prevent overlapping refreshes from
@@ -361,10 +371,13 @@ let currentAdminUserId = null;
 */
 
 let adminDashboardLoadPromise = null;
+
 let adminDashboardRefreshRequested = false;
 
 let adminTellersLoadPromise = null;
+
 let adminTellersRefreshRequested = false;
+
 
 
 /* =========================================================
