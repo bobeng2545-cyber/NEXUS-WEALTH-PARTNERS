@@ -7109,3 +7109,113 @@ hr {
         font-size: 11px !important;
     }
 }
+
+
+/* =====================================
+   NEXUS QUICK ACTIONS
+===================================== */
+
+.quick-actions-section {
+    width: 100%;
+    margin: 25px 0;
+}
+
+.quick-actions-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.quick-actions-heading h3 {
+    margin: 0;
+    padding-left: 12px;
+    border-left: 6px solid #f5c324;
+    color: #ffffff;
+    font-size: 22px;
+}
+
+.quick-actions-heading > span {
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.quick-action-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.quick-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    font-size: 43px;
+    transition: transform .2s ease;
+}
+
+.quick-action-button:hover:not(:disabled) .quick-action-icon {
+    transform: translateY(-5px);
+}
+
+.quick-action-deposit .quick-action-icon {
+    background: #f5c324;
+    color: #063b32;
+}
+
+.quick-action-withdraw .quick-action-icon {
+    background: #1265b5;
+    color: #ffffff;
+}
+
+.quick-action-insurance .quick-action-icon {
+    background: #c7f5e9;
+    color: #087443;
+}
+
+.quick-action-loan .quick-action-icon {
+    background: #e5c5fa;
+    color: #56238b;
+}
+
+.quick-action-button:disabled {
+    opacity: .75;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .quick-action-icon {
+        width: 78px;
+        height: 78px;
+        font-size: 32px;
+    }
+
+    .quick-actions-heading h3 {
+        font-size: 18px;
+    }
+}
