@@ -7113,100 +7113,97 @@ hr {
 
 
 /* =========================================
-   NEXUS QUICK ACTIONS
-========================================== */
+   NEXUS WEALTH PARTNERS
+   CIRCULAR MEMBER QUICK ACTIONS
+========================================= */
 
 .nexus-quick-actions {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     width: 100%;
-    margin: 15px 0 25px;
-    padding: 10px 0;
+    margin: 18px 0 24px;
+    padding: 16px 10px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-sizing: border-box;
 }
 
-.quick-action-item {
+.nexus-quick-actions [data-wallet-action] {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 9px;
-
     min-width: 0;
-    padding: 8px 3px;
-
+    padding: 5px 2px;
     border: none;
     background: transparent;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.quick-action-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-
-    color: #ffffff;
-    font-size: 21px;
-
-    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
-    transition: transform .2s ease;
-}
-
-.quick-action-item:hover .quick-action-icon {
-    transform: translateY(-3px);
-}
-
-.deposit-icon {
-    background: #087443;
-}
-
-.withdrawal-icon {
-    background: #102b46;
-}
-
-.insurance-icon {
-    background: #a87920;
-}
-
-.loan-icon {
-    background: #3478d4;
-}
-
-.quick-action-name {
     color: #102b46;
     font-size: 12px;
-    font-weight: 750;
+    font-weight: 600;
+    cursor: pointer;
     text-align: center;
 }
 
-.quick-action-item:disabled {
-    opacity: .55;
+.nexus-quick-actions [data-wallet-action] i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #087443;
+    color: #ffffff;
+    font-size: 21px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nexus-quick-actions [data-wallet-action="withdraw"] i {
+    background: #102b46;
+}
+
+.nexus-quick-actions [data-wallet-action]:not(:disabled):hover i {
+    transform: translateY(-3px);
+}
+
+.nexus-quick-actions [data-wallet-action]:disabled {
+    opacity: 0.45;
     cursor: not-allowed;
 }
 
-.quick-action-item:focus-visible {
-    outline: 3px solid #80c9a4;
-    outline-offset: 4px;
-    border-radius: 10px;
+.nexus-quick-actions [data-wallet-action]:disabled i {
+    background: #89939c;
 }
 
+.nexus-quick-actions [data-wallet-action] span {
+    display: block;
+    line-height: 1.3;
+}
+
+/* Mobile layout */
 @media (max-width: 480px) {
     .nexus-quick-actions {
-        gap: 5px;
+        gap: 6px;
+        padding: 14px 5px;
     }
 
-    .quick-action-icon {
+    .nexus-quick-actions [data-wallet-action] {
+        font-size: 11px;
+    }
+
+    .nexus-quick-actions [data-wallet-action] i {
         width: 48px;
         height: 48px;
-        font-size: 18px;
+        font-size: 19px;
     }
+}
 
-    .quick-action-name {
-        font-size: 11px;
+/* Smaller screens */
+@media (max-width: 350px) {
+    .nexus-quick-actions [data-wallet-action] i {
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
     }
 }
