@@ -7113,6 +7113,7 @@ hr {
 
 
 
+
 /* =========================================
    NEXUS WEALTH PARTNERS
    MEMBER QUICK ACTIONS
@@ -7146,7 +7147,7 @@ hr {
     align-items: center;
     justify-content: center;
 
-    gap: 9px;
+    gap: 12px;
     min-width: 0;
     width: 100%;
 
@@ -7229,12 +7230,12 @@ hr {
 /* Action labels */
 .nexus-quick-actions [data-wallet-action] span {
     display: block;
-    line-height: 1.3;
+    line-height: 1.4;
     overflow-wrap: break-word;
 }
 
 /* =========================================
-   TABLET AND MOBILE
+   TABLET
 ========================================= */
 
 @media (max-width: 768px) {
@@ -7244,17 +7245,20 @@ hr {
     }
 }
 
-/* Mobile layout */
+/* =========================================
+   MOBILE
+========================================= */
+
 @media (max-width: 480px) {
     .nexus-quick-actions {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 6px;
-        padding: 14px 5px;
+        padding: 16px 5px;
         border-radius: 14px;
     }
 
     .nexus-quick-actions [data-wallet-action] {
-        gap: 7px;
+        gap: 15px;
         padding: 5px 1px;
         font-size: 11px;
     }
@@ -7267,16 +7271,25 @@ hr {
         border-radius: 50%;
         font-size: 19px;
     }
+
+    .nexus-quick-actions [data-wallet-action] span {
+        margin-top: 0;
+        line-height: 1.4;
+    }
 }
 
-/* Very small mobile screens */
+/* =========================================
+   VERY SMALL MOBILE SCREENS
+========================================= */
+
 @media (max-width: 350px) {
     .nexus-quick-actions {
         gap: 3px;
-        padding: 12px 3px;
+        padding: 14px 3px;
     }
 
     .nexus-quick-actions [data-wallet-action] {
+        gap: 13px;
         font-size: 10px;
     }
 
@@ -7289,4 +7302,3 @@ hr {
         font-size: 17px;
     }
 }
-
