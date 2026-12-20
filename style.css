@@ -7111,111 +7111,102 @@ hr {
 }
 
 
-/* =====================================
+
+/* =========================================
    NEXUS QUICK ACTIONS
-===================================== */
+========================================== */
 
-.quick-actions-section {
-    width: 100%;
-    margin: 25px 0;
-}
-
-.quick-actions-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 22px;
-}
-
-.quick-actions-heading h3 {
-    margin: 0;
-    padding-left: 12px;
-    border-left: 6px solid #f5c324;
-    color: #ffffff;
-    font-size: 22px;
-}
-
-.quick-actions-heading > span {
-    color: #cbd5e1;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.quick-actions-grid {
+.nexus-quick-actions {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    gap: 12px;
+    width: 100%;
+    margin: 15px 0 25px;
+    padding: 10px 0;
 }
 
-.quick-action-button {
+.quick-action-item {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 10px;
+    gap: 9px;
+
+    min-width: 0;
+    padding: 8px 3px;
+
     border: none;
     background: transparent;
-    color: #ffffff;
-    font: inherit;
-    font-weight: 700;
     cursor: pointer;
+    font-family: inherit;
 }
 
 .quick-action-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 105px;
-    height: 105px;
+
+    width: 55px;
+    height: 55px;
     border-radius: 50%;
-    font-size: 43px;
+
+    color: #ffffff;
+    font-size: 21px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
     transition: transform .2s ease;
 }
 
-.quick-action-button:hover:not(:disabled) .quick-action-icon {
-    transform: translateY(-5px);
+.quick-action-item:hover .quick-action-icon {
+    transform: translateY(-3px);
 }
 
-.quick-action-deposit .quick-action-icon {
-    background: #f5c324;
-    color: #063b32;
+.deposit-icon {
+    background: #087443;
 }
 
-.quick-action-withdraw .quick-action-icon {
-    background: #1265b5;
-    color: #ffffff;
+.withdrawal-icon {
+    background: #102b46;
 }
 
-.quick-action-insurance .quick-action-icon {
-    background: #c7f5e9;
-    color: #087443;
+.insurance-icon {
+    background: #a87920;
 }
 
-.quick-action-loan .quick-action-icon {
-    background: #e5c5fa;
-    color: #56238b;
+.loan-icon {
+    background: #3478d4;
 }
 
-.quick-action-button:disabled {
-    opacity: .75;
+.quick-action-name {
+    color: #102b46;
+    font-size: 12px;
+    font-weight: 750;
+    text-align: center;
+}
+
+.quick-action-item:disabled {
+    opacity: .55;
     cursor: not-allowed;
 }
 
-@media (max-width: 600px) {
-    .quick-actions-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
+.quick-action-item:focus-visible {
+    outline: 3px solid #80c9a4;
+    outline-offset: 4px;
+    border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+    .nexus-quick-actions {
+        gap: 5px;
     }
 
     .quick-action-icon {
-        width: 78px;
-        height: 78px;
-        font-size: 32px;
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
     }
 
-    .quick-actions-heading h3 {
-        font-size: 18px;
+    .quick-action-name {
+        font-size: 11px;
     }
 }
