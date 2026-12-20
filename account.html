@@ -947,57 +947,68 @@
             </div>
 
             
-<!-- QUICK ACTIONS -->
-<section class="quick-actions-section home-dashboard-content">
 
-    <div class="quick-actions-heading">
-        <h3>Quick Actions</h3>
-        <span>MEMBER SERVICES</span>
-    </div>
+<!-- =========================================
+     NEXUS QUICK ACTIONS
+========================================== -->
 
-    <div class="quick-actions-grid">
+<div class="nexus-quick-actions home-dashboard-content">
 
-        <button
-            type="button"
-            class="quick-action-button quick-action-deposit"
-            data-wallet-action="deposit"
-        >
-            <span class="quick-action-icon">👛</span>
-            <span>Deposit</span>
-        </button>
+    <button type="button"
+        class="quick-action-item"
+        data-wallet-action="deposit">
 
-        <button
-            type="button"
-            class="quick-action-button quick-action-withdraw"
-            data-wallet-action="withdraw"
-        >
-            <span class="quick-action-icon">↗</span>
-            <span>Withdrawal</span>
-        </button>
+        <span class="quick-action-icon deposit-icon">
+            <i class="fas fa-wallet"></i>
+        </span>
 
-        <button
-            type="button"
-            class="quick-action-button quick-action-insurance"
-            disabled
-            title="Coming soon"
-        >
-            <span class="quick-action-icon">🛡️</span>
-            <span>Insurance</span>
-        </button>
+        <span class="quick-action-name">Deposit</span>
 
-        <button
-            type="button"
-            class="quick-action-button quick-action-loan"
-            disabled
-            title="Coming soon"
-        >
-            <span class="quick-action-icon">🪙</span>
-            <span>Loan</span>
-        </button>
+    </button>
 
-    </div>
 
-</section>
+    <button type="button"
+        class="quick-action-item"
+        data-wallet-action="withdraw">
+
+        <span class="quick-action-icon withdrawal-icon">
+            <i class="fas fa-arrow-up"></i>
+        </span>
+
+        <span class="quick-action-name">Withdrawal</span>
+
+    </button>
+
+
+    <button type="button"
+        class="quick-action-item"
+        data-wallet-action="insurance"
+        disabled>
+
+        <span class="quick-action-icon insurance-icon">
+            <i class="fas fa-shield-alt"></i>
+        </span>
+
+        <span class="quick-action-name">Insurance</span>
+
+    </button>
+
+
+    <button type="button"
+        class="quick-action-item"
+        data-wallet-action="loan"
+        disabled>
+
+        <span class="quick-action-icon loan-icon">
+            <i class="fas fa-hand-holding-usd"></i>
+        </span>
+
+        <span class="quick-action-name">Loan</span>
+
+    </button>
+
+</div>
+
 
 
             <!-- CUSTOMER SUPPORT BUTTON -->
