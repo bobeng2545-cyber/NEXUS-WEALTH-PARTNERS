@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,12 +15,20 @@
 
     <link rel="stylesheet" href="style.css">
 
+    <!-- Font Awesome icons used by Quick Actions -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
     <style>
         [hidden] {
             display: none !important;
         }
 
-        /* DASHBOARD SUMMARY */
+        /* =================================================
+           DASHBOARD SUMMARY
+        ================================================= */
 
         .dashboard-summary-cards {
             display: grid;
@@ -41,42 +47,119 @@
             grid-column: 1 / -1;
         }
 
-        /* WALLET ACTIONS */
+        /* =================================================
+           NEXUS QUICK ACTIONS
+        ================================================= */
 
-        .wallet-actions {
+        .nexus-quick-actions {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
             width: 100%;
-            margin: 18px 0;
+            margin: 20px 0 26px;
+            box-sizing: border-box;
         }
 
-        .wallet-actions button {
+        .nexus-quick-actions .quick-action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
             width: 100%;
             min-width: 0;
-            padding: 14px 12px;
-            border: 1px solid #087443;
-            border-radius: 9px;
+            min-height: 112px;
+
+            padding: 15px 8px;
+
             background: #ffffff;
-            color: #087443;
+            color: #102b46;
+
+            border: 1px solid #e4ebe7;
+            border-radius: 13px;
+
             font: inherit;
-            font-weight: 700;
             cursor: pointer;
-            transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+
+            box-shadow: 0 3px 12px rgba(16, 43, 70, .05);
+
+            transition:
+                transform .2s ease,
+                border-color .2s ease,
+                box-shadow .2s ease,
+                background .2s ease;
         }
 
-        .wallet-actions button:hover {
-            background: #f0f8f3;
-            color: #087443;
-            box-shadow: 0 3px 10px rgba(8,116,67,.10);
+        .nexus-quick-actions .quick-action-item:hover:not(:disabled) {
+            transform: translateY(-3px);
+            border-color: #087443;
+            background: #f8fcf9;
+            box-shadow: 0 7px 18px rgba(8, 116, 67, .10);
         }
 
-        .wallet-actions button:focus-visible {
+        .nexus-quick-actions .quick-action-item:focus-visible {
             outline: 3px solid #80c9a4;
             outline-offset: 3px;
         }
 
-        /* WALLET TABS */
+        .quick-action-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+
+            border-radius: 13px;
+            font-size: 20px;
+        }
+
+        .quick-action-icon i {
+            line-height: 1;
+        }
+
+        .deposit-icon {
+            color: #087443;
+            background: #e8f4ed;
+        }
+
+        .withdrawal-icon {
+            color: #245ca6;
+            background: #eaf1fc;
+        }
+
+        .insurance-icon {
+            color: #946200;
+            background: #fff5dc;
+        }
+
+        .loan-icon {
+            color: #7045a0;
+            background: #f2eafa;
+        }
+
+        .quick-action-name {
+            display: block;
+            max-width: 100%;
+            color: #102b46;
+            font-size: 13px;
+            font-weight: 750;
+            line-height: 1.3;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .nexus-quick-actions .quick-action-item:disabled {
+            opacity: .48;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* =================================================
+           WALLET ACTIONS
+        ================================================= */
 
         .wallet-actions-card {
             overflow: hidden;
@@ -103,17 +186,22 @@
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
-            transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+            transition:
+                background .2s ease,
+                color .2s ease,
+                border-color .2s ease,
+                box-shadow .2s ease;
         }
 
-        .wallet-action-tab.active {
-            background: #ffffff;
-            color: #087443;
-            border: 2px solid #087443;
-            box-shadow: 0 3px 10px rgba(8,116,67,.12);
+        .wallet-action-tab.active,
+        .wallet-action-tab[aria-selected="true"] {
+            background: #087443;
+            color: #ffffff;
+            border-color: #087443;
+            box-shadow: 0 3px 10px rgba(8, 116, 67, .12);
         }
 
-        .wallet-action-tab:hover {
+        .wallet-action-tab:hover:not(.active) {
             background: #f0f8f3;
             color: #087443;
         }
@@ -125,13 +213,16 @@
 
         .wallet-action-panel {
             width: 100%;
+            box-sizing: border-box;
         }
 
         .wallet-action-panel > h3 {
             margin-top: 0;
         }
 
-        /* PENSION SUMMARY */
+        /* =================================================
+           PENSION SUMMARY
+        ================================================= */
 
         .pension-summary-grid {
             display: grid;
@@ -288,15 +379,13 @@
                 border: none !important;
                 border-radius: 0 !important;
 
-                box-shadow: 5px 0 24px rgba(0,0,0,.10) !important;
+                box-shadow: 5px 0 24px rgba(0, 0, 0, .10) !important;
             }
 
             #memberDashboard .member-navigation::before {
                 content: none !important;
                 display: none !important;
             }
-
-            /* DESKTOP SIDEBAR BRAND */
 
             #memberDashboard .member-sidebar-brand {
                 display: flex !important;
@@ -313,7 +402,7 @@
                 padding: 8px 4px 22px !important;
                 margin-bottom: 25px !important;
 
-                border-bottom: 1px solid rgba(255,255,255,.15) !important;
+                border-bottom: 1px solid rgba(255, 255, 255, .15) !important;
                 box-sizing: border-box !important;
             }
 
@@ -368,8 +457,6 @@
                 line-height: 1.3 !important;
             }
 
-            /* MENU LABEL */
-
             #memberDashboard .member-sidebar-label {
                 display: block !important;
                 padding: 0 11px !important;
@@ -380,8 +467,6 @@
                 letter-spacing: 1.5px !important;
                 text-transform: uppercase !important;
             }
-
-            /* MENU LINKS */
 
             #memberDashboard .member-navigation a {
                 display: flex !important;
@@ -441,13 +526,11 @@
                 background: #087443 !important;
             }
 
-            /* SIDEBAR LOGOUT */
-
             #memberDashboard .member-sidebar-footer {
                 display: block !important;
                 margin-top: auto !important;
                 padding-top: 18px !important;
-                border-top: 1px solid rgba(255,255,255,.15) !important;
+                border-top: 1px solid rgba(255, 255, 255, .15) !important;
             }
 
             #memberDashboard .member-sidebar-footer .member-logout-button {
@@ -461,9 +544,9 @@
                 padding: 11px 13px !important;
 
                 color: #ffffff !important;
-                background: rgba(255,255,255,.08) !important;
+                background: rgba(255, 255, 255, .08) !important;
 
-                border: 1px solid rgba(255,255,255,.12) !important;
+                border: 1px solid rgba(255, 255, 255, .12) !important;
                 border-radius: 9px !important;
 
                 font-size: 13px !important;
@@ -504,7 +587,9 @@
             }
         }
 
-        /* PHONE AND SMALL TABLET NAVIGATION */
+        /* =================================================
+           PHONE AND SMALL TABLET NAVIGATION
+        ================================================= */
 
         @media screen and (max-width: 1023px) {
 
@@ -519,7 +604,9 @@
             }
         }
 
-        /* SMALL PHONE LAYOUT */
+        /* =================================================
+           SMALL PHONE LAYOUT
+        ================================================= */
 
         @media (max-width: 480px) {
 
@@ -539,13 +626,29 @@
                 padding: 14px 10px;
             }
 
-            .wallet-actions {
-                gap: 8px;
+            .nexus-quick-actions {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 7px;
+                margin: 16px 0 22px;
             }
 
-            .wallet-actions button {
-                padding: 12px 8px;
-                font-size: 13px;
+            .nexus-quick-actions .quick-action-item {
+                min-height: 92px;
+                padding: 10px 4px;
+                gap: 7px;
+                border-radius: 10px;
+            }
+
+            .quick-action-icon {
+                width: 38px;
+                height: 38px;
+                flex-basis: 38px;
+                border-radius: 10px;
+                font-size: 16px;
+            }
+
+            .quick-action-name {
+                font-size: 10px;
             }
 
             .wallet-action-tabs {
@@ -572,12 +675,24 @@
                 align-items: flex-start;
             }
         }
+
+        @media (max-width: 350px) {
+            .quick-action-name {
+                font-size: 9px;
+            }
+
+            .nexus-quick-actions {
+                gap: 5px;
+            }
+        }
     </style>
 </head>
 
 <body class="account-page">
 
-    <!-- ACCOUNT HEADER -->
+    <!-- =================================================
+         ACCOUNT HEADER
+    ================================================== -->
 
     <header id="websiteHeader" class="public-header">
 
@@ -606,7 +721,9 @@
 
     </header>
 
-    <!-- ACCOUNT CONTENT -->
+    <!-- =================================================
+         ACCOUNT CONTENT
+    ================================================== -->
 
     <main id="accountMain">
 
@@ -804,7 +921,9 @@
             </form>
         </section>
 
-        <!-- MEMBER DASHBOARD -->
+        <!-- =================================================
+             MEMBER DASHBOARD
+        ================================================== -->
 
         <section id="memberDashboard" class="member-dashboard">
 
@@ -946,70 +1065,67 @@
 
             </div>
 
-            
+            <!-- =================================================
+                 NEXUS QUICK ACTIONS
+            ================================================== -->
 
-<!-- =========================================
-     NEXUS QUICK ACTIONS
-========================================== -->
+            <div class="nexus-quick-actions home-dashboard-content">
 
-<div class="nexus-quick-actions home-dashboard-content">
+                <button
+                    type="button"
+                    class="quick-action-item"
+                    data-wallet-action="deposit"
+                    aria-label="Open deposit"
+                >
+                    <span class="quick-action-icon deposit-icon">
+                        <i class="fas fa-wallet" aria-hidden="true"></i>
+                    </span>
 
-    <button type="button"
-        class="quick-action-item"
-        data-wallet-action="deposit">
+                    <span class="quick-action-name">Deposit</span>
+                </button>
 
-        <span class="quick-action-icon deposit-icon">
-            <i class="fas fa-wallet"></i>
-        </span>
+                <button
+                    type="button"
+                    class="quick-action-item"
+                    data-wallet-action="withdraw"
+                    aria-label="Open withdrawal"
+                >
+                    <span class="quick-action-icon withdrawal-icon">
+                        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                    </span>
 
-        <span class="quick-action-name">Deposit</span>
+                    <span class="quick-action-name">Withdrawal</span>
+                </button>
 
-    </button>
+                <button
+                    type="button"
+                    class="quick-action-item"
+                    data-wallet-action="insurance"
+                    aria-label="Insurance currently unavailable"
+                    disabled
+                >
+                    <span class="quick-action-icon insurance-icon">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                    </span>
 
+                    <span class="quick-action-name">Insurance</span>
+                </button>
 
-    <button type="button"
-        class="quick-action-item"
-        data-wallet-action="withdraw">
+                <button
+                    type="button"
+                    class="quick-action-item"
+                    data-wallet-action="loan"
+                    aria-label="Loan currently unavailable"
+                    disabled
+                >
+                    <span class="quick-action-icon loan-icon">
+                        <i class="fas fa-hand-holding-usd" aria-hidden="true"></i>
+                    </span>
 
-        <span class="quick-action-icon withdrawal-icon">
-            <i class="fas fa-arrow-up"></i>
-        </span>
+                    <span class="quick-action-name">Loan</span>
+                </button>
 
-        <span class="quick-action-name">Withdrawal</span>
-
-    </button>
-
-
-    <button type="button"
-        class="quick-action-item"
-        data-wallet-action="insurance"
-        disabled>
-
-        <span class="quick-action-icon insurance-icon">
-            <i class="fas fa-shield-alt"></i>
-        </span>
-
-        <span class="quick-action-name">Insurance</span>
-
-    </button>
-
-
-    <button type="button"
-        class="quick-action-item"
-        data-wallet-action="loan"
-        disabled>
-
-        <span class="quick-action-icon loan-icon">
-            <i class="fas fa-hand-holding-usd"></i>
-        </span>
-
-        <span class="quick-action-name">Loan</span>
-
-    </button>
-
-</div>
-
-
+            </div>
 
             <!-- CUSTOMER SUPPORT BUTTON -->
 
@@ -1127,7 +1243,9 @@
 
             </nav>
 
-            <!-- WALLET ACTIONS CARD -->
+            <!-- =================================================
+                 WALLET ACTIONS CARD
+            ================================================== -->
 
             <section
                 id="walletActionsCard"
@@ -1175,178 +1293,178 @@
 
                 <!-- DEPOSIT PANEL -->
 
-                
-<!-- DEPOSIT MONEY -->
-<section
-    id="depositFunds"
-    class="dashboard-panel home-dashboard-content"
->
-    <h3>Deposit Money</h3>
-
-    <p>
-        Choose whether you want to deposit into your Savings
-        wallet or your Pension account.
-    </p>
-
-    <div class="available-balance-card">
-        <span>Current Savings Wallet Balance</span>
-        <h2 id="depositCurrentBalance">GH₵0.00</h2>
-    </div>
-
-    <form id="depositForm">
-
-        <label for="depositDestination">
-            Deposit Destination
-        </label>
-
-        <select
-            id="depositDestination"
-            name="destination"
-            required
-        >
-            <option value="">Select where you want to deposit</option>
-            <option value="savings">Savings Account</option>
-            <option value="pension">Pension Account</option>
-        </select>
-
-        <p
-            id="depositDestinationNotice"
-            aria-live="polite"
-        >
-            Select a destination to continue.
-        </p>
-
-        <label for="depositAmount">
-            Amount (GH₵)
-        </label>
-
-        <input
-            type="number"
-            id="depositAmount"
-            name="amount"
-            min="1"
-            max="100000"
-            step="0.01"
-            placeholder="Enter amount"
-            required
-        >
-
-        <!-- SAVINGS PAYMENT DETAILS -->
-
-        <div id="depositPaymentDetails" hidden>
-
-            <label for="depositMethod">
-                Savings Deposit Method
-            </label>
-
-            <select id="depositMethod" name="method">
-                <option value="">Select Deposit Method</option>
-                <option value="mtn_momo">MTN Mobile Money</option>
-                <option value="telecel_cash">Telecel Cash</option>
-                <option value="at_money">AT Money</option>
-            </select>
-
-            <label for="depositPhone">
-                Mobile Money Number
-            </label>
-
-            <input
-                type="tel"
-                id="depositPhone"
-                name="phone"
-                placeholder="Enter mobile money number"
-                autocomplete="tel"
-            >
-
-        </div>
-
-        <!-- PENSION PAYMENT DETAILS -->
-
-        <div id="depositPensionDetails" hidden>
-
-            <div
-                class="nexus-pension-notice nexus-pension-notice--simulation"
-                role="note"
-            >
-                <div
-                    class="nexus-pension-notice__icon"
-                    aria-hidden="true"
+                <section
+                    id="depositFunds"
+                    class="wallet-action-panel"
+                    role="tabpanel"
+                    aria-labelledby="depositTabButton"
                 >
-                    &#9432;
-                </div>
 
-                <div class="nexus-pension-notice__content">
+                    <h3>Deposit Money</h3>
 
-                    <h4 class="nexus-pension-notice__title">
-                        Pension Test Payment
-                    </h4>
-
-                    <p class="nexus-pension-notice__text">
-                        Pension contributions currently use
-                        Paystack Test Mode for controlled testing.
+                    <p>
+                        Choose whether you want to deposit into your Savings
+                        wallet or your Pension account.
                     </p>
 
-                    <p class="nexus-pension-notice__text">
-                        Your Pension balance is credited only after
-                        the server verifies a successful payment.
-                        The full verified contribution is posted
-                        to your main Pension balance.
+                    <div class="available-balance-card">
+                        <span>Current Savings Wallet Balance</span>
+                        <h2 id="depositCurrentBalance">GH₵0.00</h2>
+                    </div>
+
+                    <form id="depositForm">
+
+                        <label for="depositDestination">
+                            Deposit Destination
+                        </label>
+
+                        <select
+                            id="depositDestination"
+                            name="destination"
+                            required
+                        >
+                            <option value="">Select where you want to deposit</option>
+                            <option value="savings">Savings Account</option>
+                            <option value="pension">Pension Account</option>
+                        </select>
+
+                        <p
+                            id="depositDestinationNotice"
+                            aria-live="polite"
+                        >
+                            Select a destination to continue.
+                        </p>
+
+                        <label for="depositAmount">
+                            Amount (GH₵)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="depositAmount"
+                            name="amount"
+                            min="1"
+                            max="100000"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            required
+                        >
+
+                        <!-- SAVINGS PAYMENT DETAILS -->
+
+                        <div id="depositPaymentDetails" hidden>
+
+                            <label for="depositMethod">
+                                Savings Deposit Method
+                            </label>
+
+                            <select id="depositMethod" name="method">
+                                <option value="">Select Deposit Method</option>
+                                <option value="mtn_momo">MTN Mobile Money</option>
+                                <option value="telecel_cash">Telecel Cash</option>
+                                <option value="at_money">AT Money</option>
+                            </select>
+
+                            <label for="depositPhone">
+                                Mobile Money Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="depositPhone"
+                                name="phone"
+                                placeholder="Enter mobile money number"
+                                autocomplete="tel"
+                            >
+
+                        </div>
+
+                        <!-- PENSION PAYMENT DETAILS -->
+
+                        <div id="depositPensionDetails" hidden>
+
+                            <div
+                                class="nexus-pension-notice nexus-pension-notice--simulation"
+                                role="note"
+                            >
+                                <div
+                                    class="nexus-pension-notice__icon"
+                                    aria-hidden="true"
+                                >
+                                    &#9432;
+                                </div>
+
+                                <div class="nexus-pension-notice__content">
+
+                                    <h4 class="nexus-pension-notice__title">
+                                        Pension Test Payment
+                                    </h4>
+
+                                    <p class="nexus-pension-notice__text">
+                                        Pension contributions currently use
+                                        Paystack Test Mode for controlled testing.
+                                    </p>
+
+                                    <p class="nexus-pension-notice__text">
+                                        Your Pension balance is credited only after
+                                        the server verifies a successful payment.
+                                        The full verified contribution is posted
+                                        to your main Pension balance.
+                                    </p>
+
+                                    <p class="nexus-pension-notice__text">
+                                        Real-money Pension operations remain disabled.
+                                    </p>
+
+                                </div>
+                            </div>
+
+                            <label for="pensionDepositMethod">
+                                Pension Mobile Money Network
+                            </label>
+
+                            <select
+                                id="pensionDepositMethod"
+                                name="pensionMethod"
+                            >
+                                <option value="">Select Mobile Money Network</option>
+                                <option value="mtn_momo">MTN Mobile Money</option>
+                                <option value="telecel_cash">Telecel Cash</option>
+                                <option value="at_money">AT Money</option>
+                            </select>
+
+                            <label for="pensionDepositPhone">
+                                Pension Mobile Money Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="pensionDepositPhone"
+                                name="pensionPhone"
+                                placeholder="Enter 10-digit mobile money number"
+                                autocomplete="tel"
+                                inputmode="numeric"
+                                maxlength="10"
+                            >
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="depositSubmitButton"
+                        >
+                            Continue
+                        </button>
+
+                    </form>
+
+                    <p>
+                        Savings and Pension payments are processed separately.
+                        Pension contributions require successful server-side
+                        payment verification before the account is credited.
                     </p>
 
-                    <p class="nexus-pension-notice__text">
-                        Real-money Pension operations remain disabled.
-                    </p>
-
-                </div>
-            </div>
-
-            <label for="pensionDepositMethod">
-                Pension Mobile Money Network
-            </label>
-
-            <select
-                id="pensionDepositMethod"
-                name="pensionMethod"
-            >
-                <option value="">Select Mobile Money Network</option>
-                <option value="mtn_momo">MTN Mobile Money</option>
-                <option value="telecel_cash">Telecel Cash</option>
-                <option value="at_money">AT Money</option>
-            </select>
-
-            <label for="pensionDepositPhone">
-                Pension Mobile Money Number
-            </label>
-
-            <input
-                type="tel"
-                id="pensionDepositPhone"
-                name="pensionPhone"
-                placeholder="Enter 10-digit mobile money number"
-                autocomplete="tel"
-                inputmode="numeric"
-                maxlength="10"
-            >
-
-        </div>
-
-        <button
-            type="submit"
-            id="depositSubmitButton"
-        >
-            Continue
-        </button>
-
-    </form>
-
-    <p>
-        Savings and Pension payments are processed separately.
-        Pension contributions require successful server-side
-        payment verification before the account is credited.
-    </p>
-
-</section>
-
+                </section>
 
                 <!-- WITHDRAWAL PANEL -->
 
@@ -1451,7 +1569,9 @@
 
             </section>
 
-            <!-- SAVINGS OVERVIEW -->
+            <!-- =================================================
+                 SAVINGS OVERVIEW
+            ================================================== -->
 
             <div class="dashboard-content-grid home-dashboard-content">
 
@@ -1566,7 +1686,9 @@
 
             </section>
 
-            <!-- TRANSACTION HISTORY -->
+            <!-- =================================================
+                 TRANSACTION HISTORY
+            ================================================== -->
 
             <section id="memberTransactions" class="dashboard-panel">
 
@@ -1777,7 +1899,10 @@
 
             </section>
 
-            <!-- NEXUS PENSION ACCOUNT: SINGLE BALANCE MODEL -->
+            <!-- =================================================
+                 NEXUS PENSION ACCOUNT
+                 SINGLE BALANCE MODEL
+            ================================================== -->
 
             <section
                 id="memberPension"
@@ -2315,7 +2440,9 @@
 
             </section>
 
-            <!-- MEMBER PROFILE -->
+            <!-- =================================================
+                 MEMBER PROFILE
+            ================================================== -->
 
             <section id="memberProfile" class="dashboard-panel">
 
@@ -2364,7 +2491,9 @@
 
             </section>
 
-            <!-- CUSTOMER SUPPORT -->
+            <!-- =================================================
+                 CUSTOMER SUPPORT
+            ================================================== -->
 
             <section id="memberSupport" class="dashboard-panel">
 
@@ -2543,7 +2672,9 @@
 
     </main>
 
-    <!-- LOGIN SCREEN DEFAULT -->
+    <!-- =================================================
+         DEFAULT LOGIN SCREEN
+    ================================================== -->
 
     <script>
         if (!window.location.hash) {
@@ -2557,7 +2688,10 @@
         }
     </script>
 
-    <!-- SUPABASE LIBRARY -->
+    <!-- =================================================
+         SUPABASE LIBRARY
+         Load only once, before main.js.
+    ================================================== -->
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -2569,91 +2703,239 @@
 
     <script src="main.js"></script>
 
+    <!-- =================================================
+         WALLET QUICK ACTIONS CONTROLLER
+
+         Connects the top Deposit and Withdrawal buttons
+         to the existing wallet action tabs.
+
+         Insurance and Loan remain unavailable.
+    ================================================== -->
+
     <script>
-(function () {
-    "use strict";
+    (function () {
+        "use strict";
 
-    const destination = document.getElementById(
-        "depositDestination"
-    );
-
-    const pensionDetails = document.getElementById(
-        "depositPensionDetails"
-    );
-
-    const pensionMethod = document.getElementById(
-        "pensionDepositMethod"
-    );
-
-    const pensionPhone = document.getElementById(
-        "pensionDepositPhone"
-    );
-
-    if (
-        !destination ||
-        !pensionDetails ||
-        !pensionMethod ||
-        !pensionPhone
-    ) {
-        console.error(
-            "NEXUS: Pension payment form controls could not be found."
+        const quickActions = document.querySelector(
+            ".nexus-quick-actions"
         );
-        return;
-    }
 
-    function updatePensionValidation() {
+        const depositTab = document.getElementById(
+            "depositTabButton"
+        );
 
-        const pensionSelected =
-            destination.value === "pension";
+        const withdrawTab = document.getElementById(
+            "withdrawTabButton"
+        );
 
-        const pensionSectionVisible =
-            !pensionDetails.hidden;
+        const depositPanel = document.getElementById(
+            "depositFunds"
+        );
 
-        const pensionActive =
-            pensionSelected && pensionSectionVisible;
+        const withdrawPanel = document.getElementById(
+            "withdrawFunds"
+        );
 
-        pensionMethod.disabled = !pensionActive;
-        pensionPhone.disabled = !pensionActive;
+        const walletCard = document.getElementById(
+            "walletActionsCard"
+        );
 
-        pensionMethod.required = pensionActive;
-        pensionPhone.required = pensionActive;
-
-        if (!pensionActive) {
-            pensionMethod.setCustomValidity("");
-            pensionPhone.setCustomValidity("");
+        if (
+            !quickActions ||
+            !depositTab ||
+            !withdrawTab ||
+            !depositPanel ||
+            !withdrawPanel ||
+            !walletCard
+        ) {
+            console.error(
+                "NEXUS: Wallet Quick Actions could not be initialized."
+            );
+            return;
         }
-    }
 
-    destination.addEventListener(
-        "change",
-        updatePensionValidation
-    );
+        function activateWalletTab(action, shouldScroll) {
+            const showDeposit = action === "deposit";
 
-    /*
-       Watch for existing main.js code that shows
-       or hides the pension payment section.
-    */
+            depositPanel.hidden = !showDeposit;
+            withdrawPanel.hidden = showDeposit;
 
-    const observer = new MutationObserver(
-        updatePensionValidation
-    );
+            depositTab.classList.toggle(
+                "active",
+                showDeposit
+            );
 
-    observer.observe(
-        pensionDetails,
-        {
-            attributes: true,
-            attributeFilter: ["hidden", "style", "class"]
+            withdrawTab.classList.toggle(
+                "active",
+                !showDeposit
+            );
+
+            depositTab.setAttribute(
+                "aria-selected",
+                String(showDeposit)
+            );
+
+            withdrawTab.setAttribute(
+                "aria-selected",
+                String(!showDeposit)
+            );
+
+            if (shouldScroll) {
+                walletCard.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
         }
-    );
 
-    updatePensionValidation();
+        /*
+         * Handle clicks on the existing wallet tabs.
+         */
 
-    console.log(
-        "NEXUS: Pension payment validation controller initialized."
-    );
-})();
-</script>
+        depositTab.addEventListener("click", function () {
+            activateWalletTab("deposit", false);
+        });
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        withdrawTab.addEventListener("click", function () {
+            activateWalletTab("withdraw", false);
+        });
+
+        /*
+         * Handle the four dashboard Quick Actions.
+         */
+
+        quickActions.addEventListener("click", function (event) {
+            const button = event.target.closest(
+                "[data-wallet-action]"
+            );
+
+            if (!button || button.disabled) {
+                return;
+            }
+
+            const action = button.dataset.walletAction;
+
+            if (action === "deposit") {
+                activateWalletTab("deposit", true);
+            }
+
+            if (action === "withdraw") {
+                activateWalletTab("withdraw", true);
+            }
+
+            /*
+             * Insurance and Loan intentionally have no action.
+             */
+        });
+
+        /*
+         * Deposit is the default wallet panel.
+         */
+
+        activateWalletTab("deposit", false);
+
+        console.log(
+            "NEXUS: Wallet Quick Actions initialized."
+        );
+    })();
+    </script>
+
+    <!-- =================================================
+         PENSION PAYMENT FIELD VALIDATION
+
+         Pension payment fields are required only when
+         Pension is selected and its payment section is visible.
+
+         This does not credit balances or process payments.
+    ================================================== -->
+
+    <script>
+    (function () {
+        "use strict";
+
+        const destination = document.getElementById(
+            "depositDestination"
+        );
+
+        const pensionDetails = document.getElementById(
+            "depositPensionDetails"
+        );
+
+        const pensionMethod = document.getElementById(
+            "pensionDepositMethod"
+        );
+
+        const pensionPhone = document.getElementById(
+            "pensionDepositPhone"
+        );
+
+        if (
+            !destination ||
+            !pensionDetails ||
+            !pensionMethod ||
+            !pensionPhone
+        ) {
+            console.error(
+                "NEXUS: Pension payment form controls could not be found."
+            );
+            return;
+        }
+
+        function updatePensionValidation() {
+            const pensionSelected =
+                destination.value === "pension";
+
+            const pensionSectionVisible =
+                !pensionDetails.hidden;
+
+            const pensionActive =
+                pensionSelected && pensionSectionVisible;
+
+            pensionMethod.disabled = !pensionActive;
+            pensionPhone.disabled = !pensionActive;
+
+            pensionMethod.required = pensionActive;
+            pensionPhone.required = pensionActive;
+
+            if (!pensionActive) {
+                pensionMethod.setCustomValidity("");
+                pensionPhone.setCustomValidity("");
+            }
+        }
+
+        destination.addEventListener(
+            "change",
+            updatePensionValidation
+        );
+
+        /*
+         * Observe changes made by main.js when it shows
+         * or hides the Pension payment details.
+         */
+
+        const observer = new MutationObserver(
+            updatePensionValidation
+        );
+
+        observer.observe(
+            pensionDetails,
+            {
+                attributes: true,
+                attributeFilter: [
+                    "hidden",
+                    "style",
+                    "class"
+                ]
+            }
+        );
+
+        updatePensionValidation();
+
+        console.log(
+            "NEXUS: Pension payment validation initialized."
+        );
+    })();
+    </script>
+
 </body>
 </html>
