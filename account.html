@@ -685,6 +685,146 @@
                 gap: 5px;
             }
         }
+
+        
+/* =========================================
+   NEXUS QUICK ACTIONS - FINAL MOBILE DESIGN
+========================================= */
+
+.nexus-quick-actions .quick-action-item {
+    gap: 15px;
+}
+
+.nexus-quick-actions .quick-action-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 50%;
+}
+
+.nexus-quick-actions .quick-action-name {
+    margin-top: 0;
+    line-height: 1.4;
+}
+
+/* =========================================
+   FOCUSED WALLET ACTION VIEW
+========================================= */
+
+/* Hide every other dashboard section */
+#memberDashboard.wallet-action-focus > :not(#walletActionsCard) {
+    display: none !important;
+}
+
+/* Display only the selected wallet action card */
+#memberDashboard.wallet-action-focus > #walletActionsCard {
+    display: block !important;
+    width: 100% !important;
+    max-width: 850px !important;
+    margin: 25px auto !important;
+    padding: 25px !important;
+    box-sizing: border-box !important;
+}
+
+/* Hide the wallet introduction and tabs */
+#memberDashboard.wallet-action-focus #walletActionsCard > h3,
+#memberDashboard.wallet-action-focus #walletActionsCard > p,
+#memberDashboard.wallet-action-focus .wallet-action-tabs {
+    display: none !important;
+}
+
+/* Selected form panel */
+#memberDashboard.wallet-action-focus .wallet-action-panel {
+    width: 100%;
+    display: block;
+}
+
+/* Back to Dashboard button */
+.wallet-action-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 43px;
+    padding: 10px 17px;
+    margin-bottom: 25px;
+
+    background: #102b46;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.wallet-action-back-button:hover {
+    background: #087443;
+}
+
+/* Focused action heading */
+#memberDashboard.wallet-action-focus .wallet-action-panel > h3 {
+    margin-top: 0;
+    color: #102b46;
+}
+
+/* Mobile focused view */
+@media (max-width: 768px) {
+
+    .nexus-quick-actions .quick-action-item {
+        gap: 15px;
+    }
+
+    .nexus-quick-actions .quick-action-icon {
+        width: 45px;
+        height: 45px;
+        flex-basis: 45px;
+        border-radius: 50%;
+    }
+
+    .nexus-quick-actions .quick-action-name {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    #memberDashboard.wallet-action-focus > #walletActionsCard {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 10px auto !important;
+        padding: 18px 14px !important;
+    }
+
+    .wallet-action-back-button {
+        margin-bottom: 22px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 350px) {
+
+    .nexus-quick-actions .quick-action-item {
+        gap: 13px;
+    }
+
+    .nexus-quick-actions .quick-action-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        border-radius: 50%;
+    }
+
+    .nexus-quick-actions .quick-action-name {
+        font-size: 10px;
+    }
+}
+
+
+        
     </style>
 </head>
 
