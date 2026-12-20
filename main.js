@@ -4036,90 +4036,264 @@ async function loadPendingWithdrawals(user) {
 }
 
 
+
 /* =========================================
-   MEMBER WALLET ACTION TABS
-   DEPOSIT / WITHDRAW SWITCHING
+   NEXUS WEALTH PARTNERS
+   FOCUSED WALLET ACTION CONTROLLER
+
+   DEPOSIT / WITHDRAWAL
 ========================================= */
 
-function initializeWalletActionTabs() {
+(function () {
+    "use strict";
 
-    const walletCard = getElement("walletActionsCard");
-
-    if (!walletCard) return;
-
-    const depositPanel = getElement("depositFunds");
-    const withdrawPanel = getElement("withdrawFunds");
-
-    if (!depositPanel || !withdrawPanel) return;
-
-    const depositControls = document.querySelectorAll(
-        '[data-wallet-action="deposit"]'
+    const dashboard = document.getElementById(
+        "memberDashboard"
     );
 
-    const withdrawControls = document.querySelectorAll(
-        '[data-wallet-action="withdraw"]'
+    const quickActions = document.querySelector(
+        ".nexus-quick-actions"
     );
 
-    function showWalletAction(action) {
+    const walletCard = document.getElementById(
+        "walletActionsCard"
+    );
+
+    const depositPanel = document.getElementById(
+        "depositFunds"
+    );
+
+    const withdrawPanel = document.getElementById(
+        "withdrawFunds"
+    );
+
+    const depositTab = document.getElementById(
+        "depositTabButton"
+    );
+
+    const withdrawTab = document.getElementById(
+        "withdrawTabButton"
+    );
+
+    if (
+        !dashboard ||
+        !quickActions ||
+        !walletCard ||
+        !depositPanel ||
+        !withdrawPanel ||
+        !depositTab ||
+        !withdrawTab
+    ) {
+        console.error(
+            "NEXUS: Wallet action controller could not initialize."
+        );
+        return;
+    }
+
+    /* =====================================
+       CREATE BACK TO DASHBOARD BUTTON
+    ===================================== */
+
+    let backButton = document.getElementById(
+        "walletActionBackButton"
+    );
+
+    if (!backButton) {
+
+        backButton = document.createElement("button");
+
+        backButton.type = "button";
+        backButton.id = "walletActionBackButton";
+        backButton.className = "wallet-action-back-button";
+
+        backButton.innerHTML =
+            '<span aria-hidden="true">&#8592;</span>' +
+            '<span>Back to Dashboard</span>';
+
+        walletCard.insertBefore(
+            backButton,
+            walletCard.firstChild
+        );
+    }
+
+    /* =====================================
+       SWITCH BETWEEN DEPOSIT AND WITHDRAWAL
+    ===================================== */
+
+    function activateWalletTab(action) {
 
         const showDeposit = action === "deposit";
 
         depositPanel.hidden = !showDeposit;
         withdrawPanel.hidden = showDeposit;
 
-        depositControls.forEach(control => {
+        depositTab.classList.toggle(
+            "active",
+            showDeposit
+        );
 
-            if (control.getAttribute("role") === "tab") {
-                control.classList.toggle("active", showDeposit);
-                control.setAttribute(
-                    "aria-selected",
-                    String(showDeposit)
-                );
-            }
+        withdrawTab.classList.toggle(
+            "active",
+            !showDeposit
+        );
 
-        });
+        depositTab.setAttribute(
+            "aria-selected",
+            String(showDeposit)
+        );
 
-        withdrawControls.forEach(control => {
-
-            if (control.getAttribute("role") === "tab") {
-                control.classList.toggle("active", !showDeposit);
-                control.setAttribute(
-                    "aria-selected",
-                    String(!showDeposit)
-                );
-            }
-
-        });
-
-        if (showDeposit) {
-            depositPanel.scrollIntoView({
-                behavior: "smooth",
-                block: "nearest"
-            });
-        } else {
-            withdrawPanel.scrollIntoView({
-                behavior: "smooth",
-                block: "nearest"
-            });
-        }
+        withdrawTab.setAttribute(
+            "aria-selected",
+            String(!showDeposit)
+        );
     }
 
-    depositControls.forEach(control => {
-        control.addEventListener("click", function() {
-            showWalletAction("deposit");
+    /* =====================================
+       OPEN SELECTED WALLET ACTION ONLY
+    ===================================== */
+
+    function openWalletAction(action) {
+
+        if (
+            action !== "deposit" &&
+            action !== "withdraw"
+        ) {
+            return;
+        }
+
+        activateWalletTab(action);
+
+        dashboard.classList.add(
+            "wallet-action-focus"
+        );
+
+        /*
+         * Close any open notification menu.
+         */
+
+        const notificationMenu = document.getElementById(
+            "notificationMenu"
+        );
+
+        const notificationButton = document.getElementById(
+            "notificationButton"
+        );
+
+        if (notificationMenu) {
+            notificationMenu.hidden = true;
+        }
+
+        if (notificationButton) {
+            notificationButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+        }
+
+        /*
+         * Start the selected action at the top.
+         */
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
         });
-    });
 
-    withdrawControls.forEach(control => {
-        control.addEventListener("click", function() {
-            showWalletAction("withdraw");
+        backButton.focus({
+            preventScroll: true
         });
-    });
+    }
 
-    showWalletAction("deposit");
-}
+    /* =====================================
+       RETURN TO NORMAL DASHBOARD
+    ===================================== */
 
-initializeWalletActionTabs();
+    function returnToDashboard() {
+
+        dashboard.classList.remove(
+            "wallet-action-focus"
+        );
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    /* =====================================
+       TOP QUICK ACTION BUTTONS
+    ===================================== */
+
+    quickActions.addEventListener(
+        "click",
+        function (event) {
+
+            const button = event.target.closest(
+                "[data-wallet-action]"
+            );
+
+            if (
+                !button ||
+                button.disabled
+            ) {
+                return;
+            }
+
+            const action = button.dataset.walletAction;
+
+            if (
+                action === "deposit" ||
+                action === "withdraw"
+            ) {
+                openWalletAction(action);
+            }
+
+        }
+    );
+
+    /* =====================================
+       WALLET TABS
+    ===================================== */
+
+    depositTab.addEventListener(
+        "click",
+        function () {
+            activateWalletTab("deposit");
+        }
+    );
+
+    withdrawTab.addEventListener(
+        "click",
+        function () {
+            activateWalletTab("withdraw");
+        }
+    );
+
+    /* =====================================
+       BACK BUTTON
+    ===================================== */
+
+    backButton.addEventListener(
+        "click",
+        returnToDashboard
+    );
+
+    /* =====================================
+       INITIAL STATE
+    ===================================== */
+
+    dashboard.classList.remove(
+        "wallet-action-focus"
+    );
+
+    activateWalletTab("deposit");
+
+    console.log(
+        "NEXUS: Focused Wallet Actions initialized successfully."
+    );
+
+})();
+
 
 
 
