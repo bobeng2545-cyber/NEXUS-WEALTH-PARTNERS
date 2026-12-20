@@ -1022,110 +1022,123 @@
                 </div>
             </div>
 
-            <!-- FINANCIAL SUMMARY -->
-
-            <div class="dashboard-cards dashboard-summary-cards home-dashboard-content">
-
-                <article class="dashboard-card balance-card">
-                    <span class="card-icon">👛</span>
-                    <p>My Wallet Balance</p>
-                    <h3 id="walletBalance">GHS 0.00</h3>
-                    <small>Your current wallet balance</small>
-                </article>
-
-                <article class="dashboard-card">
-                    <span class="card-icon">📥</span>
-                    <p>Total Deposits</p>
-                    <h3 id="walletTotalDeposits">GHS 0.00</h3>
-                    <small>Your confirmed deposits</small>
-                </article>
-
-                <article class="dashboard-card">
-                    <span class="card-icon">📤</span>
-                    <p>Total Withdrawals</p>
-                    <h3 id="walletTotalWithdrawals">GHS 0.00</h3>
-                    <small>Your completed withdrawals</small>
-                </article>
-
-                <article class="dashboard-card pending-wallet-card">
-                    <span class="card-icon">⏳</span>
-                    <p>Pending Withdrawal</p>
-                    <h3 id="walletPendingWithdrawals">GHS 0.00</h3>
-                    <small>
-                        Money reserved for pending and processing requests
-                    </small>
-                </article>
-
-                <article class="dashboard-card">
-                    <span class="card-icon">🏛️</span>
-                    <p>Total Pension Balance</p>
-                    <h3 id="memberPensionBalance">GH₵0.00</h3>
-                    <small>Your separate Pension account balance</small>
-                </article>
-
-            </div>
-
             <!-- =================================================
-                 NEXUS QUICK ACTIONS
-            ================================================== -->
+     FINANCIAL SUMMARY AND QUICK ACTIONS
+================================================== -->
 
-            <div class="nexus-quick-actions home-dashboard-content">
+<div class="dashboard-cards dashboard-summary-cards home-dashboard-content">
 
-                <button
-                    type="button"
-                    class="quick-action-item"
-                    data-wallet-action="deposit"
-                    aria-label="Open deposit"
-                >
-                    <span class="quick-action-icon deposit-icon">
-                        <i class="fas fa-wallet" aria-hidden="true"></i>
-                    </span>
+    <!-- MY WALLET BALANCE -->
 
-                    <span class="quick-action-name">Deposit</span>
-                </button>
+    <article class="dashboard-card balance-card">
+        <span class="card-icon">👛</span>
+        <p>My Wallet Balance</p>
+        <h3 id="walletBalance">GHS 0.00</h3>
+        <small>Your current wallet balance</small>
+    </article>
 
-                <button
-                    type="button"
-                    class="quick-action-item"
-                    data-wallet-action="withdraw"
-                    aria-label="Open withdrawal"
-                >
-                    <span class="quick-action-icon withdrawal-icon">
-                        <i class="fas fa-arrow-up" aria-hidden="true"></i>
-                    </span>
+    <!-- =================================================
+         NEXUS QUICK ACTIONS
+         Positioned directly below My Wallet Balance
+    ================================================== -->
 
-                    <span class="quick-action-name">Withdrawal</span>
-                </button>
+    <div class="nexus-quick-actions">
 
-                <button
-                    type="button"
-                    class="quick-action-item"
-                    data-wallet-action="insurance"
-                    aria-label="Insurance currently unavailable"
-                    disabled
-                >
-                    <span class="quick-action-icon insurance-icon">
-                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
-                    </span>
+        <button
+            type="button"
+            class="quick-action-item"
+            data-wallet-action="deposit"
+            aria-label="Open deposit"
+        >
+            <span class="quick-action-icon deposit-icon">
+                <i class="fas fa-wallet" aria-hidden="true"></i>
+            </span>
 
-                    <span class="quick-action-name">Insurance</span>
-                </button>
+            <span class="quick-action-name">Deposit</span>
+        </button>
 
-                <button
-                    type="button"
-                    class="quick-action-item"
-                    data-wallet-action="loan"
-                    aria-label="Loan currently unavailable"
-                    disabled
-                >
-                    <span class="quick-action-icon loan-icon">
-                        <i class="fas fa-hand-holding-usd" aria-hidden="true"></i>
-                    </span>
+        <button
+            type="button"
+            class="quick-action-item"
+            data-wallet-action="withdraw"
+            aria-label="Open withdrawal"
+        >
+            <span class="quick-action-icon withdrawal-icon">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </span>
 
-                    <span class="quick-action-name">Loan</span>
-                </button>
+            <span class="quick-action-name">Withdrawal</span>
+        </button>
 
-            </div>
+        <button
+            type="button"
+            class="quick-action-item"
+            data-wallet-action="insurance"
+            aria-label="Insurance currently unavailable"
+            disabled
+        >
+            <span class="quick-action-icon insurance-icon">
+                <i class="fas fa-shield-alt" aria-hidden="true"></i>
+            </span>
+
+            <span class="quick-action-name">Insurance</span>
+        </button>
+
+        <button
+            type="button"
+            class="quick-action-item"
+            data-wallet-action="loan"
+            aria-label="Loan currently unavailable"
+            disabled
+        >
+            <span class="quick-action-icon loan-icon">
+                <i class="fas fa-hand-holding-usd" aria-hidden="true"></i>
+            </span>
+
+            <span class="quick-action-name">Loan</span>
+        </button>
+
+    </div>
+
+    <!-- TOTAL DEPOSITS -->
+
+    <article class="dashboard-card">
+        <span class="card-icon">📥</span>
+        <p>Total Deposits</p>
+        <h3 id="walletTotalDeposits">GHS 0.00</h3>
+        <small>Your confirmed deposits</small>
+    </article>
+
+    <!-- TOTAL WITHDRAWALS -->
+
+    <article class="dashboard-card">
+        <span class="card-icon">📤</span>
+        <p>Total Withdrawals</p>
+        <h3 id="walletTotalWithdrawals">GHS 0.00</h3>
+        <small>Your completed withdrawals</small>
+    </article>
+
+    <!-- PENDING WITHDRAWALS -->
+
+    <article class="dashboard-card pending-wallet-card">
+        <span class="card-icon">⏳</span>
+        <p>Pending Withdrawal</p>
+        <h3 id="walletPendingWithdrawals">GHS 0.00</h3>
+        <small>
+            Money reserved for pending and processing requests
+        </small>
+    </article>
+
+    <!-- TOTAL PENSION BALANCE -->
+
+    <article class="dashboard-card">
+        <span class="card-icon">🏛️</span>
+        <p>Total Pension Balance</p>
+        <h3 id="memberPensionBalance">GH₵0.00</h3>
+        <small>Your separate Pension account balance</small>
+    </article>
+
+</div>
 
             <!-- CUSTOMER SUPPORT BUTTON -->
 
