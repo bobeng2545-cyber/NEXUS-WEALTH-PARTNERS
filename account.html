@@ -823,6 +823,268 @@
     }
 }
 
+    
+/* =================================================
+   NEXUS PROFESSIONAL PROFILE SETTINGS
+================================================= */
+
+#memberProfile {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nwp-profile-header {
+    margin-bottom: 25px;
+}
+
+.nwp-profile-header h3 {
+    margin: 0 0 8px;
+    color: #102b46;
+    font-size: 23px;
+}
+
+.nwp-profile-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.nwp-profile-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.nwp-profile-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+    min-height: 100px;
+    padding: 19px;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid #e4ebe7;
+    border-radius: 13px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(16, 43, 70, .04);
+    transition: .2s ease;
+}
+
+.nwp-profile-option:hover {
+    border-color: #087443;
+    background: #f8fcf9;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(8, 116, 67, .08);
+}
+
+.nwp-profile-option:focus-visible {
+    outline: 3px solid #80c9a4;
+    outline-offset: 3px;
+}
+
+.nwp-profile-option-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 49px;
+    width: 49px;
+    height: 49px;
+    border-radius: 12px;
+    background: #e8f4ed;
+    color: #087443;
+    font-size: 20px;
+}
+
+.nwp-profile-option-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.nwp-profile-option-content strong {
+    display: block;
+    color: #102b46;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.nwp-profile-option-content small {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.nwp-profile-option-arrow {
+    color: #81909e;
+    font-size: 17px;
+}
+
+.nwp-profile-subpage {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nwp-profile-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 15px;
+    margin-bottom: 23px;
+    color: #ffffff;
+    background: #102b46;
+    border: 0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.nwp-profile-back:hover {
+    background: #087443;
+}
+
+.nwp-profile-subpage-heading {
+    margin-bottom: 22px;
+}
+
+.nwp-profile-subpage-heading h3 {
+    margin: 0 0 7px;
+    color: #102b46;
+    font-size: 21px;
+}
+
+.nwp-profile-subpage-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.nwp-profile-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.nwp-profile-information > div {
+    min-width: 0;
+    padding: 17px;
+    background: #f8faf9;
+    border: 1px solid #e5ece8;
+    border-radius: 10px;
+}
+
+.nwp-profile-information span {
+    display: block;
+    margin-bottom: 8px;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.nwp-profile-information strong {
+    display: block;
+    color: #102b46;
+    font-size: 14px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.nwp-profile-information .nwp-profile-full-width {
+    grid-column: 1 / -1;
+}
+
+.nwp-profile-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    margin-top: 18px;
+    background: #f1f7f3;
+    border: 1px solid #dcebe1;
+    border-radius: 10px;
+}
+
+.nwp-profile-notice-icon {
+    color: #087443;
+    font-size: 19px;
+}
+
+.nwp-profile-notice p {
+    margin: 0;
+    color: #435466;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.nwp-profile-legal-card,
+.nwp-profile-security-card,
+.nwp-profile-fingerprint-card {
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #ffffff;
+    border: 1px solid #e4ebe7;
+    border-radius: 12px;
+}
+
+.nwp-profile-legal-card h4,
+.nwp-profile-security-card h4,
+.nwp-profile-fingerprint-card h4 {
+    margin: 0 0 9px;
+    color: #102b46;
+    font-size: 15px;
+}
+
+.nwp-profile-legal-card p,
+.nwp-profile-security-card p,
+.nwp-profile-fingerprint-card p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.nwp-profile-status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 10px;
+    color: #946200;
+    background: #fff5dc;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+@media (max-width: 600px) {
+    .nwp-profile-menu {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .nwp-profile-option {
+        min-height: 88px;
+        padding: 15px;
+    }
+
+    .nwp-profile-information {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .nwp-profile-information .nwp-profile-full-width {
+        grid-column: auto;
+    }
+
+    .nwp-profile-header h3 {
+        font-size: 20px;
+    }
+}
 
         
     </style>
@@ -1237,6 +1499,21 @@
 
             <span class="quick-action-name">Loan</span>
         </button>
+
+        <button
+            type="button"
+            class="quick-action-item"
+            data-wallet-action="pay bills"
+            aria-label="Pay Bills currently unavailable"
+            disabled
+        >
+            <span class="quick-action-icon loan-icon">
+                <i class="fas fa-hand-holding-usd" aria-hidden="true"></i>
+            </span>
+
+            <span class="quick-action-name">Pay Bills</span>
+        </button>
+
 
     </div>
 
@@ -2597,52 +2874,376 @@
                  MEMBER PROFILE
             ================================================== -->
 
-            <section id="memberProfile" class="dashboard-panel">
+            
+<!-- =================================================
+     PROFESSIONAL MEMBER PROFILE SETTINGS
+================================================= -->
 
-                <div class="mobile-page-heading">
+<section id="memberProfile" class="dashboard-panel">
 
-                    <button
-                        type="button"
-                        class="mobile-back-button"
-                        onclick="showMobileDashboardScreen('home')"
-                        aria-label="Back to dashboard"
-                    >
-                        &#8592;
-                    </button>
+    <div class="mobile-page-heading">
+        <button
+            type="button"
+            class="mobile-back-button"
+            onclick="showMobileDashboardScreen('home')"
+            aria-label="Back to dashboard"
+        >
+            &#8592;
+        </button>
 
-                    <h2>My Profile</h2>
+        <h2>My Profile</h2>
+    </div>
 
-                </div>
+    <!-- PROFILE MAIN MENU -->
 
-                <h3 class="desktop-page-heading">My Profile</h3>
+    <div id="nwpProfileMenu">
 
-                <p>View your personal account information.</p>
+        <div class="nwp-profile-header">
+            <h3 class="desktop-page-heading">Profile & Settings</h3>
+            <p>
+                Manage your personal information, security,
+                biometric preferences and legal information.
+            </p>
+        </div>
 
-                <div class="profile-information">
+        <div class="nwp-profile-menu">
 
-                    <div>
-                        <span>Full Name</span>
-                        <strong id="profileName"></strong>
-                    </div>
+            <button
+                type="button"
+                class="nwp-profile-option"
+                data-profile-view="personal"
+            >
+                <span class="nwp-profile-option-icon">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                </span>
 
-                    <div>
-                        <span>Email Address</span>
-                        <strong id="profileEmail"></strong>
-                    </div>
+                <span class="nwp-profile-option-content">
+                    <strong>Personal Details</strong>
+                    <small>View your registered personal information.</small>
+                </span>
 
-                    <div>
-                        <span>Phone Number</span>
-                        <strong id="profilePhone"></strong>
-                    </div>
+                <span class="nwp-profile-option-arrow">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </span>
+            </button>
 
-                    <div>
-                        <span>Member ID</span>
-                        <strong id="profileMemberId"></strong>
-                    </div>
+            <button
+                type="button"
+                class="nwp-profile-option"
+                data-profile-view="security"
+            >
+                <span class="nwp-profile-option-icon">
+                    <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                </span>
 
-                </div>
+                <span class="nwp-profile-option-content">
+                    <strong>Security Settings</strong>
+                    <small>Manage your password and account security.</small>
+                </span>
 
-            </section>
+                <span class="nwp-profile-option-arrow">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </span>
+            </button>
+
+            <button
+                type="button"
+                class="nwp-profile-option"
+                data-profile-view="fingerprint"
+            >
+                <span class="nwp-profile-option-icon">
+                    <i class="fas fa-fingerprint" aria-hidden="true"></i>
+                </span>
+
+                <span class="nwp-profile-option-content">
+                    <strong>Fingerprint</strong>
+                    <small>Biometric authentication and device sign-in.</small>
+                </span>
+
+                <span class="nwp-profile-option-arrow">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </span>
+            </button>
+
+            <button
+                type="button"
+                class="nwp-profile-option"
+                data-profile-view="legal"
+            >
+                <span class="nwp-profile-option-icon">
+                    <i class="fas fa-scale-balanced" aria-hidden="true"></i>
+                </span>
+
+                <span class="nwp-profile-option-content">
+                    <strong>Legal Terms</strong>
+                    <small>Terms of service, privacy and disclosures.</small>
+                </span>
+
+                <span class="nwp-profile-option-arrow">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- PERSONAL DETAILS -->
+
+    <div
+        id="nwpProfilePersonal"
+        class="nwp-profile-subpage"
+        hidden
+    >
+
+        <button type="button" class="nwp-profile-back" data-profile-back>
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Back to Profile
+        </button>
+
+        <div class="nwp-profile-subpage-heading">
+            <h3>Personal Details</h3>
+            <p>Your registered NEXUS member information.</p>
+        </div>
+
+        <div class="nwp-profile-information">
+
+            <div class="nwp-profile-full-width">
+                <span>Full Name</span>
+                <strong id="profileName">Loading...</strong>
+            </div>
+
+            <div>
+                <span>Email Address</span>
+                <strong id="profileEmail">Loading...</strong>
+            </div>
+
+            <div>
+                <span>Phone Number</span>
+                <strong id="profilePhone">Loading...</strong>
+            </div>
+
+            <div class="nwp-profile-full-width">
+                <span>Member ID</span>
+                <strong id="profileMemberId">Loading...</strong>
+            </div>
+
+        </div>
+
+        <div class="nwp-profile-notice">
+            <span class="nwp-profile-notice-icon">
+                <i class="fas fa-circle-info" aria-hidden="true"></i>
+            </span>
+
+            <p>
+                Your personal details are displayed from your registered
+                member account. Contact NEXUS support if you need assistance
+                correcting your registered information.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- SECURITY SETTINGS -->
+
+    <div
+        id="nwpProfileSecurity"
+        class="nwp-profile-subpage"
+        hidden
+    >
+
+        <button type="button" class="nwp-profile-back" data-profile-back>
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Back to Profile
+        </button>
+
+        <div class="nwp-profile-subpage-heading">
+            <h3>Security Settings</h3>
+            <p>Protect your NEXUS member account.</p>
+        </div>
+
+        <div class="nwp-profile-security-card">
+
+            <h4>
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                Password Security
+            </h4>
+
+            <p>
+                Use a strong, unique password to protect your account.
+                Never share your password or verification codes with anyone.
+            </p>
+
+            <span class="nwp-profile-status">
+                Password management
+            </span>
+
+        </div>
+
+        <div class="nwp-profile-security-card">
+
+            <h4>
+                <i class="fas fa-user-shield" aria-hidden="true"></i>
+                Account Protection
+            </h4>
+
+            <p>
+                Always log out after using a shared device. Contact
+                NEXUS support immediately if you notice suspicious
+                account activity.
+            </p>
+
+        </div>
+
+        <div class="nwp-profile-notice">
+            <span class="nwp-profile-notice-icon">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+            </span>
+
+            <p>
+                Password changes and additional security controls will
+                be connected to the existing authentication system.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- FINGERPRINT SETTINGS -->
+
+    <div
+        id="nwpProfileFingerprint"
+        class="nwp-profile-subpage"
+        hidden
+    >
+
+        <button type="button" class="nwp-profile-back" data-profile-back>
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Back to Profile
+        </button>
+
+        <div class="nwp-profile-subpage-heading">
+            <h3>Fingerprint Authentication</h3>
+            <p>Biometric sign-in for supported devices.</p>
+        </div>
+
+        <div class="nwp-profile-fingerprint-card">
+
+            <div style="text-align:center; padding:15px 0 22px;">
+
+                <i
+                    class="fas fa-fingerprint"
+                    aria-hidden="true"
+                    style="font-size:65px; color:#087443;"
+                ></i>
+
+                <h4 style="margin-top:18px;">
+                    Biometric Authentication
+                </h4>
+
+                <p>
+                    This feature is intended to allow supported devices
+                    to authenticate members using their device's
+                    biometric security.
+                </p>
+
+                <span class="nwp-profile-status">
+                    Setup not yet available
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="nwp-profile-notice">
+            <span class="nwp-profile-notice-icon">
+                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+            </span>
+
+            <p>
+                Fingerprint authentication requires secure device
+                registration and server-side authentication challenges.
+                NEXUS will not collect or store raw fingerprint images.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- LEGAL TERMS -->
+
+    <div
+        id="nwpProfileLegal"
+        class="nwp-profile-subpage"
+        hidden
+    >
+
+        <button type="button" class="nwp-profile-back" data-profile-back>
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Back to Profile
+        </button>
+
+        <div class="nwp-profile-subpage-heading">
+            <h3>Legal Terms</h3>
+            <p>Important information governing your use of NEXUS services.</p>
+        </div>
+
+        <div class="nwp-profile-legal-card">
+
+            <h4>
+                <i class="fas fa-file-contract" aria-hidden="true"></i>
+                Terms and Conditions
+            </h4>
+
+            <p>
+                Review the terms governing membership, account access,
+                use of services, transactions and member responsibilities.
+            </p>
+
+        </div>
+
+        <div class="nwp-profile-legal-card">
+
+            <h4>
+                <i class="fas fa-user-shield" aria-hidden="true"></i>
+                Privacy Policy
+            </h4>
+
+            <p>
+                Information about how member information is collected,
+                used, protected and handled by NEXUS WEALTH PARTNERS.
+            </p>
+
+        </div>
+
+        <div class="nwp-profile-legal-card">
+
+            <h4>
+                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                Financial Disclosures
+            </h4>
+
+            <p>
+                Important disclosures concerning account services,
+                payment processing, savings and pension operations.
+            </p>
+
+        </div>
+
+        <div class="nwp-profile-notice">
+            <span class="nwp-profile-notice-icon">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+            </span>
+
+            <p>
+                These sections are currently presentation placeholders.
+                The approved NEXUS legal documents should be published
+                here before members rely on them.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
 
             <!-- =================================================
                  CUSTOMER SUPPORT
@@ -3090,5 +3691,87 @@
     })();
     </script>
 
+    
+<!-- =================================================
+     NEXUS PROFILE SETTINGS NAVIGATION
+================================================= -->
+
+<script>
+(function () {
+    "use strict";
+
+    const profileMenu = document.getElementById("nwpProfileMenu");
+
+    const views = {
+        personal: document.getElementById("nwpProfilePersonal"),
+        security: document.getElementById("nwpProfileSecurity"),
+        fingerprint: document.getElementById("nwpProfileFingerprint"),
+        legal: document.getElementById("nwpProfileLegal")
+    };
+
+    if (
+        !profileMenu ||
+        !views.personal ||
+        !views.security ||
+        !views.fingerprint ||
+        !views.legal
+    ) {
+        console.error("NEXUS: Profile settings could not initialize.");
+        return;
+    }
+
+    function closeProfileViews() {
+        Object.values(views).forEach(function (view) {
+            view.hidden = true;
+        });
+
+        profileMenu.hidden = false;
+    }
+
+    function openProfileView(name) {
+        if (!views[name]) return;
+
+        profileMenu.hidden = true;
+
+        Object.values(views).forEach(function (view) {
+            view.hidden = true;
+        });
+
+        views[name].hidden = false;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    profileMenu.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-profile-view]");
+
+        if (!button) return;
+
+        openProfileView(button.dataset.profileView);
+    });
+
+    Object.values(views).forEach(function (view) {
+        view.addEventListener("click", function (event) {
+            const backButton = event.target.closest("[data-profile-back]");
+
+            if (!backButton) return;
+
+            closeProfileViews();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    });
+
+    closeProfileViews();
+
+    console.log("NEXUS: Professional Profile Settings initialized.");
+})();
+</script>
 </body>
 </html>
