@@ -1086,6 +1086,118 @@
     }
 }
 
+    
+/* =========================================
+   NEXUS PROFILE PASSWORD FORM
+========================================= */
+
+.nwp-password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e4ebe6;
+    border-radius: 12px;
+}
+
+.nwp-password-form h4 {
+    margin: 0 0 3px;
+    color: #102b46;
+    font-size: 16px;
+}
+
+.nwp-password-form > p:not(.nwp-password-hint) {
+    margin: 0 0 8px;
+    color: #718078;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.nwp-password-form label {
+    color: #34465a;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.nwp-password-form input {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    box-sizing: border-box;
+    border: 1px solid #dce5df;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #102b46;
+    font-size: 13px;
+}
+
+.nwp-password-form input:focus {
+    outline: none;
+    border-color: #087443;
+    box-shadow: 0 0 0 3px rgba(8, 116, 67, 0.10);
+}
+
+.nwp-password-hint {
+    color: #829087;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 3px 0 8px;
+}
+
+#memberPasswordChangeMessage {
+    min-height: 18px;
+    margin: 3px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#memberPasswordChangeButton {
+    align-self: flex-start;
+    min-width: 145px;
+}
+
+#memberPasswordChangeButton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* FINGERPRINT DISPLAY */
+
+.nwp-profile-fingerprint-content {
+    text-align: center;
+    padding: 20px 15px;
+}
+
+.nwp-profile-fingerprint-icon {
+    font-size: 65px;
+    color: #087443;
+}
+
+.nwp-profile-fingerprint-content h4 {
+    margin-top: 18px;
+    color: #102b46;
+}
+
+.nwp-profile-fingerprint-content p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .nwp-password-form {
+        padding: 17px;
+    }
+
+    #memberPasswordChangeButton {
+        width: 100%;
+    }
+}
+
         
     </style>
 </head>
@@ -2870,16 +2982,14 @@
 
             </section>
 
-            <!-- =================================================
-                 MEMBER PROFILE
-            ================================================== -->
-
             
 <!-- =================================================
-     PROFESSIONAL MEMBER PROFILE SETTINGS
-================================================= -->
+     MEMBER PROFILE
+================================================== -->
 
 <section id="memberProfile" class="dashboard-panel">
+
+    <!-- MOBILE PAGE HEADING -->
 
     <div class="mobile-page-heading">
         <button
@@ -2894,12 +3004,14 @@
         <h2>My Profile</h2>
     </div>
 
-    <!-- PROFILE MAIN MENU -->
+    <!-- =================================================
+         PROFILE MAIN MENU
+    ================================================== -->
 
     <div id="nwpProfileMenu">
 
         <div class="nwp-profile-header">
-            <h3 class="desktop-page-heading">Profile & Settings</h3>
+            <h3 class="desktop-page-heading">Profile &amp; Settings</h3>
             <p>
                 Manage your personal information, security,
                 biometric preferences and legal information.
@@ -2907,6 +3019,8 @@
         </div>
 
         <div class="nwp-profile-menu">
+
+            <!-- PERSONAL DETAILS -->
 
             <button
                 type="button"
@@ -2927,6 +3041,8 @@
                 </span>
             </button>
 
+            <!-- SECURITY SETTINGS -->
+
             <button
                 type="button"
                 class="nwp-profile-option"
@@ -2946,6 +3062,8 @@
                 </span>
             </button>
 
+            <!-- FINGERPRINT -->
+
             <button
                 type="button"
                 class="nwp-profile-option"
@@ -2964,6 +3082,8 @@
                     <i class="fas fa-chevron-right" aria-hidden="true"></i>
                 </span>
             </button>
+
+            <!-- LEGAL TERMS -->
 
             <button
                 type="button"
@@ -2985,10 +3105,11 @@
             </button>
 
         </div>
-
     </div>
 
-    <!-- PERSONAL DETAILS -->
+    <!-- =================================================
+         PERSONAL DETAILS
+    ================================================== -->
 
     <div
         id="nwpProfilePersonal"
@@ -2996,7 +3117,11 @@
         hidden
     >
 
-        <button type="button" class="nwp-profile-back" data-profile-back>
+        <button
+            type="button"
+            class="nwp-profile-back"
+            data-profile-back
+        >
             <i class="fas fa-arrow-left" aria-hidden="true"></i>
             Back to Profile
         </button>
@@ -3031,6 +3156,7 @@
         </div>
 
         <div class="nwp-profile-notice">
+
             <span class="nwp-profile-notice-icon">
                 <i class="fas fa-circle-info" aria-hidden="true"></i>
             </span>
@@ -3040,11 +3166,14 @@
                 member account. Contact NEXUS support if you need assistance
                 correcting your registered information.
             </p>
+
         </div>
 
     </div>
 
-    <!-- SECURITY SETTINGS -->
+    <!-- =================================================
+         SECURITY SETTINGS
+    ================================================== -->
 
     <div
         id="nwpProfileSecurity"
@@ -3052,7 +3181,11 @@
         hidden
     >
 
-        <button type="button" class="nwp-profile-back" data-profile-back>
+        <button
+            type="button"
+            class="nwp-profile-back"
+            data-profile-back
+        >
             <i class="fas fa-arrow-left" aria-hidden="true"></i>
             Back to Profile
         </button>
@@ -3062,6 +3195,8 @@
             <p>Protect your NEXUS member account.</p>
         </div>
 
+        <!-- PASSWORD INFORMATION -->
+
         <div class="nwp-profile-security-card">
 
             <h4>
@@ -3070,8 +3205,8 @@
             </h4>
 
             <p>
-                Use a strong, unique password to protect your account.
-                Never share your password or verification codes with anyone.
+                Update your account password regularly. Use a strong,
+                unique password to protect your NEXUS account.
             </p>
 
             <span class="nwp-profile-status">
@@ -3079,6 +3214,84 @@
             </span>
 
         </div>
+
+        <!-- CHANGE PASSWORD FORM -->
+
+        <form
+            id="memberPasswordChangeForm"
+            class="nwp-password-form"
+            autocomplete="on"
+        >
+
+            <h4>Change Account Password</h4>
+
+            <p>
+                Enter your current password before choosing a new one.
+            </p>
+
+            <label for="currentMemberPassword">
+                Current Password
+            </label>
+
+            <input
+                type="password"
+                id="currentMemberPassword"
+                name="currentPassword"
+                autocomplete="current-password"
+                placeholder="Enter your current password"
+                required
+            >
+
+            <label for="newMemberPassword">
+                New Password
+            </label>
+
+            <input
+                type="password"
+                id="newMemberPassword"
+                name="newPassword"
+                autocomplete="new-password"
+                minlength="8"
+                placeholder="Enter your new password"
+                required
+            >
+
+            <label for="confirmMemberPassword">
+                Confirm New Password
+            </label>
+
+            <input
+                type="password"
+                id="confirmMemberPassword"
+                name="confirmPassword"
+                autocomplete="new-password"
+                minlength="8"
+                placeholder="Confirm your new password"
+                required
+            >
+
+            <p class="nwp-password-hint">
+                Your new password must contain at least 8 characters.
+                Avoid using passwords you use on other websites.
+            </p>
+
+            <button
+                type="submit"
+                id="memberPasswordChangeButton"
+                class="nwp-profile-action-button"
+            >
+                Update Password
+            </button>
+
+            <p
+                id="memberPasswordChangeMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+        <!-- ACCOUNT PROTECTION -->
 
         <div class="nwp-profile-security-card">
 
@@ -3088,27 +3301,31 @@
             </h4>
 
             <p>
-                Always log out after using a shared device. Contact
-                NEXUS support immediately if you notice suspicious
-                account activity.
+                Always log out after using a shared device. Never share
+                your password or verification codes with anyone.
+                Contact NEXUS support if you notice suspicious activity.
             </p>
 
         </div>
 
         <div class="nwp-profile-notice">
+
             <span class="nwp-profile-notice-icon">
-                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                <i class="fas fa-circle-info" aria-hidden="true"></i>
             </span>
 
             <p>
-                Password changes and additional security controls will
-                be connected to the existing authentication system.
+                Your password is managed through the existing
+                NEXUS authentication system.
             </p>
+
         </div>
 
     </div>
 
-    <!-- FINGERPRINT SETTINGS -->
+    <!-- =================================================
+         FINGERPRINT SETTINGS
+    ================================================== -->
 
     <div
         id="nwpProfileFingerprint"
@@ -3116,7 +3333,11 @@
         hidden
     >
 
-        <button type="button" class="nwp-profile-back" data-profile-back>
+        <button
+            type="button"
+            class="nwp-profile-back"
+            data-profile-back
+        >
             <i class="fas fa-arrow-left" aria-hidden="true"></i>
             Back to Profile
         </button>
@@ -3128,22 +3349,18 @@
 
         <div class="nwp-profile-fingerprint-card">
 
-            <div style="text-align:center; padding:15px 0 22px;">
+            <div class="nwp-profile-fingerprint-content">
 
                 <i
-                    class="fas fa-fingerprint"
+                    class="fas fa-fingerprint nwp-profile-fingerprint-icon"
                     aria-hidden="true"
-                    style="font-size:65px; color:#087443;"
                 ></i>
 
-                <h4 style="margin-top:18px;">
-                    Biometric Authentication
-                </h4>
+                <h4>Biometric Authentication</h4>
 
                 <p>
-                    This feature is intended to allow supported devices
-                    to authenticate members using their device's
-                    biometric security.
+                    Use your supported device's biometric security
+                    to authenticate your identity when signing in.
                 </p>
 
                 <span class="nwp-profile-status">
@@ -3155,6 +3372,7 @@
         </div>
 
         <div class="nwp-profile-notice">
+
             <span class="nwp-profile-notice-icon">
                 <i class="fas fa-shield-halved" aria-hidden="true"></i>
             </span>
@@ -3164,11 +3382,14 @@
                 registration and server-side authentication challenges.
                 NEXUS will not collect or store raw fingerprint images.
             </p>
+
         </div>
 
     </div>
 
-    <!-- LEGAL TERMS -->
+    <!-- =================================================
+         LEGAL TERMS
+    ================================================== -->
 
     <div
         id="nwpProfileLegal"
@@ -3176,15 +3397,23 @@
         hidden
     >
 
-        <button type="button" class="nwp-profile-back" data-profile-back>
+        <button
+            type="button"
+            class="nwp-profile-back"
+            data-profile-back
+        >
             <i class="fas fa-arrow-left" aria-hidden="true"></i>
             Back to Profile
         </button>
 
         <div class="nwp-profile-subpage-heading">
             <h3>Legal Terms</h3>
-            <p>Important information governing your use of NEXUS services.</p>
+            <p>
+                Important information governing your use of NEXUS services.
+            </p>
         </div>
+
+        <!-- TERMS AND CONDITIONS -->
 
         <div class="nwp-profile-legal-card">
 
@@ -3200,6 +3429,8 @@
 
         </div>
 
+        <!-- PRIVACY POLICY -->
+
         <div class="nwp-profile-legal-card">
 
             <h4>
@@ -3213,6 +3444,8 @@
             </p>
 
         </div>
+
+        <!-- FINANCIAL DISCLOSURES -->
 
         <div class="nwp-profile-legal-card">
 
@@ -3229,6 +3462,7 @@
         </div>
 
         <div class="nwp-profile-notice">
+
             <span class="nwp-profile-notice-icon">
                 <i class="fas fa-info-circle" aria-hidden="true"></i>
             </span>
@@ -3238,11 +3472,13 @@
                 The approved NEXUS legal documents should be published
                 here before members rely on them.
             </p>
+
         </div>
 
     </div>
 
 </section>
+
 
 
             <!-- =================================================
