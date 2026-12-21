@@ -7302,3 +7302,78 @@ hr {
         font-size: 17px;
     }
 }
+
+   
+/* =========================================
+   DASHBOARD GREETING AND ACCOUNT ACTIONS
+========================================= */
+
+#memberDashboard .dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+#memberDashboard .dashboard-account-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+#memberDashboard .member-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 9px;
+    background: #087443;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#memberDashboard .member-logout-button:hover {
+    background: #065c35;
+}
+
+#memberDashboard .member-logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#memberDashboard .member-logout-button .logout-icon {
+    font-size: 14px;
+}
+
+/* MOBILE ALIGNMENT */
+
+@media (max-width: 700px) {
+
+    #memberDashboard .dashboard-heading {
+        align-items: center;
+        gap: 10px;
+    }
+
+    #memberDashboard .dashboard-account-actions {
+        flex-direction: row;
+        align-items: center;
+        gap: 7px;
+    }
+
+    #memberDashboard .member-logout-button {
+        min-height: 38px;
+        padding: 0 10px;
+        gap: 5px;
+        font-size: 11px;
+    }
+
+}
