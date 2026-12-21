@@ -2952,7 +2952,176 @@ if (forgotPasswordForm) {
     });
 }
 
+/* =========================================
+   MEMBER PROFILE - CHANGE PASSWORD
+   SUPABASE AUTHENTICATION
+========================================= */
 
+const memberPasswordChangeForm = document.getElementById(
+    "memberPasswordChangeForm"
+);
+
+if (
+    memberPasswordChangeForm &&
+    memberPasswordChangeForm.dataset.initialized !== "true"
+) {
+    memberPasswordChangeForm.dataset.initialized = "true";
+
+    memberPasswordChangeForm.addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const currentPassword = document.getElementById(
+                "currentMemberPassword"
+            )?.value;
+
+            const newPassword = document.getElementById(
+                "newMemberPassword"
+            )?.value;
+
+            const confirmPassword = document.getElementById(
+                "confirmMemberPassword"
+            )?.value;
+
+            const submitButton = document.getElementById(
+                "memberPasswordChangeButton"
+            );
+
+            const messageElement = document.getElementById(
+                "memberPasswordChangeMessage"
+            );
+
+            function setPasswordMessage(message, success = false) {
+                if (!messageElement) return;
+
+                messageElement.textContent = message;
+                messageElement.style.color = success
+                    ? "#087443"
+                    : "#b42318";
+            }
+
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                setPasswordMessage(
+                    "Please complete all password fields."
+                );
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                setPasswordMessage(
+                    "Your new password must contain at least 8 characters."
+                );
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                setPasswordMessage(
+                    "Your new password and confirmation do not match."
+                );
+                return;
+            }
+
+            if (currentPassword === newPassword) {
+                setPasswordMessage(
+                    "Your new password must be different from your current password."
+                );
+                return;
+            }
+
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Updating Password...";
+            }
+
+            setPasswordMessage("Verifying your current password...", true);
+
+            try {
+
+                /* GET THE AUTHENTICATED MEMBER */
+
+                const {
+                    data: userData,
+                    error: userError
+                } = await nexusSupabase.auth.getUser();
+
+                if (userError) {
+                    throw userError;
+                }
+
+                const currentUser = userData?.user;
+
+                if (!currentUser?.email) {
+                    throw new Error(
+                        "Your authenticated account could not be verified. Please log in again."
+                    );
+                }
+
+                /* VERIFY THE CURRENT PASSWORD */
+
+                const {
+                    error: verificationError
+                } = await nexusSupabase.auth.signInWithPassword({
+                    email: currentUser.email,
+                    password: currentPassword
+                });
+
+                if (verificationError) {
+                    throw new Error(
+                        "Your current password is incorrect."
+                    );
+                }
+
+                /* UPDATE THE PASSWORD THROUGH SUPABASE AUTH */
+
+                const {
+                    error: updateError
+                } = await nexusSupabase.auth.updateUser({
+                    password: newPassword
+                });
+
+                if (updateError) {
+                    throw updateError;
+                }
+
+                /* CLEAR THE FORM */
+
+                memberPasswordChangeForm.reset();
+
+                setPasswordMessage(
+                    "Your password has been updated successfully.",
+                    true
+                );
+
+                console.log(
+                    "NEXUS: Member password updated successfully."
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "NEXUS password update error:",
+                    error
+                );
+
+                setPasswordMessage(
+                    error.message ||
+                    "Unable to update your password. Please try again."
+                );
+
+            } finally {
+
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Update Password";
+                }
+
+            }
+
+        }
+    );
+}
 
 /* =========================================
    21. NAVIGATION LINKS
