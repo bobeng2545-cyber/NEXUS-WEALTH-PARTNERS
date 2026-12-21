@@ -1435,110 +1435,135 @@
             </form>
         </section>
 
-        <!-- =================================================
-             MEMBER DASHBOARD
-        ================================================== -->
+        
+<!-- =================================================
+     MEMBER DASHBOARD
+================================================== -->
 
-        <section id="memberDashboard" class="member-dashboard">
+<section id="memberDashboard" class="member-dashboard">
 
-            <div
-                id="mobileHomeHeader"
-                class="mobile-screen-header home-mobile-header"
-            ></div>
+    <div
+        id="mobileHomeHeader"
+        class="mobile-screen-header home-mobile-header"
+    ></div>
 
-            <div
-                class="mobile-screen-header mobile-inner-header"
-                id="mobileScreenHeader"
-            >
+    <div
+        class="mobile-screen-header mobile-inner-header"
+        id="mobileScreenHeader"
+    >
+        <button
+            type="button"
+            id="mobileBackButton"
+            aria-label="Back to dashboard home"
+        >
+            &#8592;
+        </button>
+
+        <h2 id="mobileScreenTitle">Transactions</h2>
+    </div>
+
+    <!-- DASHBOARD HEADING -->
+
+    <div class="dashboard-heading home-dashboard-content">
+
+        <div class="dashboard-welcome">
+
+            <h2>
+                Hello,
+                <span id="memberFirstName">Member</span> 👋
+            </h2>
+
+            <p>Here is an overview of your account.</p>
+
+            <p>
+                Member ID:
+                <span id="memberId">NWP001</span>
+            </p>
+
+        </div>
+
+        <!-- NOTIFICATION AND LOGOUT ACTIONS -->
+
+        <div class="dashboard-account-actions">
+
+            <!-- NOTIFICATIONS -->
+
+            <div class="notification-area">
+
                 <button
                     type="button"
-                    id="mobileBackButton"
-                    aria-label="Back to dashboard home"
+                    id="notificationButton"
+                    class="notification-button"
+                    aria-label="Open notifications"
+                    aria-expanded="false"
+                    aria-controls="notificationMenu"
                 >
-                    &#8592;
+                    <span class="notification-bell-icon">🔔</span>
+
+                    <span
+                        id="notificationCount"
+                        class="notification-count"
+                        hidden
+                    >0</span>
                 </button>
 
-                <h2 id="mobileScreenTitle">Transactions</h2>
-            </div>
+                <div
+                    id="notificationMenu"
+                    class="notification-menu"
+                    hidden
+                >
 
-            <!-- DASHBOARD HEADING -->
+                    <div class="notification-menu-header">
 
-            <div class="dashboard-heading home-dashboard-content">
-
-                <div class="dashboard-welcome">
-
-                    <h2>
-                        Hello,
-                        <span id="memberFirstName">Member</span> 👋
-                    </h2>
-
-                    <p>Here is an overview of your account.</p>
-
-                    <p>
-                        Member ID:
-                        <span id="memberId">NWP001</span>
-                    </p>
-
-                </div>
-
-                <div class="dashboard-account-actions">
-
-                    <div class="notification-area">
+                        <h3>Notifications</h3>
 
                         <button
                             type="button"
-                            id="notificationButton"
-                            class="notification-button"
-                            aria-label="Open notifications"
-                            aria-expanded="false"
-                            aria-controls="notificationMenu"
+                            id="markAllNotifications"
                         >
-                            <span class="notification-bell-icon">🔔</span>
-
-                            <span
-                                id="notificationCount"
-                                class="notification-count"
-                                hidden
-                            >0</span>
+                            Mark all as read
                         </button>
-
-                        <div
-                            id="notificationMenu"
-                            class="notification-menu"
-                            hidden
-                        >
-
-                            <div class="notification-menu-header">
-                                <h3>Notifications</h3>
-
-                                <button
-                                    type="button"
-                                    id="markAllNotifications"
-                                >
-                                    Mark all as read
-                                </button>
-                            </div>
-
-                            <div
-                                id="notificationList"
-                                class="notification-list"
-                            >
-                                <div class="empty-notifications">
-                                    <span>🔔</span>
-                                    <p>No notifications yet.</p>
-                                </div>
-                            </div>
-
-                        </div>
 
                     </div>
 
+                    <div
+                        id="notificationList"
+                        class="notification-list"
+                    >
+                        <div class="empty-notifications">
+                            <span>🔔</span>
+                            <p>No notifications yet.</p>
+                        </div>
+                    </div>
+
                 </div>
+
             </div>
 
+            <!-- LOGOUT BUTTON -->
+
+            <button
+                type="button"
+                id="memberHeaderLogoutButton"
+                class="member-logout-button"
+                onclick="logoutMember()"
+                aria-label="Log out of your member account"
+            >
+                <span class="logout-icon" aria-hidden="true">
+                    <i class="fas fa-right-from-bracket"></i>
+                </span>
+
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </div>
+
+
             <!-- =================================================
-     FINANCIAL SUMMARY AND QUICK ACTIONS
-================================================== -->
+               FINANCIAL SUMMARY AND QUICK ACTIONS
+            ================================================== -->
 
 <div class="dashboard-cards dashboard-summary-cards home-dashboard-content">
 
