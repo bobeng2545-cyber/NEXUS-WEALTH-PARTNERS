@@ -8479,6 +8479,7 @@ async function initializeWebsite() {
 }
 
 
+
 /* =========================================
    NEXUS FLOATING CUSTOMER SUPPORT BUTTON
 ========================================= */
@@ -8523,3 +8524,215 @@ if (floatingSupportButton) {
     });
 
 }
+
+
+/* =========================================
+   NEXUS PASSKEY / BIOMETRIC REGISTRATION
+========================================= */
+
+(function () {
+    "use strict";
+
+    const registerButton = document.getElementById(
+        "nwpRegisterPasskey"
+    );
+
+    const statusElement = document.getElementById(
+        "nwpPasskeyStatus"
+    );
+
+    const messageElement = document.getElementById(
+        "nwpPasskeyMessage"
+    );
+
+    if (!registerButton || !statusElement || !messageElement) {
+        console.log(
+            "NEXUS: Passkey registration interface not found."
+        );
+        return;
+    }
+
+    function showMessage(message, isError = false) {
+        messageElement.textContent = message;
+
+        messageElement.style.color = isError
+            ? "#c62828"
+            : "#087443";
+    }
+
+    registerButton.addEventListener("click", async function () {
+
+        if (registerButton.disabled) {
+            return;
+        }
+
+        registerButton.disabled = true;
+        registerButton.textContent = "Preparing registration...";
+
+        showMessage("");
+
+        try {
+
+            // Confirm secure browser environment.
+            if (!window.isSecureContext) {
+                throw new Error(
+                    "Passkey registration requires a secure HTTPS connection."
+                );
+            }
+
+            // Confirm browser WebAuthn support.
+            const webAuthn = window.SimpleWebAuthnBrowser;
+
+            if (
+                !webAuthn ||
+                typeof webAuthn.startRegistration !== "function"
+            ) {
+                throw new Error(
+                    "The passkey library could not load. Refresh the page and try again."
+                );
+            }
+
+            if (
+                typeof webAuthn.browserSupportsWebAuthn === "function" &&
+                !webAuthn.browserSupportsWebAuthn()
+            ) {
+                throw new Error(
+                    "Your browser does not support passkey authentication."
+                );
+            }
+
+            // Confirm that the user is signed in.
+            const {
+                data: { session },
+                error: sessionError
+            } = await nexusSupabase.auth.getSession();
+
+            if (sessionError || !session) {
+                throw new Error(
+                    "Your session has expired. Please sign in again."
+                );
+            }
+
+            // Request registration options from Supabase.
+            registerButton.textContent =
+                "Preparing your device...";
+
+            const {
+                data: registrationData,
+                error: registrationError
+            } = await nexusSupabase.functions.invoke(
+                "nexus-webauthn-register",
+                {
+                    headers: {
+                        Authorization:
+                            "Bearer " + session.access_token
+                    }
+                }
+            );
+
+            if (registrationError) {
+                throw registrationError;
+            }
+
+            if (
+                !registrationData ||
+                registrationData.success !== true ||
+                !registrationData.options
+            ) {
+                throw new Error(
+                    registrationData?.error ||
+                    "Unable to prepare passkey registration."
+                );
+            }
+
+            // Ask the device to create a passkey.
+            registerButton.textContent =
+                "Waiting for device confirmation...";
+
+            const attestationResponse =
+                await webAuthn.startRegistration({
+                    optionsJSON: registrationData.options
+                });
+
+            // Verify the device registration on the server.
+            registerButton.textContent =
+                "Verifying your device...";
+
+            const {
+                data: verificationData,
+                error: verificationError
+            } = await nexusSupabase.functions.invoke(
+                "nexus-webauthn-verify-registration",
+                {
+                    body: {
+                        response: attestationResponse
+                    },
+                    headers: {
+                        Authorization:
+                            "Bearer " + session.access_token
+                    }
+                }
+            );
+
+            if (verificationError) {
+                throw verificationError;
+            }
+
+            if (
+                !verificationData ||
+                verificationData.success !== true ||
+                verificationData.verified !== true
+            ) {
+                throw new Error(
+                    verificationData?.error ||
+                    "Your device could not be verified."
+                );
+            }
+
+            // Registration completed successfully.
+            statusElement.textContent =
+                "Passkey successfully registered.";
+
+            showMessage(
+                "Your device has been registered successfully."
+            );
+
+            registerButton.textContent =
+                "Device Registered";
+
+        } catch (error) {
+
+            console.error(
+                "NEXUS passkey registration error:",
+                error
+            );
+
+            showMessage(
+                error.message ||
+                "Registration failed. Please try again.",
+                true
+            );
+
+            registerButton.disabled = false;
+
+            registerButton.innerHTML =
+                '<i class="fas fa-fingerprint" aria-hidden="true"></i> Register This Device';
+
+        } finally {
+
+            if (
+                statusElement.textContent !==
+                "Passkey successfully registered."
+            ) {
+                registerButton.disabled = false;
+            }
+
+        }
+
+    });
+
+    console.log(
+        "NEXUS: Passkey registration initialized."
+    );
+
+})();
