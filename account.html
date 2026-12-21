@@ -3725,9 +3725,10 @@
     </script>
 
     
+
 <!-- =================================================
      SUPABASE LIBRARY
-     Load before main.js.
+     Load before all NEXUS application scripts.
 ================================================== -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -3739,17 +3740,19 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 
 <!-- =================================================
+     NEXUS WEBAUTHN BROWSER LIBRARY
+     Passkey and biometric registration.
+================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13/dist/bundle/index.umd.min.js"></script>
+
+<!-- =================================================
      NEXUS MAIN JAVASCRIPT
+     Load last so all required libraries are available.
 ================================================== -->
 
 <script src="main.js"></script>
 
-<!-- =================================================
-     NEXUS WEBAUTHN BROWSER LIBRARY
-     Supports passkey and device biometric registration.
-================================================== -->
-
-<script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13/dist/bundle/index.umd.min.js"></script>
 
 
     <!-- =================================================
