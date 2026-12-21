@@ -3348,69 +3348,90 @@
 
     </div>
 
-    <!-- =================================================
-         FINGERPRINT SETTINGS
-    ================================================== -->
+    
+<!-- =================================================
+     FINGERPRINT / PASSKEY SETTINGS
+================================================== -->
 
-    <div
-        id="nwpProfileFingerprint"
-        class="nwp-profile-subpage"
-        hidden
+<div
+    id="nwpProfileFingerprint"
+    class="nwp-profile-subpage"
+    hidden
+>
+    <button
+        type="button"
+        class="nwp-profile-back"
+        data-profile-back
     >
+        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        Back to Profile
+    </button>
 
-        <button
-            type="button"
-            class="nwp-profile-back"
-            data-profile-back
-        >
-            <i class="fas fa-arrow-left" aria-hidden="true"></i>
-            Back to Profile
-        </button>
+    <div class="nwp-profile-subpage-heading">
+        <h3>Fingerprint Authentication</h3>
+        <p>
+            Register your device for secure biometric
+            authentication.
+        </p>
+    </div>
 
-        <div class="nwp-profile-subpage-heading">
-            <h3>Fingerprint Authentication</h3>
-            <p>Biometric sign-in for supported devices.</p>
-        </div>
+    <div class="nwp-profile-fingerprint-card">
+        <div class="nwp-profile-fingerprint-content">
 
-        <div class="nwp-profile-fingerprint-card">
+            <i
+                class="fas fa-fingerprint nwp-profile-fingerprint-icon"
+                aria-hidden="true"
+            ></i>
 
-            <div class="nwp-profile-fingerprint-content">
-
-                <i
-                    class="fas fa-fingerprint nwp-profile-fingerprint-icon"
-                    aria-hidden="true"
-                ></i>
-
-                <h4>Biometric Authentication</h4>
-
-                <p>
-                    Use your supported device's biometric security
-                    to authenticate your identity when signing in.
-                </p>
-
-                <span class="nwp-profile-status">
-                    Setup not yet available
-                </span>
-
-            </div>
-
-        </div>
-
-        <div class="nwp-profile-notice">
-
-            <span class="nwp-profile-notice-icon">
-                <i class="fas fa-shield-halved" aria-hidden="true"></i>
-            </span>
+            <h4>Biometric Authentication</h4>
 
             <p>
-                Fingerprint authentication requires secure device
-                registration and server-side authentication challenges.
-                NEXUS will not collect or store raw fingerprint images.
+                Use your device's supported security method,
+                such as fingerprint, face recognition or
+                device PIN, to protect your NEXUS account.
             </p>
 
-        </div>
+            <span
+                class="nwp-profile-status"
+                id="nwpPasskeyStatus"
+                role="status"
+                aria-live="polite"
+            >
+                No passkey registered on this device.
+            </span>
 
+            <button
+                type="button"
+                id="nwpRegisterPasskey"
+                class="nwp-primary-button"
+            >
+                <i class="fas fa-fingerprint" aria-hidden="true"></i>
+                Register This Device
+            </button>
+
+            <p
+                id="nwpPasskeyMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </div>
     </div>
+
+    <div class="nwp-profile-notice">
+        <span class="nwp-profile-notice-icon">
+            <i class="fas fa-shield-halved" aria-hidden="true"></i>
+        </span>
+
+        <p>
+            NEXUS does not collect or store your fingerprint
+            images. Your device securely manages its biometric
+            information and shares only the cryptographic
+            authentication response.
+        </p>
+    </div>
+</div>
+
 
     <!-- =================================================
          LEGAL TERMS
@@ -3703,20 +3724,33 @@
         }
     </script>
 
-    <!-- =================================================
-         SUPABASE LIBRARY
-         Load only once, before main.js.
-    ================================================== -->
+    
+<!-- =================================================
+     SUPABASE LIBRARY
+     Load before main.js.
+================================================== -->
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- EXCEL EXPORT LIBRARY -->
+<!-- =================================================
+     EXCEL EXPORT LIBRARY
+================================================== -->
 
-    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 
-    <!-- NEXUS MAIN JAVASCRIPT -->
+<!-- =================================================
+     NEXUS MAIN JAVASCRIPT
+================================================== -->
 
-    <script src="main.js"></script>
+<script src="main.js"></script>
+
+<!-- =================================================
+     NEXUS WEBAUTHN BROWSER LIBRARY
+     Supports passkey and device biometric registration.
+================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13/dist/bundle/index.umd.min.js"></script>
+
 
     <!-- =================================================
          WALLET QUICK ACTIONS CONTROLLER
