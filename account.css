@@ -150,7 +150,7 @@ body{margin:0}
 .app .eye{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
 .app .eye:hover{border-color:var(--green)}
 .app .view[hidden]{display:none}
-.app .hero{background:#0f2740;color:#fff;border-radius:18px;padding:28px 28px 0;overflow:hidden}
+.app .hero{background:#0f2740;color:#fff;border-radius:10px;padding:18px 18px 0;overflow:hidden}
 .app .hero small{color:#a9c8b9;font-size:14px}
 .app .hero .amt{font-size:clamp(36px,6vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0 4px}
 .app .hero .amt span{font-size:.45em;font-weight:500;color:#a9c8b9;margin-right:6px}
@@ -226,7 +226,7 @@ body{margin:0}
 .app .stats .lead{grid-column:1/-1}}
 @media (max-width:640px){
 .app .top h1{font-size:23px}
-.app .hero{padding:22px 18px 0}
+.app .hero{padding:18px 14px 0}
 .app .split{margin:0 -18px}
 .app .split a{padding:14px 18px}
 .app .split{grid-template-columns:1fr}
