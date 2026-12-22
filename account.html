@@ -1,310 +1,4074 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nexus Wealth Partners | Save daily, retire well</title>
-<meta name="description" content="Nexus Wealth Partners: a wallet, flexible savings plans and a separate pension account in one place.">
-<meta name="theme-color" content="#101b3b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="account.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Nexus Wealth Partners - Manage your wallet, Savings and separate Pension account."
+    >
+
+    <meta name="theme-color" content="#087443">
+
+    <title>Member Account | Nexus Wealth Partners</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome icons used by Quick Actions -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        /* =================================================
+           DASHBOARD SUMMARY
+        ================================================= */
+
+        .dashboard-summary-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            width: 100%;
+        }
+
+        .dashboard-summary-cards > .dashboard-card {
+            min-width: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .dashboard-summary-cards > .balance-card {
+            grid-column: 1 / -1;
+        }
+
+        /* =================================================
+           NEXUS QUICK ACTIONS
+        ================================================= */
+
+        .nexus-quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            width: 100%;
+            margin: 20px 0 26px;
+            box-sizing: border-box;
+        }
+
+        .nexus-quick-actions .quick-action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            width: 100%;
+            min-width: 0;
+            min-height: 112px;
+
+            padding: 15px 8px;
+
+            background: #ffffff;
+            color: #102b46;
+
+            border: 1px solid #e4ebe7;
+            border-radius: 13px;
+
+            font: inherit;
+            cursor: pointer;
+
+            box-shadow: 0 3px 12px rgba(16, 43, 70, .05);
+
+            transition:
+                transform .2s ease,
+                border-color .2s ease,
+                box-shadow .2s ease,
+                background .2s ease;
+        }
+
+        .nexus-quick-actions .quick-action-item:hover:not(:disabled) {
+            transform: translateY(-3px);
+            border-color: #087443;
+            background: #f8fcf9;
+            box-shadow: 0 7px 18px rgba(8, 116, 67, .10);
+        }
+
+        .nexus-quick-actions .quick-action-item:focus-visible {
+            outline: 3px solid #80c9a4;
+            outline-offset: 3px;
+        }
+
+        .quick-action-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+
+            border-radius: 13px;
+            font-size: 20px;
+        }
+
+        .quick-action-icon i {
+            line-height: 1;
+        }
+
+        .deposit-icon {
+            color: #087443;
+            background: #e8f4ed;
+        }
+
+        .withdrawal-icon {
+            color: #245ca6;
+            background: #eaf1fc;
+        }
+
+        .insurance-icon {
+            color: #946200;
+            background: #fff5dc;
+        }
+
+        .loan-icon {
+            color: #7045a0;
+            background: #f2eafa;
+        }
+
+        .quick-action-name {
+            display: block;
+            max-width: 100%;
+            color: #102b46;
+            font-size: 13px;
+            font-weight: 750;
+            line-height: 1.3;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .nexus-quick-actions .quick-action-item:disabled {
+            opacity: .48;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* =================================================
+           WALLET ACTIONS
+        ================================================= */
+
+        .wallet-actions-card {
+            overflow: hidden;
+        }
+
+        .wallet-action-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            padding: 0;
+            margin: 20px 0 25px;
+            background: transparent;
+            border-radius: 12px;
+        }
+
+        .wallet-action-tab {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #087443;
+            border-radius: 9px;
+            padding: 14px 12px;
+            background: #ffffff;
+            color: #087443;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition:
+                background .2s ease,
+                color .2s ease,
+                border-color .2s ease,
+                box-shadow .2s ease;
+        }
+
+        .wallet-action-tab.active,
+        .wallet-action-tab[aria-selected="true"] {
+            background: #087443;
+            color: #ffffff;
+            border-color: #087443;
+            box-shadow: 0 3px 10px rgba(8, 116, 67, .12);
+        }
+
+        .wallet-action-tab:hover:not(.active) {
+            background: #f0f8f3;
+            color: #087443;
+        }
+
+        .wallet-action-tab:focus-visible {
+            outline: 3px solid #80c9a4;
+            outline-offset: 3px;
+        }
+
+        .wallet-action-panel {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .wallet-action-panel > h3 {
+            margin-top: 0;
+        }
+
+        /* =================================================
+           PENSION SUMMARY
+        ================================================= */
+
+        .pension-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            width: 100%;
+        }
+
+        .pension-summary-grid > .dashboard-card {
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .pension-summary-grid > .balance-card {
+            grid-column: 1 / -1;
+        }
+
+        .pension-page-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .pension-heading-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 54px;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: #e8f4ed;
+            font-size: 27px;
+        }
+
+        .pension-page-heading h3 {
+            margin: 4px 0;
+        }
+
+        .pension-page-heading p {
+            margin: 5px 0 0;
+        }
+
+        .nwp-pension-eyebrow {
+            color: #087443;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .pension-information-card,
+        .pension-history-panel,
+        .pension-contribution-panel {
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .pension-information-card {
+            margin-bottom: 20px;
+        }
+
+        .pension-history-panel {
+            margin-top: 20px;
+        }
+
+        .nwp-pension-history-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .nwp-pension-history-heading h3 {
+            margin: 5px 0;
+        }
+
+        .nwp-pension-history-heading p {
+            margin: 5px 0 0;
+        }
+
+        .nwp-pension-history-icon {
+            font-size: 27px;
+        }
+
+        .pension-dashboard-panel .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .pension-dashboard-panel table {
+            width: 100%;
+            min-width: 620px;
+            border-collapse: collapse;
+        }
+
+        .pension-dashboard-panel th,
+        .pension-dashboard-panel td {
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .pension-dashboard-panel form button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        /* =================================================
+           DESKTOP MEMBER SIDEBAR
+        ================================================= */
+
+        @media screen and (min-width: 1024px) {
+
+            :root {
+                --member-sidebar-width: 255px;
+            }
+
+            #memberDashboard {
+                box-sizing: border-box !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                padding: 35px 38px 65px calc(var(--member-sidebar-width) + 38px) !important;
+            }
+
+            #memberDashboard .member-navigation {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                bottom: 0 !important;
+                z-index: 99999 !important;
+
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+
+                width: var(--member-sidebar-width) !important;
+                min-width: var(--member-sidebar-width) !important;
+                max-width: var(--member-sidebar-width) !important;
+                height: 100vh !important;
+
+                box-sizing: border-box !important;
+
+                margin: 0 !important;
+                padding: 25px 16px 20px !important;
+
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+
+                background: #102b46 !important;
+                border: none !important;
+                border-radius: 0 !important;
+
+                box-shadow: 5px 0 24px rgba(0, 0, 0, .10) !important;
+            }
+
+            #memberDashboard .member-navigation::before {
+                content: none !important;
+                display: none !important;
+            }
+
+            #memberDashboard .member-sidebar-brand {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+
+                flex-wrap: nowrap !important;
+                gap: 10px !important;
+
+                width: 100% !important;
+                min-width: 0 !important;
+
+                padding: 8px 4px 22px !important;
+                margin-bottom: 25px !important;
+
+                border-bottom: 1px solid rgba(255, 255, 255, .15) !important;
+                box-sizing: border-box !important;
+            }
+
+            #memberDashboard .member-sidebar-logo {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+
+                flex: 0 0 42px !important;
+
+                width: 42px !important;
+                min-width: 42px !important;
+                height: 42px !important;
+
+                background: #087443 !important;
+                color: #ffffff !important;
+
+                border-radius: 11px !important;
+
+                font-size: 25px !important;
+                font-weight: 900 !important;
+            }
+
+            #memberDashboard .member-sidebar-brand-text {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                justify-content: center !important;
+
+                flex: 1 1 auto !important;
+                min-width: 0 !important;
+
+                gap: 3px !important;
+                white-space: nowrap !important;
+            }
+
+            #memberDashboard .member-sidebar-brand-text strong {
+                display: block !important;
+                color: #ffffff !important;
+                font-size: 16px !important;
+                font-weight: 850 !important;
+                letter-spacing: .7px !important;
+                line-height: 1.2 !important;
+            }
+
+            #memberDashboard .member-sidebar-brand-text small {
+                display: block !important;
+                color: #a9c8b9 !important;
+                font-size: 9px !important;
+                font-weight: 700 !important;
+                letter-spacing: .8px !important;
+                line-height: 1.3 !important;
+            }
+
+            #memberDashboard .member-sidebar-label {
+                display: block !important;
+                padding: 0 11px !important;
+                margin: 0 0 12px !important;
+                color: #91a8b8 !important;
+                font-size: 10px !important;
+                font-weight: 800 !important;
+                letter-spacing: 1.5px !important;
+                text-transform: uppercase !important;
+            }
+
+            #memberDashboard .member-navigation a {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+
+                width: 100% !important;
+                min-width: 0 !important;
+                min-height: 47px !important;
+
+                box-sizing: border-box !important;
+
+                padding: 11px 13px !important;
+                margin: 0 0 7px !important;
+
+                color: #d4e0e8 !important;
+                background: transparent !important;
+
+                border: none !important;
+                border-radius: 9px !important;
+
+                font-size: 13px !important;
+                font-weight: 650 !important;
+
+                text-align: left !important;
+                text-decoration: none !important;
+
+                transition: background .2s ease, color .2s ease !important;
+            }
+
+            #memberDashboard .member-navigation a > span {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+
+                flex: 0 0 24px !important;
+
+                width: 24px !important;
+                margin: 0 12px 0 0 !important;
+
+                font-size: 17px !important;
+                line-height: 1 !important;
+            }
+
+            #memberDashboard .member-navigation a > small {
+                display: inline-block !important;
+                color: inherit !important;
+                font-size: 13px !important;
+                font-weight: 650 !important;
+                line-height: 1.4 !important;
+            }
+
+            #memberDashboard .member-navigation a:hover,
+            #memberDashboard .member-navigation a.active {
+                color: #ffffff !important;
+                background: #087443 !important;
+            }
+
+            #memberDashboard .member-sidebar-footer {
+                display: block !important;
+                margin-top: auto !important;
+                padding-top: 18px !important;
+                border-top: 1px solid rgba(255, 255, 255, .15) !important;
+            }
+
+            #memberDashboard .member-sidebar-footer .member-logout-button {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+
+                width: 100% !important;
+                min-height: 46px !important;
+
+                padding: 11px 13px !important;
+
+                color: #ffffff !important;
+                background: rgba(255, 255, 255, .08) !important;
+
+                border: 1px solid rgba(255, 255, 255, .12) !important;
+                border-radius: 9px !important;
+
+                font-size: 13px !important;
+                font-weight: 700 !important;
+
+                cursor: pointer !important;
+            }
+
+            #memberDashboard .member-sidebar-footer .member-logout-button:hover {
+                background: #b42318 !important;
+                border-color: #b42318 !important;
+            }
+
+            #memberDashboard .member-sidebar-footer .logout-icon {
+                margin-right: 12px !important;
+                font-size: 18px !important;
+            }
+
+            #memberDashboard #mobileHomeHeader,
+            #memberDashboard #mobileScreenHeader,
+            #memberDashboard .mobile-screen-header,
+            #memberDashboard .mobile-inner-header {
+                display: none !important;
+            }
+
+            #memberDashboard .mobile-view-hidden {
+                display: revert !important;
+            }
+
+            #memberDashboard .dashboard-heading {
+                position: relative !important;
+            }
+
+            #memberDashboard .dashboard-account-actions {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-end !important;
+            }
+        }
+
+        /* =================================================
+           PHONE AND SMALL TABLET NAVIGATION
+        ================================================= */
+
+        @media screen and (max-width: 1023px) {
+
+            #memberDashboard .member-sidebar-brand,
+            #memberDashboard .member-sidebar-label,
+            #memberDashboard .member-sidebar-footer {
+                display: none !important;
+            }
+
+            #memberDashboard .desktop-sidebar-only {
+                display: none !important;
+            }
+        }
+
+        /* =================================================
+           SMALL PHONE LAYOUT
+        ================================================= */
+
+        @media (max-width: 480px) {
+
+            .dashboard-summary-cards,
+            .pension-summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .dashboard-summary-cards > .balance-card,
+            .pension-summary-grid > .balance-card {
+                grid-column: 1 / -1;
+            }
+
+            .dashboard-summary-cards > .dashboard-card,
+            .pension-summary-grid > .dashboard-card {
+                padding: 14px 10px;
+            }
+
+            .nexus-quick-actions {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 7px;
+                margin: 16px 0 22px;
+            }
+
+            .nexus-quick-actions .quick-action-item {
+                min-height: 92px;
+                padding: 10px 4px;
+                gap: 7px;
+                border-radius: 10px;
+            }
+
+            .quick-action-icon {
+                width: 38px;
+                height: 38px;
+                flex-basis: 38px;
+                border-radius: 10px;
+                font-size: 16px;
+            }
+
+            .quick-action-name {
+                font-size: 10px;
+            }
+
+            .wallet-action-tabs {
+                gap: 8px;
+            }
+
+            .wallet-action-tab {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+
+            .pension-page-heading {
+                align-items: flex-start;
+            }
+
+            .pension-heading-icon {
+                flex-basis: 44px;
+                width: 44px;
+                height: 44px;
+                font-size: 23px;
+            }
+
+            .nwp-pension-history-heading {
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .quick-action-name {
+                font-size: 9px;
+            }
+
+            .nexus-quick-actions {
+                gap: 5px;
+            }
+        }
+
+        
+/* =========================================
+   NEXUS QUICK ACTIONS - FINAL MOBILE DESIGN
+========================================= */
+
+.nexus-quick-actions .quick-action-item {
+    gap: 15px;
+}
+
+.nexus-quick-actions .quick-action-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 50%;
+}
+
+.nexus-quick-actions .quick-action-name {
+    margin-top: 0;
+    line-height: 1.4;
+}
+
+/* =========================================
+   FOCUSED WALLET ACTION VIEW
+========================================= */
+
+/* Hide every other dashboard section */
+#memberDashboard.wallet-action-focus > :not(#walletActionsCard) {
+    display: none !important;
+}
+
+/* Display only the selected wallet action card */
+#memberDashboard.wallet-action-focus > #walletActionsCard {
+    display: block !important;
+    width: 100% !important;
+    max-width: 850px !important;
+    margin: 25px auto !important;
+    padding: 25px !important;
+    box-sizing: border-box !important;
+}
+
+/* Hide the wallet introduction and tabs */
+#memberDashboard.wallet-action-focus #walletActionsCard > h3,
+#memberDashboard.wallet-action-focus #walletActionsCard > p,
+#memberDashboard.wallet-action-focus .wallet-action-tabs {
+    display: none !important;
+}
+
+/* Selected form panel */
+#memberDashboard.wallet-action-focus .wallet-action-panel {
+    width: 100%;
+    display: block;
+}
+
+/* Back to Dashboard button */
+.wallet-action-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 43px;
+    padding: 10px 17px;
+    margin-bottom: 25px;
+
+    background: #102b46;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.wallet-action-back-button:hover {
+    background: #087443;
+}
+
+/* Focused action heading */
+#memberDashboard.wallet-action-focus .wallet-action-panel > h3 {
+    margin-top: 0;
+    color: #102b46;
+}
+
+/* Mobile focused view */
+@media (max-width: 768px) {
+
+    .nexus-quick-actions .quick-action-item {
+        gap: 15px;
+    }
+
+    .nexus-quick-actions .quick-action-icon {
+        width: 45px;
+        height: 45px;
+        flex-basis: 45px;
+        border-radius: 50%;
+    }
+
+    .nexus-quick-actions .quick-action-name {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    #memberDashboard.wallet-action-focus > #walletActionsCard {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 10px auto !important;
+        padding: 18px 14px !important;
+    }
+
+    .wallet-action-back-button {
+        margin-bottom: 22px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 350px) {
+
+    .nexus-quick-actions .quick-action-item {
+        gap: 13px;
+    }
+
+    .nexus-quick-actions .quick-action-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        border-radius: 50%;
+    }
+
+    .nexus-quick-actions .quick-action-name {
+        font-size: 10px;
+    }
+}
+
+    
+/* =================================================
+   NEXUS PROFESSIONAL PROFILE SETTINGS
+================================================= */
+
+#memberProfile {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nwp-profile-header {
+    margin-bottom: 25px;
+}
+
+.nwp-profile-header h3 {
+    margin: 0 0 8px;
+    color: #102b46;
+    font-size: 23px;
+}
+
+.nwp-profile-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.nwp-profile-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.nwp-profile-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+    min-height: 100px;
+    padding: 19px;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid #e4ebe7;
+    border-radius: 13px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(16, 43, 70, .04);
+    transition: .2s ease;
+}
+
+.nwp-profile-option:hover {
+    border-color: #087443;
+    background: #f8fcf9;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(8, 116, 67, .08);
+}
+
+.nwp-profile-option:focus-visible {
+    outline: 3px solid #80c9a4;
+    outline-offset: 3px;
+}
+
+.nwp-profile-option-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 49px;
+    width: 49px;
+    height: 49px;
+    border-radius: 12px;
+    background: #e8f4ed;
+    color: #087443;
+    font-size: 20px;
+}
+
+.nwp-profile-option-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.nwp-profile-option-content strong {
+    display: block;
+    color: #102b46;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.nwp-profile-option-content small {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.nwp-profile-option-arrow {
+    color: #81909e;
+    font-size: 17px;
+}
+
+.nwp-profile-subpage {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nwp-profile-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 15px;
+    margin-bottom: 23px;
+    color: #ffffff;
+    background: #102b46;
+    border: 0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.nwp-profile-back:hover {
+    background: #087443;
+}
+
+.nwp-profile-subpage-heading {
+    margin-bottom: 22px;
+}
+
+.nwp-profile-subpage-heading h3 {
+    margin: 0 0 7px;
+    color: #102b46;
+    font-size: 21px;
+}
+
+.nwp-profile-subpage-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.nwp-profile-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.nwp-profile-information > div {
+    min-width: 0;
+    padding: 17px;
+    background: #f8faf9;
+    border: 1px solid #e5ece8;
+    border-radius: 10px;
+}
+
+.nwp-profile-information span {
+    display: block;
+    margin-bottom: 8px;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.nwp-profile-information strong {
+    display: block;
+    color: #102b46;
+    font-size: 14px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.nwp-profile-information .nwp-profile-full-width {
+    grid-column: 1 / -1;
+}
+
+.nwp-profile-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    margin-top: 18px;
+    background: #f1f7f3;
+    border: 1px solid #dcebe1;
+    border-radius: 10px;
+}
+
+.nwp-profile-notice-icon {
+    color: #087443;
+    font-size: 19px;
+}
+
+.nwp-profile-notice p {
+    margin: 0;
+    color: #435466;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.nwp-profile-legal-card,
+.nwp-profile-security-card,
+.nwp-profile-fingerprint-card {
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #ffffff;
+    border: 1px solid #e4ebe7;
+    border-radius: 12px;
+}
+
+.nwp-profile-legal-card h4,
+.nwp-profile-security-card h4,
+.nwp-profile-fingerprint-card h4 {
+    margin: 0 0 9px;
+    color: #102b46;
+    font-size: 15px;
+}
+
+.nwp-profile-legal-card p,
+.nwp-profile-security-card p,
+.nwp-profile-fingerprint-card p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.nwp-profile-status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 10px;
+    color: #946200;
+    background: #fff5dc;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+@media (max-width: 600px) {
+    .nwp-profile-menu {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .nwp-profile-option {
+        min-height: 88px;
+        padding: 15px;
+    }
+
+    .nwp-profile-information {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .nwp-profile-information .nwp-profile-full-width {
+        grid-column: auto;
+    }
+
+    .nwp-profile-header h3 {
+        font-size: 20px;
+    }
+}
+
+    
+/* =========================================
+   NEXUS PROFILE PASSWORD FORM
+========================================= */
+
+.nwp-password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e4ebe6;
+    border-radius: 12px;
+}
+
+.nwp-password-form h4 {
+    margin: 0 0 3px;
+    color: #102b46;
+    font-size: 16px;
+}
+
+.nwp-password-form > p:not(.nwp-password-hint) {
+    margin: 0 0 8px;
+    color: #718078;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.nwp-password-form label {
+    color: #34465a;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.nwp-password-form input {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    box-sizing: border-box;
+    border: 1px solid #dce5df;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #102b46;
+    font-size: 13px;
+}
+
+.nwp-password-form input:focus {
+    outline: none;
+    border-color: #087443;
+    box-shadow: 0 0 0 3px rgba(8, 116, 67, 0.10);
+}
+
+.nwp-password-hint {
+    color: #829087;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 3px 0 8px;
+}
+
+#memberPasswordChangeMessage {
+    min-height: 18px;
+    margin: 3px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#memberPasswordChangeButton {
+    align-self: flex-start;
+    min-width: 145px;
+}
+
+#memberPasswordChangeButton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* FINGERPRINT DISPLAY */
+
+.nwp-profile-fingerprint-content {
+    text-align: center;
+    padding: 20px 15px;
+}
+
+.nwp-profile-fingerprint-icon {
+    font-size: 65px;
+    color: #087443;
+}
+
+.nwp-profile-fingerprint-content h4 {
+    margin-top: 18px;
+    color: #102b46;
+}
+
+.nwp-profile-fingerprint-content p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .nwp-password-form {
+        padding: 17px;
+    }
+
+    #memberPasswordChangeButton {
+        width: 100%;
+    }
+}
+
+        
+    </style>
 </head>
-<body>
 
-<!-- ================= PUBLIC SITE ================= -->
-<div class="site" id="site">
-<header>
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Nexus Wealth Partners home"><i>N</i><span>Nexus<small>Wealth Partners</small></span></a>
-    <nav class="main" aria-label="Main">
-      <a href="#about">About</a><a href="#why">Why Nexus</a><a href="#plans">Savings plans</a><a href="#faq">FAQ</a>
-    </nav>
-    <div class="btns"><a class="btn l" href="#member">Log in</a><a class="btn g" href="#join">Open an account</a></div>
-  </div>
-</header>
+<body class="account-page">
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Save a little each day. <em>Retire on your terms.</em></h1>
-        <p class="lead">One membership with a wallet for everyday money, savings plans that fit your income, and a separate pension nobody can dip into by accident.</p>
-        <div class="btns">
-          <a class="btn g" href="#join">Open an account</a>
-          <a class="btn o" href="#plans">See savings plans</a>
+    <!-- =================================================
+         ACCOUNT HEADER
+    ================================================== -->
+
+    <header id="websiteHeader" class="public-header">
+
+        <div class="brand-area">
+            <a href="index.html" class="brand-logo">
+                <span class="brand-symbol">N</span>
+
+                <span class="brand-text">
+                    <strong>NEXUS</strong>
+                    <small>WEALTH PARTNERS</small>
+                </span>
+            </a>
         </div>
-        <div class="trust">Free to join. Deposit and withdraw with mobile money.</div>
-      </div>
-      <div class="stack" aria-label="Your three accounts">
-        <div class="acct"><span class="n">👛</span><span><b>Wallet</b><small>Spend and move money</small></span><span class="v">GH₵ 3,420</span></div>
-        <div class="acct"><span class="n">🌱</span><span><b>Savings</b><small>Earning 8.5% a year</small></span><span class="v">GH₵ 12,800</span></div>
-        <div class="acct pen"><span class="n">🔒</span><span><b>Pension</b><small>Locked until retirement</small></span><span class="v">GH₵ 31,995</span></div>
-        <p>Example balances for illustration.</p>
-      </div>
-    </div>
-  </section>
 
-  <section class="s w" id="about">
-    <div class="wrap">
-      <div class="head"><h2>Three accounts, each with one job</h2><p>Keeping them apart makes it easier to spend what you plan to spend and leave the rest alone.</p></div>
-      <div class="three">
-        <div class="card"><div class="ic">👛</div><h3>Wallet</h3><p>Top up from MTN, Telecel or AirtelTigo and withdraw back the same way, any time.</p></div>
-        <div class="card"><div class="ic">🌱</div><h3>Savings</h3><p>Move money from your wallet into a plan. Interest is added to your balance every month.</p></div>
-        <div class="card"><div class="ic">🔒</div><h3>Pension</h3><p>A separate account for retirement. It cannot be withdrawn early, so it keeps growing.</p></div>
-      </div>
-    </div>
-  </section>
+        <nav class="public-navigation" aria-label="Account Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#savings">Savings Plans</a></li>
+            </ul>
+        </nav>
 
-  <section class="s" id="why">
-    <div class="wrap">
-      <div class="head"><h2>Why members choose Nexus</h2></div>
-      <div class="list">
-        <div><b>1</b><span><h3>Start with any amount</h3><p>No minimum deposit. Put in GH₵ 5 or GH₵ 500.</p></span></div>
-        <div><b>2</b><span><h3>Clear statements</h3><p>Every deposit, withdrawal and interest payment is listed in your account.</p></span></div>
-        <div><b>3</b><span><h3>Pension kept separate</h3><p>Your retirement money sits apart from daily spending.</p></span></div>
-        <div><b>4</b><span><h3>Help in plain language</h3><p>Ask a question and get an answer without the jargon.</p></span></div>
-      </div>
-    </div>
-  </section>
+        <div class="header-actions">
+            <a href="#login" class="header-login">Login</a>
+        </div>
 
-  <section class="s w" id="plans">
-    <div class="wrap">
-      <div class="head"><h2>Pick the plan that matches your income</h2><p>Paid daily, weekly or monthly? There is a plan for it.</p></div>
-      <div class="four">
-        <div class="card plan"><div class="ic">☀️</div><span class="fq">Daily</span><h3>Daily saver</h3><p>Set aside small amounts from daily trading income.</p><a class="btn l" href="#join">Start saving</a></div>
-        <div class="card plan"><div class="ic">📅</div><span class="fq">Weekly</span><h3>Weekly saver</h3><p>One steady deposit each week, timed to payday.</p><a class="btn l" href="#join">Start saving</a></div>
-        <div class="card plan"><div class="ic">🗓️</div><span class="fq">Monthly</span><h3>Monthly saver</h3><p>A larger monthly amount for salary earners.</p><a class="btn l" href="#join">Start saving</a></div>
-        <div class="card plan feat"><div class="ic">🔒</div><span class="fq">Long term</span><h3>Pension plan</h3><p>Regular contributions locked in for retirement.</p><a class="btn" href="#join">Plan for retirement</a></div>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <section class="s" id="faq">
-    <div class="wrap">
-      <div class="head"><h2>Questions members ask</h2></div>
-      <div class="faq">
-        <details><summary>How do I add money?</summary><p>Choose Deposit in your wallet, enter an amount and approve the prompt on your phone.</p></details>
-        <details><summary>Can I withdraw from my pension?</summary><p>Not before retirement age. That is what keeps it separate from your wallet and savings.</p></details>
-        <details><summary>How often is interest paid?</summary><p>Interest on savings is added to your balance at the end of each month.</p></details>
-        <details><summary>Which mobile money networks work?</summary><p>MTN Mobile Money, Telecel Cash and AirtelTigo Money, plus bank transfer.</p></details>
-      </div>
-    </div>
-  </section>
+    <!-- =================================================
+         ACCOUNT CONTENT
+    ================================================== -->
 
-  <div class="wrap" id="join">
-    <div class="cta"><div><h2>Open your account in minutes</h2><p>All you need is your phone number and an ID.</p></div><a class="btn g" href="#join">Open an account</a></div>
-  </div>
-</main>
+    <main id="accountMain">
 
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div><a class="logo" href="#top"><i>N</i><span>Nexus<small>Wealth Partners</small></span></a><p style="margin-top:16px">Savings, a wallet and a separate pension for everyday people.</p></div>
-      <div><h3>Explore</h3><ul><li><a href="#about">About</a></li><li><a href="#plans">Savings plans</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h3>Members</h3><ul><li><a href="#member">Log in</a></li><li><a href="#join">Open an account</a></li><li><a href="#help">Help</a></li></ul></div>
+        <!-- REGISTRATION -->
+
+        <section id="register" class="auth-screen">
+
+            <div class="auth-card-header">
+                <div class="auth-brand-icon">N</div>
+
+                <span class="auth-welcome-label">
+                    JOIN NEXUS WEALTH PARTNERS
+                </span>
+
+                <h2>Create Your Account</h2>
+                <p>Start building better financial habits today.</p>
+            </div>
+
+            <form id="registrationForm">
+
+                <label for="registerName">Full Name</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="registerEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="registerPhone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="registerPhone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    autocomplete="tel"
+                    required
+                >
+
+                <label for="registerPassword">Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    name="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="submit">Create Account</button>
+
+                <p class="auth-switch-text">
+                    Already have an account?
+                    <a href="#login" class="auth-switch-link">Login</a>
+                </p>
+
+                <button
+                    type="button"
+                    class="back-home-btn"
+                    onclick="window.location.href='index.html'"
+                >
+                    Back to Home
+                </button>
+
+            </form>
+        </section>
+
+        <!-- LOGIN -->
+
+        <section id="login" class="auth-screen">
+
+            <div class="auth-card-header">
+                <div class="auth-brand-icon">N</div>
+
+                <span class="auth-welcome-label">
+                    WELCOME TO NEXUS
+                </span>
+
+                <h2>Welcome Back</h2>
+                <p>Sign in to access your financial dashboard.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <p class="forgot-password-link">
+                    <a href="#forgotPassword">Forgot Password?</a>
+                </p>
+
+                <button type="submit">Login to Your Account</button>
+
+                <p class="auth-switch-text">
+                    Don't have an account?
+                    <a href="#register" class="auth-switch-link">Sign Up</a>
+                </p>
+
+                <button
+                    type="button"
+                    class="back-home-btn"
+                    onclick="window.location.href='index.html'"
+                >
+                    Back to Home
+                </button>
+
+            </form>
+        </section>
+
+        <!-- FORGOT PASSWORD -->
+
+        <section id="forgotPassword" class="auth-screen">
+
+            <div class="auth-card-header">
+                <div class="auth-brand-icon">N</div>
+
+                <span class="auth-welcome-label">
+                    ACCOUNT RECOVERY
+                </span>
+
+                <h2>Reset Your Password</h2>
+
+                <p>
+                    Enter the email address associated with your account
+                    to request a password reset.
+                </p>
+            </div>
+
+            <form id="forgotPasswordForm">
+
+                <label for="resetEmail">Registered Email Address</label>
+
+                <input
+                    type="email"
+                    id="resetEmail"
+                    name="email"
+                    placeholder="Enter your registered email"
+                    autocomplete="email"
+                    required
+                >
+
+                <button type="submit">Request Password Reset</button>
+
+                <p class="auth-switch-text">
+                    Remembered your password?
+                    <a href="#login" class="auth-switch-link">Login</a>
+                </p>
+
+                <button
+                    type="button"
+                    class="back-home-btn"
+                    onclick="window.location.href='index.html'"
+                >
+                    Back to Home
+                </button>
+
+            </form>
+        </section>
+
+        
+<!-- =================================================
+     MEMBER DASHBOARD
+================================================== -->
+
+<section id="memberDashboard" class="member-dashboard">
+
+    <div
+        id="mobileHomeHeader"
+        class="mobile-screen-header home-mobile-header"
+    ></div>
+
+    <div
+        class="mobile-screen-header mobile-inner-header"
+        id="mobileScreenHeader"
+    >
+        <button
+            type="button"
+            id="mobileBackButton"
+            aria-label="Back to dashboard home"
+        >
+            &#8592;
+        </button>
+
+        <h2 id="mobileScreenTitle">Transactions</h2>
     </div>
-    <div class="legal">© 2026 Nexus Wealth Partners. All rights reserved.</div>
-  </div>
-</footer>
+
+    <!-- DASHBOARD HEADING -->
+
+    <div class="dashboard-heading home-dashboard-content">
+
+        <div class="dashboard-welcome">
+
+            <h2>
+                Hello,
+                <span id="memberFirstName">Member</span> 👋
+            </h2>
+
+            <p>Here is an overview of your account.</p>
+
+            <p>
+                Member ID:
+                <span id="memberId">NWP001</span>
+            </p>
+
+        </div>
+
+        <!-- NOTIFICATION AND LOGOUT ACTIONS -->
+
+        <div class="dashboard-account-actions">
+
+            <!-- NOTIFICATIONS -->
+
+            <div class="notification-area">
+
+                <button
+                    type="button"
+                    id="notificationButton"
+                    class="notification-button"
+                    aria-label="Open notifications"
+                    aria-expanded="false"
+                    aria-controls="notificationMenu"
+                >
+                    <span class="notification-bell-icon">🔔</span>
+
+                    <span
+                        id="notificationCount"
+                        class="notification-count"
+                        hidden
+                    >0</span>
+                </button>
+
+                <div
+                    id="notificationMenu"
+                    class="notification-menu"
+                    hidden
+                >
+
+                    <div class="notification-menu-header">
+
+                        <h3>Notifications</h3>
+
+                        <button
+                            type="button"
+                            id="markAllNotifications"
+                        >
+                            Mark all as read
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="notificationList"
+                        class="notification-list"
+                    >
+                        <div class="empty-notifications">
+                            <span>🔔</span>
+                            <p>No notifications yet.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- LOGOUT BUTTON -->
+
+            <button
+                type="button"
+                id="memberHeaderLogoutButton"
+                class="member-logout-button"
+                onclick="logoutMember()"
+                aria-label="Log out of your member account"
+            >
+                <span class="logout-icon" aria-hidden="true">
+                    <i class="fas fa-right-from-bracket"></i>
+                </span>
+
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </div>
+
+
+            <!-- =================================================
+               FINANCIAL SUMMARY AND QUICK ACTIONS
+            ================================================== -->
+
+<div class="dashboard-cards dashboard-summary-cards home-dashboard-content">
+
+    <!-- MY WALLET BALANCE -->
+
+    <article class="dashboard-card balance-card">
+        <span class="card-icon">👛</span>
+        <p>My Wallet Balance</p>
+        <h3 id="walletBalance">GHS 0.00</h3>
+        <small>Your current wallet balance</small>
+    </article>
+
+    <!-- =================================================
+         NEXUS QUICK ACTIONS
+         Positioned directly below My Wallet Balance
+    ================================================== -->
+
+    <div class="nexus-quick-actions">
+
+        <button
+            type="button"
+            class="quick-action-item"
+            data-wallet-action="deposit"
+            aria-label="Open deposit"
+        >
+            <span class="quick-action-icon deposit-icon">
+                <i class="fas fa-wallet" aria-hidden="true"></i>
+            </span>
+
+            <span class="quick-action-name">Deposit</span>
+        </button>
+
+        <button
+            type="button"
+            class="quick-action-item"
+            data-wallet-action="withdraw"
+            aria-label="Open withdrawal"
+        >
+            <span class="quick-action-icon withdrawal-icon">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </span>
+
+            <span class="quick-action-name">Withdrawal</span>
+        </button>
+
+        <button
+            type="button"
+            class="quick-action-item"
+            data-wallet-action="insurance"
+            aria-label="Insurance currently unavailable"
+            disabled
+        >
+            <span class="quick-action-icon insurance-icon">
+                <i class="fas fa-shield-alt" aria-hidden="true"></i>
+            </span>
+
+            <span class="quick-action-name">Insurance</span>
+        </button>
+
+        <button
+            type="button"
+            class="quick-action-item"
+            data-wallet-action="loan"
+            aria-label="Loan currently unavailable"
+            disabled
+        >
+            <span class="quick-action-icon loan-icon">
+                <i class="fas fa-hand-holding-usd" aria-hidden="true"></i>
+            </span>
+
+            <span class="quick-action-name">Loan</span>
+        </button>
+
+        <button
+            type="button"
+            class="quick-action-item"
+            data-wallet-action="pay bills"
+            aria-label="Pay Bills currently unavailable"
+            disabled
+        >
+            <span class="quick-action-icon loan-icon">
+                <i class="fas fa-hand-holding-usd" aria-hidden="true"></i>
+            </span>
+
+            <span class="quick-action-name">Pay Bills</span>
+        </button>
+
+
+    </div>
+
+    <!-- TOTAL DEPOSITS -->
+
+    <article class="dashboard-card">
+        <span class="card-icon">📥</span>
+        <p>Total Deposits</p>
+        <h3 id="walletTotalDeposits">GHS 0.00</h3>
+        <small>Your confirmed deposits</small>
+    </article>
+
+    <!-- TOTAL WITHDRAWALS -->
+
+    <article class="dashboard-card">
+        <span class="card-icon">📤</span>
+        <p>Total Withdrawals</p>
+        <h3 id="walletTotalWithdrawals">GHS 0.00</h3>
+        <small>Your completed withdrawals</small>
+    </article>
+
+    <!-- PENDING WITHDRAWALS -->
+
+    <article class="dashboard-card pending-wallet-card">
+        <span class="card-icon">⏳</span>
+        <p>Pending Withdrawal</p>
+        <h3 id="walletPendingWithdrawals">GHS 0.00</h3>
+        <small>
+            Money reserved for pending and processing requests
+        </small>
+    </article>
+
+    <!-- TOTAL PENSION BALANCE -->
+
+    <article class="dashboard-card">
+        <span class="card-icon">🏛️</span>
+        <p>Total Pension Balance</p>
+        <h3 id="memberPensionBalance">GH₵0.00</h3>
+        <small>Your separate Pension account balance</small>
+    </article>
+
 </div>
 
-<!-- ================= MEMBER DASHBOARD ================= -->
-<div class="app" id="app" hidden>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h16a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h12"/><circle cx="16.5" cy="14" r="1.2"/></symbol>
-  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M17 7.5c-1-1.5-3-2-5-2s-4.5 1-4.5 3 2 2.5 4.5 3 4.5 1 4.5 3-2.500 3-4.500 3-4-.5-5-2"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></symbol>
-  <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/></symbol>
-  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a2 2 0 00-2 2v12a2 2 0 002 2h4M16 8l4 4-4 4M20 12H9"/></symbol>
-</svg>
+            <!-- CUSTOMER SUPPORT BUTTON -->
 
-<aside class="side" aria-label="Member navigation">
-  <div class="brand"><div class="mark">N</div><div><b>Nexus</b><span>Wealth Partners</span></div></div>
-  <nav class="nav">
-    <a href="#home"><svg><use href="#i-home"/></svg>Overview</a>
-    <a href="#wallet"><svg><use href="#i-wallet"/></svg>Wallet</a>
-    <a href="#savings"><svg><use href="#i-save"/></svg>Savings</a>
-    <a href="#pension"><svg><use href="#i-pen"/></svg>Pension</a>
-  </nav>
-  <button class="out" type="button"><svg><use href="#i-out"/></svg>Log out</button>
-</aside>
+            <button
+                type="button"
+                id="floatingSupportButton"
+                class="floating-support-button"
+                aria-label="Open Customer Support"
+                title="Contact Customer Support"
+            >
+                <span aria-hidden="true">💬</span>
+                <small>Support</small>
+            </button>
 
-<nav class="tabbar" aria-label="Member navigation">
-  <a href="#home"><svg><use href="#i-home"/></svg>Overview</a>
-  <a href="#wallet"><svg><use href="#i-wallet"/></svg>Wallet</a>
-  <a href="#savings"><svg><use href="#i-save"/></svg>Savings</a>
-  <a href="#pension"><svg><use href="#i-pen"/></svg>Pension</a>
-</nav>
+            <!-- MEMBER SIDEBAR NAVIGATION -->
 
-<main>
-  <header class="top">
-    <div><h1 id="title">Good afternoon, Ama</h1><p id="lede">Here is where your money stands today.</p></div>
-    <button class="eye" id="eye" type="button" aria-pressed="false">Hide balances</button>
-  </header>
+            <nav
+                class="member-navigation"
+                aria-label="Member Dashboard Navigation"
+            >
 
-  <!-- OVERVIEW -->
-  <section class="view" id="v-home">
-    <div class="hero">
-      <small>Total across all accounts</small>
-      <div class="amt"><span>GH₵</span><b class="m" data-v="48215.60">48,215.60</b></div>
-      <div class="sub">Up GH₵ 1,240.00 since 1 December</div>
-      <div class="split">
-        <a href="#wallet"><small>Wallet</small><b class="m" data-v="3420.50">GH₵ 3,420.50</b><div class="bar"><i style="width:7%"></i></div></a>
-        <a href="#savings"><small>Savings</small><b class="m" data-v="12800">GH₵ 12,800.00</b><div class="bar"><i style="width:27%"></i></div></a>
-        <a href="#pension"><small>Pension (locked)</small><b class="m" data-v="31995.10">GH₵ 31,995.10</b><div class="bar"><i style="width:66%"></i></div></a>
-      </div>
+                <div class="member-sidebar-brand">
+
+                    <span class="member-sidebar-logo" aria-label="NEXUS logo">
+                        N
+                    </span>
+
+                    <div class="member-sidebar-brand-text">
+                        <strong>NEXUS</strong>
+                        <small>WEALTH PARTNERS</small>
+                    </div>
+
+                </div>
+
+                <div class="member-sidebar-menu">
+
+                    <div class="member-sidebar-label">
+                        MAIN MENU
+                    </div>
+
+                    <a
+                        href="#memberDashboard"
+                        data-screen="home"
+                        class="active"
+                    >
+                        <span aria-hidden="true">🏠</span>
+                        <small>Home</small>
+                    </a>
+
+                    <a
+                        href="#memberTransactions"
+                        data-screen="transactions"
+                    >
+                        <span aria-hidden="true">📄</span>
+                        <small>Transactions</small>
+                    </a>
+
+                    <a
+                        href="#pendingWithdrawals"
+                        data-screen="pendingWithdrawals"
+                        class="desktop-sidebar-only"
+                    >
+                        <span aria-hidden="true">⏳</span>
+                        <small>Pending Withdrawals</small>
+                    </a>
+
+                    <a
+                        href="#memberSavings"
+                        data-screen="savings"
+                    >
+                        <span aria-hidden="true">💰</span>
+                        <small>Savings</small>
+                    </a>
+
+                    <a
+                        href="#memberPension"
+                        data-screen="pension"
+                    >
+                        <span aria-hidden="true">🏛️</span>
+                        <small>Pension</small>
+                    </a>
+
+                    <a
+                        href="#memberProfile"
+                        data-screen="profile"
+                    >
+                        <span aria-hidden="true">👤</span>
+                        <small>Profile</small>
+                    </a>
+
+                    <a
+                        href="#memberSupport"
+                        data-screen="support"
+                        class="desktop-sidebar-only"
+                    >
+                        <span aria-hidden="true">💬</span>
+                        <small>Customer Support</small>
+                    </a>
+
+                </div>
+
+                <div class="member-sidebar-footer">
+
+                    <button
+                        type="button"
+                        id="memberLogoutButton"
+                        class="member-logout-button"
+                        aria-label="Log out of your member account"
+                    >
+                        <span class="logout-icon" aria-hidden="true">↪</span>
+                        <span>Logout</span>
+                    </button>
+
+                </div>
+
+            </nav>
+
+            <!-- =================================================
+                 WALLET ACTIONS CARD
+            ================================================== -->
+
+            <section
+                id="walletActionsCard"
+                class="dashboard-panel home-dashboard-content wallet-actions-card"
+            >
+
+                <h3>Wallet Actions</h3>
+
+                <p>
+                    Deposit money into your Savings wallet or make a
+                    contribution to your separate Pension account.
+                </p>
+
+                <div
+                    class="wallet-action-tabs"
+                    role="tablist"
+                    aria-label="Wallet actions"
+                >
+
+                    <button
+                        type="button"
+                        id="depositTabButton"
+                        class="wallet-action-tab active"
+                        data-wallet-action="deposit"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="depositFunds"
+                    >
+                        ➕ Deposit Money
+                    </button>
+
+                    <button
+                        type="button"
+                        id="withdrawTabButton"
+                        class="wallet-action-tab"
+                        data-wallet-action="withdraw"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="withdrawFunds"
+                    >
+                        📤 Withdraw Money
+                    </button>
+
+                </div>
+
+                <!-- DEPOSIT PANEL -->
+
+                <section
+                    id="depositFunds"
+                    class="wallet-action-panel"
+                    role="tabpanel"
+                    aria-labelledby="depositTabButton"
+                >
+
+                    <h3>Deposit Money</h3>
+
+                    <p>
+                        Choose whether you want to deposit into your Savings
+                        wallet or your Pension account.
+                    </p>
+
+                    <div class="available-balance-card">
+                        <span>Current Savings Wallet Balance</span>
+                        <h2 id="depositCurrentBalance">GH₵0.00</h2>
+                    </div>
+
+                    <form id="depositForm">
+
+                        <label for="depositDestination">
+                            Deposit Destination
+                        </label>
+
+                        <select
+                            id="depositDestination"
+                            name="destination"
+                            required
+                        >
+                            <option value="">Select where you want to deposit</option>
+                            <option value="savings">Savings Account</option>
+                            <option value="pension">Pension Account</option>
+                        </select>
+
+                        <p
+                            id="depositDestinationNotice"
+                            aria-live="polite"
+                        >
+                            Select a destination to continue.
+                        </p>
+
+                        <label for="depositAmount">
+                            Amount (GH₵)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="depositAmount"
+                            name="amount"
+                            min="1"
+                            max="100000"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            required
+                        >
+
+                        <!-- SAVINGS PAYMENT DETAILS -->
+
+                        <div id="depositPaymentDetails" hidden>
+
+                            <label for="depositMethod">
+                                Savings Deposit Method
+                            </label>
+
+                            <select id="depositMethod" name="method">
+                                <option value="">Select Deposit Method</option>
+                                <option value="mtn_momo">MTN Mobile Money</option>
+                                <option value="telecel_cash">Telecel Cash</option>
+                                <option value="at_money">AT Money</option>
+                            </select>
+
+                            <label for="depositPhone">
+                                Mobile Money Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="depositPhone"
+                                name="phone"
+                                placeholder="Enter mobile money number"
+                                autocomplete="tel"
+                            >
+
+                        </div>
+
+                        <!-- PENSION PAYMENT DETAILS -->
+
+                        <div id="depositPensionDetails" hidden>
+
+                            <div
+                                class="nexus-pension-notice nexus-pension-notice--simulation"
+                                role="note"
+                            >
+                                <div
+                                    class="nexus-pension-notice__icon"
+                                    aria-hidden="true"
+                                >
+                                    &#9432;
+                                </div>
+
+                                <div class="nexus-pension-notice__content">
+
+                                    <h4 class="nexus-pension-notice__title">
+                                        Pension Test Payment
+                                    </h4>
+
+                                    <p class="nexus-pension-notice__text">
+                                        Pension contributions currently use
+                                        Paystack Test Mode for controlled testing.
+                                    </p>
+
+                                    <p class="nexus-pension-notice__text">
+                                        Your Pension balance is credited only after
+                                        the server verifies a successful payment.
+                                        The full verified contribution is posted
+                                        to your main Pension balance.
+                                    </p>
+
+                                    <p class="nexus-pension-notice__text">
+                                        Real-money Pension operations remain disabled.
+                                    </p>
+
+                                </div>
+                            </div>
+
+                            <label for="pensionDepositMethod">
+                                Pension Mobile Money Network
+                            </label>
+
+                            <select
+                                id="pensionDepositMethod"
+                                name="pensionMethod"
+                            >
+                                <option value="">Select Mobile Money Network</option>
+                                <option value="mtn_momo">MTN Mobile Money</option>
+                                <option value="telecel_cash">Telecel Cash</option>
+                                <option value="at_money">AT Money</option>
+                            </select>
+
+                            <label for="pensionDepositPhone">
+                                Pension Mobile Money Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="pensionDepositPhone"
+                                name="pensionPhone"
+                                placeholder="Enter 10-digit mobile money number"
+                                autocomplete="tel"
+                                inputmode="numeric"
+                                maxlength="10"
+                            >
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="depositSubmitButton"
+                        >
+                            Continue
+                        </button>
+
+                    </form>
+
+                    <p>
+                        Savings and Pension payments are processed separately.
+                        Pension contributions require successful server-side
+                        payment verification before the account is credited.
+                    </p>
+
+                </section>
+
+                <!-- WITHDRAWAL PANEL -->
+
+                <section
+                    id="withdrawFunds"
+                    class="wallet-action-panel"
+                    role="tabpanel"
+                    aria-labelledby="withdrawTabButton"
+                    hidden
+                >
+
+                    <h3>Withdraw from My Wallet</h3>
+
+                    <p>
+                        Submit a request to withdraw money from your Savings wallet.
+                    </p>
+
+                    <div class="available-balance-card">
+                        <span>Available Wallet Balance</span>
+                        <h2 id="availableBalance">GHS 0.00</h2>
+                    </div>
+
+                    <form id="withdrawalForm">
+
+                        <label for="withdrawAmount">
+                            Amount to Withdraw (GHS)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="withdrawAmount"
+                            name="amount"
+                            min="1"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            required
+                        >
+
+                        <label for="withdrawMethod">
+                            Withdrawal Method
+                        </label>
+
+                        <select id="withdrawMethod" name="method" required>
+                            <option value="">Select Withdrawal Method</option>
+                            <option value="mtn_momo">MTN Mobile Money</option>
+                            <option value="telecel_cash">Telecel Cash</option>
+                            <option value="at_money">AT Money</option>
+                            <option value="bank">Bank Account</option>
+                        </select>
+
+                        <label for="withdrawAccountName">
+                            Recipient / Account Holder Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="withdrawAccountName"
+                            name="accountName"
+                            placeholder="Enter the registered account name"
+                            autocomplete="name"
+                            required
+                        >
+
+                        <label for="withdrawPhone">
+                            Mobile Money Number / Bank Account Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="withdrawPhone"
+                            name="phone"
+                            placeholder="Enter mobile money / bank account number"
+                            required
+                        >
+
+                        <label for="withdrawNote">Note (Optional)</label>
+
+                        <textarea
+                            id="withdrawNote"
+                            name="note"
+                            placeholder="Enter additional information"
+                        ></textarea>
+
+                        <button type="submit">
+                            Submit Withdrawal Request
+                        </button>
+
+                    </form>
+
+                    <div class="withdrawal-rules">
+                        <h3>Withdrawal Rules</h3>
+
+                        <ul>
+                            <li>Withdrawal requests are subject to approval.</li>
+                            <li>Withdrawals must not exceed the available balance.</li>
+                            <li>Ensure the recipient's name and account number are correct.</li>
+                            <li>All transactions must be recorded.</li>
+                        </ul>
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- =================================================
+                 SAVINGS OVERVIEW
+            ================================================== -->
+
+            <div class="dashboard-content-grid home-dashboard-content">
+
+                <section class="dashboard-panel savings-overview-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Savings Overview</h3>
+                            <p>Monitor your savings progress.</p>
+                        </div>
+                    </div>
+
+                    <div class="savings-overview-content">
+
+                        <div class="savings-progress-circle">
+                            <div class="progress-inner">
+                                <strong id="savingsProgress">0%</strong>
+                                <small>Target achieved</small>
+                            </div>
+                        </div>
+
+                        <div class="savings-target-details">
+
+                            <div>
+                                <span>Target</span>
+                                <strong id="savingsTarget">GHS 0.00</strong>
+                            </div>
+
+                            <div>
+                                <span>Saved</span>
+                                <strong id="savingsTotal">GHS 0.00</strong>
+                            </div>
+
+                            <div>
+                                <span>Total Deposits</span>
+                                <strong id="totalDeposits">GHS 0.00</strong>
+                            </div>
+
+                            <div>
+                                <span>Total Profits</span>
+                                <strong id="totalProfits">GHS 0.00</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="dashboard-panel account-information">
+
+                    <h3>Account Information</h3>
+                    <p>Keep track of your savings account.</p>
+
+                    <div class="information-item">
+                        <span>Account Type</span>
+                        <strong>Member Savings</strong>
+                    </div>
+
+                    <div class="information-item">
+                        <span>Account Status</span>
+                        <strong id="accountStatus" class="account-status">
+                            Active
+                        </strong>
+                    </div>
+
+                    <div class="information-item">
+                        <span>Member ID</span>
+                        <strong id="accountMemberId">NWP001</strong>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- PENDING WITHDRAWALS -->
+
+            <section id="pendingWithdrawals" class="dashboard-panel">
+
+                <h3>Pending Withdrawals</h3>
+
+                <p>
+                    Track withdrawal requests that have not yet
+                    been completed.
+                </p>
+
+                <div class="pending-withdrawal-summary">
+                    <span>Total Reserved</span>
+                    <strong id="pendingWithdrawalTotal">GHS 0.00</strong>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Amount</th>
+                                <th>Payment Method</th>
+                                <th>Date Requested</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="pendingWithdrawalList">
+                            <tr>
+                                <td colspan="4">No pending withdrawals.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+                 TRANSACTION HISTORY
+            ================================================== -->
+
+            <section id="memberTransactions" class="dashboard-panel">
+
+                <div class="mobile-page-heading">
+
+                    <button
+                        type="button"
+                        class="mobile-back-button"
+                        onclick="showMobileDashboardScreen('home')"
+                        aria-label="Back to dashboard"
+                    >
+                        &#8592;
+                    </button>
+
+                    <h2>Transactions</h2>
+
+                </div>
+
+                <h3 class="desktop-page-heading">My Transactions</h3>
+
+                <p>
+                    View, filter and download your transaction statements.
+                </p>
+
+                <div class="transaction-filters" id="transactionFilters">
+
+                    <button type="button" class="active" data-filter="all">
+                        All
+                    </button>
+
+                    <button type="button" data-filter="deposit">
+                        Deposits
+                    </button>
+
+                    <button type="button" data-filter="withdrawal">
+                        Withdrawals
+                    </button>
+
+                </div>
+
+                <div class="statement-filters">
+
+                    <div class="statement-filter-group">
+                        <label for="statementDatePreset">Date period</label>
+
+                        <select id="statementDatePreset">
+                            <option value="all">All dates</option>
+                            <option value="today">Today</option>
+                            <option value="yesterday">Yesterday</option>
+                            <option value="last7">Last 7 days</option>
+                            <option value="last30">Last 30 days</option>
+                            <option value="custom">Custom date range</option>
+                        </select>
+                    </div>
+
+                    <div id="customStatementDates" hidden>
+
+                        <div class="statement-filter-group">
+                            <label for="statementStartDate">Start date</label>
+                            <input type="date" id="statementStartDate">
+                        </div>
+
+                        <div class="statement-filter-group">
+                            <label for="statementEndDate">End date</label>
+                            <input type="date" id="statementEndDate">
+                        </div>
+
+                    </div>
+
+                    <div class="statement-filter-group">
+                        <label for="statementStatus">Transaction status</label>
+
+                        <select id="statementStatus">
+                            <option value="all">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="successful">Successful</option>
+                            <option value="completed">Completed</option>
+                            <option value="failed">Failed</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="reversed">Reversed</option>
+                        </select>
+                    </div>
+
+                    <div class="statement-filter-group">
+                        <label for="statementReferenceSearch">
+                            Search reference
+                        </label>
+
+                        <input
+                            type="search"
+                            id="statementReferenceSearch"
+                            placeholder="Enter transaction reference"
+                        >
+                    </div>
+
+                    <div class="statement-filter-actions">
+                        <button type="button" id="applyStatementFilters">
+                            Apply Filters
+                        </button>
+
+                        <button type="button" id="resetStatementFilters">
+                            Reset Filters
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="statement-summary">
+
+                    <div class="statement-summary-card">
+                        <span>Total Deposits</span>
+                        <strong id="statementTotalDeposits">GH₵0.00</strong>
+                    </div>
+
+                    <div class="statement-summary-card">
+                        <span>Wallet Debits</span>
+                        <strong id="statementTotalWithdrawals">GH₵0.00</strong>
+                    </div>
+
+                    <div class="statement-summary-card">
+                        <span>Matching Transactions</span>
+                        <strong id="statementTransactionCount">0</strong>
+                    </div>
+
+                </div>
+
+                <div class="statement-export-actions">
+                    <button type="button" id="downloadStatementPDF">
+                        Download PDF
+                    </button>
+
+                    <button type="button" id="downloadStatementExcel">
+                        Download Excel
+                    </button>
+                </div>
+
+                <p id="statementFilterMessage" aria-live="polite"></p>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction</th>
+                                <th>Reference</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Receipt</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList">
+                            <tr>
+                                <td colspan="6">No transactions available.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- MONTHLY SAVINGS -->
+
+            <section id="memberSavings" class="dashboard-panel">
+
+                <div class="mobile-page-heading">
+
+                    <button
+                        type="button"
+                        class="mobile-back-button"
+                        onclick="showMobileDashboardScreen('home')"
+                        aria-label="Back to dashboard"
+                    >
+                        &#8592;
+                    </button>
+
+                    <h2>My Savings</h2>
+
+                </div>
+
+                <h3 class="desktop-page-heading">
+                    Monthly Savings Breakdown
+                </h3>
+
+                <p>Track your savings month by month.</p>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Amount Saved</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="monthlySavingsList">
+                            <tr>
+                                <td colspan="2">No savings records available.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+                 NEXUS PENSION ACCOUNT
+                 SINGLE BALANCE MODEL
+            ================================================== -->
+
+            <section
+                id="memberPension"
+                class="dashboard-panel pension-dashboard-panel"
+            >
+
+                <div class="mobile-page-heading">
+                    <button
+                        type="button"
+                        class="mobile-back-button"
+                        onclick="showMobileDashboardScreen('home')"
+                        aria-label="Back to dashboard"
+                    >
+                        &#8592;
+                    </button>
+
+                    <h2>My Pension</h2>
+                </div>
+
+                <div class="pension-page-heading">
+                    <div class="pension-heading-icon">🏛️</div>
+
+                    <div>
+                        <span class="nwp-pension-eyebrow">
+                            NEXUS WEALTH PARTNERS
+                        </span>
+
+                        <h3 class="desktop-page-heading">
+                            My Pension Account
+                        </h3>
+
+                        <p>
+                            Manage your separate Pension balance,
+                            contributions, maturity and withdrawal requests.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CREATE PENSION ACCOUNT -->
+
+                <div
+                    id="pensionAccountOpeningPanel"
+                    class="dashboard-panel pension-information-card"
+                >
+
+                    <h3>Create Your Pension Account</h3>
+
+                    <p>
+                        Your Pension account is linked to your existing
+                        NEXUS member account. You do not need another
+                        registration or login.
+                    </p>
+
+                    <p>
+                        Creating this account does not initiate a payment
+                        or transfer money from your Savings wallet.
+                    </p>
+
+                    <button type="button" id="openPensionAccountButton">
+                        Create Pension Account
+                    </button>
+
+                    <p
+                        id="pensionAccountOpeningMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+                <!-- EXISTING PENSION ACCOUNT -->
+
+                <div id="pensionAccountContent" hidden>
+
+                    <!-- MAIN BALANCE -->
+
+                    <div class="dashboard-cards pension-summary-grid">
+
+                        <article class="dashboard-card balance-card">
+                            <span class="card-icon">🏛️</span>
+                            <p>My Pension Balance</p>
+                            <h3 id="pensionAccountBalance">GH₵0.00</h3>
+                            <small>
+                                Your single, separate Pension account balance
+                            </small>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <span class="card-icon">📥</span>
+                            <p>Total Contributions</p>
+                            <h3 id="pensionTotalContributions">GH₵0.00</h3>
+                            <small>Confirmed Pension contributions</small>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <span class="card-icon">📅</span>
+                            <p>Matured Balance</p>
+                            <h3 id="pensionMaturedBalance">GH₵0.00</h3>
+                            <small>
+                                Contributions that have completed one year
+                            </small>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <span class="card-icon">⏳</span>
+                            <p>Unmatured Balance</p>
+                            <h3 id="pensionUnmaturedBalance">GH₵0.00</h3>
+                            <small>
+                                Contributions still within their one-year period
+                            </small>
+                        </article>
+
+                    </div>
+
+                    <!-- ACCOUNT INFORMATION -->
+
+                    <div class="dashboard-content-grid">
+
+                        <section class="dashboard-panel pension-information-card">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Account Information</h3>
+                                    <p>Your registered Pension account details.</p>
+                                </div>
+
+                                <span class="card-icon">📋</span>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Account Type</span>
+                                <strong>Single Pension Account</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Account Number</span>
+                                <strong id="pensionAccountNumber">
+                                    Not yet created
+                                </strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Account Status</span>
+                                <strong id="pensionAccountStatus">
+                                    Not yet created
+                                </strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Member Sector</span>
+                                <strong id="pensionMemberSector">
+                                    Pending verification
+                                </strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Scheme Classification</span>
+                                <strong id="pensionClassification">
+                                    Pending verification
+                                </strong>
+                            </div>
+
+                        </section>
+
+                        <section class="dashboard-panel pension-information-card">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Contribution Overview</h3>
+                                    <p>Your confirmed contribution activity.</p>
+                                </div>
+
+                                <span class="card-icon">📊</span>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Confirmed Contributions</span>
+                                <strong id="pensionContributionCount">0</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Last Contribution</span>
+                                <strong id="pensionLastContribution">
+                                    Not available
+                                </strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Maturity Period</span>
+                                <strong>One year per contribution</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Processing Mode</span>
+                                <strong>Simulation Only</strong>
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <!-- PENSION CONTRIBUTIONS -->
+
+                    <section class="dashboard-panel pension-contribution-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Pension Contributions</h3>
+                                <p>
+                                    Make a contribution directly into your
+                                    single Pension balance.
+                                </p>
+                            </div>
+
+                            <span class="card-icon">📥</span>
+                        </div>
+
+                        <div
+                            class="nexus-pension-notice nexus-pension-notice--simulation"
+                            role="note"
+                        >
+
+                            <div
+                                class="nexus-pension-notice__icon"
+                                aria-hidden="true"
+                            >
+                                &#9432;
+                            </div>
+
+                            <div class="nexus-pension-notice__content">
+
+                                <h4 class="nexus-pension-notice__title">
+                                    Test Payment Only
+                                </h4>
+
+                                <p class="nexus-pension-notice__text">
+                                    Pension contributions use the dedicated
+                                    test payment process. A contribution is
+                                    credited only after the payment provider
+                                    verifies it successfully.
+                                </p>
+
+                                <p class="nexus-pension-notice__text">
+                                    A verified contribution is credited in
+                                    full to your main Pension balance. It is
+                                    not split into subaccounts and does not
+                                    affect your Savings wallet.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <p>
+                            To make a contribution, select Pension Account
+                            in the Deposit Money section of your dashboard.
+                        </p>
+
+                    </section>
+
+                    <!-- MATURITY INFORMATION -->
+
+                    <section class="dashboard-panel pension-information-card">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Contribution Maturity</h3>
+                                <p>
+                                    Each contribution has its own one-year
+                                    maturity period.
+                                </p>
+                            </div>
+
+                            <span class="card-icon">📅</span>
+                        </div>
+
+                        <div class="information-item">
+                            <span>Total Matured Contributions</span>
+                            <strong id="pensionMaturedContributionCount">
+                                0
+                            </strong>
+                        </div>
+
+                        <div class="information-item">
+                            <span>Total Unmatured Contributions</span>
+                            <strong id="pensionUnmaturedContributionCount">
+                                0
+                            </strong>
+                        </div>
+
+                        <p>
+                            Only the matured, remaining amount may be
+                            considered for a Pension withdrawal request.
+                            Final eligibility is checked by the server.
+                        </p>
+
+                    </section>
+
+                    <!-- PENSION WITHDRAWAL -->
+
+                    <section class="dashboard-panel pension-information-card">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Pension Withdrawal</h3>
+                                <p>
+                                    Request a withdrawal from your matured
+                                    Pension balance.
+                                </p>
+                            </div>
+
+                            <span class="card-icon">📤</span>
+                        </div>
+
+                        <div
+                            class="nexus-pension-notice nexus-pension-notice--warning"
+                            role="note"
+                        >
+
+                            <div
+                                class="nexus-pension-notice__icon"
+                                aria-hidden="true"
+                            >
+                                &#9432;
+                            </div>
+
+                            <div class="nexus-pension-notice__content">
+
+                                <h4 class="nexus-pension-notice__title">
+                                    Simulation Only
+                                </h4>
+
+                                <p class="nexus-pension-notice__text">
+                                    Withdrawal requests are for controlled
+                                    system testing. Submitting a request
+                                    does not transfer money.
+                                </p>
+
+                                <p class="nexus-pension-notice__text">
+                                    The server checks your matured balance
+                                    and an administrator must review and
+                                    approve the request.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="available-balance-card">
+                            <span>Available Matured Balance</span>
+                            <h2 id="pensionAvailableMaturedBalance">
+                                GH₵0.00
+                            </h2>
+                        </div>
+
+                        <form id="pensionWithdrawalForm">
+
+                            <label for="pensionWithdrawalAmount">
+                                Amount to Withdraw (GHS)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="pensionWithdrawalAmount"
+                                name="amount"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Enter withdrawal amount"
+                                required
+                            >
+
+                            <label for="pensionWithdrawalReason">
+                                Reason (Optional)
+                            </label>
+
+                            <textarea
+                                id="pensionWithdrawalReason"
+                                name="reason"
+                                maxlength="500"
+                                rows="3"
+                                placeholder="Enter an optional reason"
+                            ></textarea>
+
+                            <button
+                                type="submit"
+                                id="pensionWithdrawalSubmitButton"
+                            >
+                                Submit Pension Withdrawal Request
+                            </button>
+
+                            <p
+                                id="pensionWithdrawalMessage"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
+
+                        </form>
+
+                    </section>
+
+                    <!-- PENSION CONTRIBUTION HISTORY -->
+
+                    <section class="dashboard-panel pension-history-panel">
+
+                        <div class="nwp-pension-history-heading">
+
+                            <div class="nwp-pension-history-title-area">
+                                <span class="nwp-pension-eyebrow">
+                                    ACCOUNT ACTIVITY
+                                </span>
+
+                                <h3>Pension Contribution History</h3>
+
+                                <p>
+                                    Confirmed Pension contributions credited
+                                    to your account.
+                                </p>
+                            </div>
+
+                            <div
+                                class="nwp-pension-history-icon"
+                                aria-hidden="true"
+                            >
+                                &#128203;
+                            </div>
+
+                        </div>
+
+                        <div class="table-container">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Date Credited</th>
+                                        <th>Amount</th>
+                                        <th>Maturity Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="pensionContributionList">
+                                    <tr>
+                                        <td colspan="5">
+                                            Loading contribution history...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                    <!-- PENSION WITHDRAWAL HISTORY -->
+
+                    <section class="dashboard-panel pension-history-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Pension Withdrawal Requests</h3>
+                                <p>
+                                    Track your Pension withdrawal requests
+                                    and their review status.
+                                </p>
+                            </div>
+
+                            <span class="card-icon">📄</span>
+                        </div>
+
+                        <div class="table-container">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Date Requested</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="pensionWithdrawalList">
+                                    <tr>
+                                        <td colspan="4">
+                                            No Pension withdrawal requests yet.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                    <!-- IMPORTANT INFORMATION -->
+
+                    <div
+                        class="nexus-pension-notice nexus-pension-notice--warning"
+                        role="note"
+                    >
+
+                        <div
+                            class="nexus-pension-notice__icon"
+                            aria-hidden="true"
+                        >
+                            !
+                        </div>
+
+                        <div class="nexus-pension-notice__content">
+
+                            <h4 class="nexus-pension-notice__title">
+                                Important Pension Information
+                            </h4>
+
+                            <p class="nexus-pension-notice__text">
+                                Your Pension account is separate from your
+                                ordinary Savings wallet. Pension contributions
+                                do not increase or decrease your Savings
+                                wallet balance.
+                            </p>
+
+                            <p class="nexus-pension-notice__text">
+                                Real-money pension operations, provider
+                                payments and production withdrawals remain
+                                disabled. This interface is for simulation
+                                and testing only.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            
+<!-- =================================================
+     MEMBER PROFILE
+================================================== -->
+
+<section id="memberProfile" class="dashboard-panel">
+
+    <!-- MOBILE PAGE HEADING -->
+
+    <div class="mobile-page-heading">
+        <button
+            type="button"
+            class="mobile-back-button"
+            onclick="showMobileDashboardScreen('home')"
+            aria-label="Back to dashboard"
+        >
+            &#8592;
+        </button>
+
+        <h2>My Profile</h2>
     </div>
-    <div class="actions">
-      <button class="act" data-go="wallet:deposit" type="button"><span class="ic"><svg><use href="#i-down"/></svg></span><span><b>Deposit</b><small>Add to wallet</small></span></button>
-      <button class="act" data-go="wallet:withdraw" type="button"><span class="ic"><svg><use href="#i-up"/></svg></span><span><b>Withdraw</b><small>To mobile money</small></span></button>
-      <button class="act" disabled type="button"><span class="ic"><svg><use href="#i-shield"/></svg></span><span><b>Insurance</b><small>Coming soon</small></span></button>
-      <button class="act" disabled type="button"><span class="ic"><svg><use href="#i-coin"/></svg></span><span><b>Loans</b><small>Coming soon</small></span></button>
-    </div>
-    <div class="panel">
-      <h2>Recent activity</h2><p>Your last four transactions across accounts.</p>
-      <ul class="rows">
-        <li><span>Wallet deposit<small>18 Dec, MTN MoMo</small></span><span class="pos">+ GH₵ 500.00</span></li>
-        <li><span>Pension contribution<small>15 Dec, salary deduction</small></span><span class="pos">+ GH₵ 650.00</span></li>
-        <li><span>Wallet withdrawal<small>11 Dec, Telecel Cash</small></span><span class="neg">− GH₵ 200.00</span></li>
-        <li><span>Savings transfer<small>5 Dec, from wallet</small></span><span class="pos">+ GH₵ 1,000.00</span></li>
-      </ul>
-    </div>
-  </section>
 
-  <!-- WALLET -->
-  <section class="view" id="v-wallet" hidden>
-    <div class="grid">
-      <div class="panel">
-        <h2>Move money</h2><p>Wallet balance: <b class="m" data-v="3420.50">GH₵ 3,420.50</b></p>
-        <div class="tabs" role="tablist">
-          <button role="tab" id="t-deposit" aria-selected="true" type="button">Deposit</button>
-          <button role="tab" id="t-withdraw" aria-selected="false" type="button">Withdraw</button>
+    <!-- =================================================
+         PROFILE MAIN MENU
+    ================================================== -->
+
+    <div id="nwpProfileMenu">
+
+        <div class="nwp-profile-header">
+            <h3 class="desktop-page-heading">Profile &amp; Settings</h3>
+            <p>
+                Manage your personal information, security,
+                biometric preferences and legal information.
+            </p>
         </div>
-        <form id="walletForm" novalidate>
-          <div class="field"><label for="amount">Amount</label>
-            <div class="money"><span>GH₵</span><input id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
-            <div class="chips" aria-label="Quick amounts"><button type="button">50</button><button type="button">100</button><button type="button">500</button><button type="button">1,000</button></div>
-          </div>
-          <div class="field"><label for="method" id="methodLabel">Pay from</label>
-            <select id="method"><option>MTN Mobile Money</option><option>Telecel Cash</option><option>AirtelTigo Money</option><option>Bank transfer</option></select></div>
-          <button class="cta" id="submit" type="submit">Deposit money</button>
-          <p class="msg" id="msg" role="status"></p>
+
+        <div class="nwp-profile-menu">
+
+            <!-- PERSONAL DETAILS -->
+
+            <button
+                type="button"
+                class="nwp-profile-option"
+                data-profile-view="personal"
+            >
+                <span class="nwp-profile-option-icon">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                </span>
+
+                <span class="nwp-profile-option-content">
+                    <strong>Personal Details</strong>
+                    <small>View your registered personal information.</small>
+                </span>
+
+                <span class="nwp-profile-option-arrow">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </span>
+            </button>
+
+            <!-- SECURITY SETTINGS -->
+
+            <button
+                type="button"
+                class="nwp-profile-option"
+                data-profile-view="security"
+            >
+                <span class="nwp-profile-option-icon">
+                    <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                </span>
+
+                <span class="nwp-profile-option-content">
+                    <strong>Security Settings</strong>
+                    <small>Manage your password and account security.</small>
+                </span>
+
+                <span class="nwp-profile-option-arrow">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </span>
+            </button>
+
+            <!-- FINGERPRINT -->
+
+            <button
+                type="button"
+                class="nwp-profile-option"
+                data-profile-view="fingerprint"
+            >
+                <span class="nwp-profile-option-icon">
+                    <i class="fas fa-fingerprint" aria-hidden="true"></i>
+                </span>
+
+                <span class="nwp-profile-option-content">
+                    <strong>Fingerprint</strong>
+                    <small>Biometric authentication and device sign-in.</small>
+                </span>
+
+                <span class="nwp-profile-option-arrow">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </span>
+            </button>
+
+            <!-- LEGAL TERMS -->
+
+            <button
+                type="button"
+                class="nwp-profile-option"
+                data-profile-view="legal"
+            >
+                <span class="nwp-profile-option-icon">
+                    <i class="fas fa-scale-balanced" aria-hidden="true"></i>
+                </span>
+
+                <span class="nwp-profile-option-content">
+                    <strong>Legal Terms</strong>
+                    <small>Terms of service, privacy and disclosures.</small>
+                </span>
+
+                <span class="nwp-profile-option-arrow">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- =================================================
+         PERSONAL DETAILS
+    ================================================== -->
+
+    <div
+        id="nwpProfilePersonal"
+        class="nwp-profile-subpage"
+        hidden
+    >
+
+        <button
+            type="button"
+            class="nwp-profile-back"
+            data-profile-back
+        >
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Back to Profile
+        </button>
+
+        <div class="nwp-profile-subpage-heading">
+            <h3>Personal Details</h3>
+            <p>Your registered NEXUS member information.</p>
+        </div>
+
+        <div class="nwp-profile-information">
+
+            <div class="nwp-profile-full-width">
+                <span>Full Name</span>
+                <strong id="profileName">Loading...</strong>
+            </div>
+
+            <div>
+                <span>Email Address</span>
+                <strong id="profileEmail">Loading...</strong>
+            </div>
+
+            <div>
+                <span>Phone Number</span>
+                <strong id="profilePhone">Loading...</strong>
+            </div>
+
+            <div class="nwp-profile-full-width">
+                <span>Member ID</span>
+                <strong id="profileMemberId">Loading...</strong>
+            </div>
+
+        </div>
+
+        <div class="nwp-profile-notice">
+
+            <span class="nwp-profile-notice-icon">
+                <i class="fas fa-circle-info" aria-hidden="true"></i>
+            </span>
+
+            <p>
+                Your personal details are displayed from your registered
+                member account. Contact NEXUS support if you need assistance
+                correcting your registered information.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =================================================
+         SECURITY SETTINGS
+    ================================================== -->
+
+    <div
+        id="nwpProfileSecurity"
+        class="nwp-profile-subpage"
+        hidden
+    >
+
+        <button
+            type="button"
+            class="nwp-profile-back"
+            data-profile-back
+        >
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Back to Profile
+        </button>
+
+        <div class="nwp-profile-subpage-heading">
+            <h3>Security Settings</h3>
+            <p>Protect your NEXUS member account.</p>
+        </div>
+
+        <!-- PASSWORD INFORMATION -->
+
+        <div class="nwp-profile-security-card">
+
+            <h4>
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                Password Security
+            </h4>
+
+            <p>
+                Update your account password regularly. Use a strong,
+                unique password to protect your NEXUS account.
+            </p>
+
+            <span class="nwp-profile-status">
+                Password management
+            </span>
+
+        </div>
+
+        <!-- CHANGE PASSWORD FORM -->
+
+        <form
+            id="memberPasswordChangeForm"
+            class="nwp-password-form"
+            autocomplete="on"
+        >
+
+            <h4>Change Account Password</h4>
+
+            <p>
+                Enter your current password before choosing a new one.
+            </p>
+
+            <label for="currentMemberPassword">
+                Current Password
+            </label>
+
+            <input
+                type="password"
+                id="currentMemberPassword"
+                name="currentPassword"
+                autocomplete="current-password"
+                placeholder="Enter your current password"
+                required
+            >
+
+            <label for="newMemberPassword">
+                New Password
+            </label>
+
+            <input
+                type="password"
+                id="newMemberPassword"
+                name="newPassword"
+                autocomplete="new-password"
+                minlength="8"
+                placeholder="Enter your new password"
+                required
+            >
+
+            <label for="confirmMemberPassword">
+                Confirm New Password
+            </label>
+
+            <input
+                type="password"
+                id="confirmMemberPassword"
+                name="confirmPassword"
+                autocomplete="new-password"
+                minlength="8"
+                placeholder="Confirm your new password"
+                required
+            >
+
+            <p class="nwp-password-hint">
+                Your new password must contain at least 8 characters.
+                Avoid using passwords you use on other websites.
+            </p>
+
+            <button
+                type="submit"
+                id="memberPasswordChangeButton"
+                class="nwp-profile-action-button"
+            >
+                Update Password
+            </button>
+
+            <p
+                id="memberPasswordChangeMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+
         </form>
-      </div>
-      <div class="panel">
-        <h2>Wallet history</h2><p>Money in and out this month.</p>
-        <ul class="rows">
-          <li><span>Deposit<small>18 Dec</small></span><span class="pos">+ GH₵ 500.00</span></li>
-          <li><span>Withdrawal<small>11 Dec</small></span><span class="neg">− GH₵ 200.00</span></li>
-          <li><span>To savings<small>5 Dec</small></span><span class="neg">− GH₵ 1,000.00</span></li>
-          <li><span>Deposit<small>2 Dec</small></span><span class="pos">+ GH₵ 2,000.00</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
-  <!-- SAVINGS -->
-  <section class="view" id="v-savings" hidden>
-    <div class="stats">
-      <div class="stat lead"><small>Savings balance</small><b class="m" data-v="12800">GH₵ 12,800.00</b></div>
-      <div class="stat"><small>Interest earned this year</small><b class="m" data-v="946.20">GH₵ 946.20</b></div>
-      <div class="stat"><small>Annual rate</small><b>8.5%</b></div>
-    </div>
-    <div class="panel"><h2>Savings activity</h2><p>Withdrawals from savings take one working day.</p>
-      <ul class="rows">
-        <li><span>Transfer from wallet<small>5 Dec</small></span><span class="pos">+ GH₵ 1,000.00</span></li>
-        <li><span>Interest paid<small>30 Nov</small></span><span class="pos">+ GH₵ 88.40</span></li>
-        <li><span>Transfer from wallet<small>3 Nov</small></span><span class="pos">+ GH₵ 800.00</span></li>
-      </ul></div>
-  </section>
+        <!-- ACCOUNT PROTECTION -->
 
-  <!-- PENSION -->
-  <section class="view" id="v-pension" hidden>
-    <div class="stats">
-      <div class="stat lead"><small>Pension balance</small><b class="m" data-v="31995.10">GH₵ 31,995.10</b></div>
-      <div class="stat"><small>Your contributions</small><b class="m" data-v="24300">GH₵ 24,300.00</b></div>
-      <div class="stat"><small>Growth to date</small><b class="m" data-v="7695.10">GH₵ 7,695.10</b></div>
+        <div class="nwp-profile-security-card">
+
+            <h4>
+                <i class="fas fa-user-shield" aria-hidden="true"></i>
+                Account Protection
+            </h4>
+
+            <p>
+                Always log out after using a shared device. Never share
+                your password or verification codes with anyone.
+                Contact NEXUS support if you notice suspicious activity.
+            </p>
+
+        </div>
+
+        <div class="nwp-profile-notice">
+
+            <span class="nwp-profile-notice-icon">
+                <i class="fas fa-circle-info" aria-hidden="true"></i>
+            </span>
+
+            <p>
+                Your password is managed through the existing
+                NEXUS authentication system.
+            </p>
+
+        </div>
+
     </div>
-    <div class="panel"><h2>Contribution history</h2><p>Your pension is separate from your wallet and cannot be withdrawn before retirement age.</p>
-      <div class="scroll"><table>
-        <thead><tr><th>Date</th><th>Source</th><th>Status</th><th>Amount</th></tr></thead>
-        <tbody>
-          <tr><td>15 Dec 2026</td><td>Salary deduction</td><td><span class="tag">Posted</span></td><td>GH₵ 650.00</td></tr>
-          <tr><td>15 Nov 2026</td><td>Salary deduction</td><td><span class="tag">Posted</span></td><td>GH₵ 650.00</td></tr>
-          <tr><td>20 Oct 2026</td><td>Voluntary top-up</td><td><span class="tag">Posted</span></td><td>GH₵ 1,000.00</td></tr>
-          <tr><td>15 Oct 2026</td><td>Salary deduction</td><td><span class="tag wait">Pending</span></td><td>GH₵ 650.00</td></tr>
-        </tbody></table></div>
-      <div class="note">Contributions made after the 20th of the month appear in the next statement.</div>
+
+    
+<!-- =================================================
+     FINGERPRINT / PASSKEY SETTINGS
+================================================== -->
+
+<div
+    id="nwpProfileFingerprint"
+    class="nwp-profile-subpage"
+    hidden
+>
+    <button
+        type="button"
+        class="nwp-profile-back"
+        data-profile-back
+    >
+        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        Back to Profile
+    </button>
+
+    <div class="nwp-profile-subpage-heading">
+        <h3>Fingerprint Authentication</h3>
+        <p>
+            Register your device for secure biometric
+            authentication.
+        </p>
     </div>
-  </section>
-</main>
+
+    <div class="nwp-profile-fingerprint-card">
+        <div class="nwp-profile-fingerprint-content">
+
+            <i
+                class="fas fa-fingerprint nwp-profile-fingerprint-icon"
+                aria-hidden="true"
+            ></i>
+
+            <h4>Biometric Authentication</h4>
+
+            <p>
+                Use your device's supported security method,
+                such as fingerprint, face recognition or
+                device PIN, to protect your NEXUS account.
+            </p>
+
+            <span
+                class="nwp-profile-status"
+                id="nwpPasskeyStatus"
+                role="status"
+                aria-live="polite"
+            >
+                No passkey registered on this device.
+            </span>
+
+            <button
+                type="button"
+                id="nwpRegisterPasskey"
+                class="nwp-primary-button"
+            >
+                <i class="fas fa-fingerprint" aria-hidden="true"></i>
+                Register This Device
+            </button>
+
+            <p
+                id="nwpPasskeyMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </div>
+    </div>
+
+    <div class="nwp-profile-notice">
+        <span class="nwp-profile-notice-icon">
+            <i class="fas fa-shield-halved" aria-hidden="true"></i>
+        </span>
+
+        <p>
+            NEXUS does not collect or store your fingerprint
+            images. Your device securely manages its biometric
+            information and shares only the cryptographic
+            authentication response.
+        </p>
+    </div>
 </div>
+
+
+    <!-- =================================================
+         LEGAL TERMS
+    ================================================== -->
+
+    <div
+        id="nwpProfileLegal"
+        class="nwp-profile-subpage"
+        hidden
+    >
+
+        <button
+            type="button"
+            class="nwp-profile-back"
+            data-profile-back
+        >
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Back to Profile
+        </button>
+
+        <div class="nwp-profile-subpage-heading">
+            <h3>Legal Terms</h3>
+            <p>
+                Important information governing your use of NEXUS services.
+            </p>
+        </div>
+
+        <!-- TERMS AND CONDITIONS -->
+
+        <div class="nwp-profile-legal-card">
+
+            <h4>
+                <i class="fas fa-file-contract" aria-hidden="true"></i>
+                Terms and Conditions
+            </h4>
+
+            <p>
+                Review the terms governing membership, account access,
+                use of services, transactions and member responsibilities.
+            </p>
+
+        </div>
+
+        <!-- PRIVACY POLICY -->
+
+        <div class="nwp-profile-legal-card">
+
+            <h4>
+                <i class="fas fa-user-shield" aria-hidden="true"></i>
+                Privacy Policy
+            </h4>
+
+            <p>
+                Information about how member information is collected,
+                used, protected and handled by NEXUS WEALTH PARTNERS.
+            </p>
+
+        </div>
+
+        <!-- FINANCIAL DISCLOSURES -->
+
+        <div class="nwp-profile-legal-card">
+
+            <h4>
+                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                Financial Disclosures
+            </h4>
+
+            <p>
+                Important disclosures concerning account services,
+                payment processing, savings and pension operations.
+            </p>
+
+        </div>
+
+        <div class="nwp-profile-notice">
+
+            <span class="nwp-profile-notice-icon">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+            </span>
+
+            <p>
+                These sections are currently presentation placeholders.
+                The approved NEXUS legal documents should be published
+                here before members rely on them.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+            <!-- =================================================
+                 CUSTOMER SUPPORT
+            ================================================== -->
+
+            <section id="memberSupport" class="dashboard-panel">
+
+                <div class="mobile-page-heading">
+
+                    <button
+                        type="button"
+                        class="mobile-back-button"
+                        onclick="showMobileDashboardScreen('home')"
+                        aria-label="Back to dashboard"
+                    >
+                        &#8592;
+                    </button>
+
+                    <h2>Customer Support</h2>
+
+                </div>
+
+                <div class="support-page-intro">
+
+                    <h3 class="desktop-page-heading">
+                        Customer Support
+                    </h3>
+
+                    <p>
+                        Do you have an issue or need assistance?
+                        Submit a report and our active tellers or
+                        administrators will review and respond.
+                    </p>
+
+                </div>
+
+                <div class="support-create-card">
+
+                    <h3>Submit a New Report</h3>
+
+                    <p>Explain the issue you are experiencing.</p>
+
+                    <form id="supportTicketForm">
+
+                        <label for="supportSubject">Subject</label>
+
+                        <input
+                            type="text"
+                            id="supportSubject"
+                            name="subject"
+                            minlength="3"
+                            maxlength="150"
+                            placeholder="Briefly describe your issue"
+                            required
+                        >
+
+                        <label for="supportCategory">Report Category</label>
+
+                        <select
+                            id="supportCategory"
+                            name="category"
+                            required
+                        >
+                            <option value="">Select a category</option>
+                            <option value="Account">Account</option>
+                            <option value="Deposits">Deposits</option>
+                            <option value="Withdrawals">Withdrawals</option>
+                            <option value="Wallet">Wallet</option>
+                            <option value="Transactions">Transactions</option>
+                            <option value="Technical Issue">Technical Issue</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="supportMessage">Describe Your Issue</label>
+
+                        <textarea
+                            id="supportMessage"
+                            name="message"
+                            rows="5"
+                            maxlength="5000"
+                            placeholder="Explain the issue you are experiencing..."
+                            required
+                        ></textarea>
+
+                        <button type="submit" id="supportSubmitButton">
+                            Submit Report
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="support-ticket-area">
+
+                    <div class="support-section-heading">
+                        <div>
+                            <h3>My Reports</h3>
+
+                            <p>
+                                View the reports you have submitted
+                                and check their progress.
+                            </p>
+                        </div>
+
+                        <button type="button" id="refreshSupportTickets">
+                            Refresh Reports
+                        </button>
+                    </div>
+
+                    <div id="supportTicketList" aria-live="polite">
+                        <p>Your reports will appear here.</p>
+                    </div>
+
+                </div>
+
+                <div
+                    id="supportConversation"
+                    class="support-conversation"
+                    hidden
+                >
+
+                    <div class="support-conversation-heading">
+
+                        <div>
+                            <h3 id="supportConversationSubject">
+                                Report Conversation
+                            </h3>
+
+                            <p id="supportConversationStatus">Status</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="closeSupportConversation"
+                        >
+                            Close Conversation
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="supportMessageList"
+                        class="support-message-list"
+                        aria-live="polite"
+                    >
+                        <p>Messages will appear here.</p>
+                    </div>
+
+                    <form id="supportReplyForm">
+
+                        <label for="supportReplyMessage">
+                            Reply to Support
+                        </label>
+
+                        <textarea
+                            id="supportReplyMessage"
+                            name="reply"
+                            rows="4"
+                            maxlength="5000"
+                            placeholder="Type your reply..."
+                            required
+                        ></textarea>
+
+                        <button type="submit" id="supportReplyButton">
+                            Send Reply
+                        </button>
+
+                    </form>
+
+                    <p id="supportReplyClosedNotice" hidden>
+                        This report is closed. You cannot send another
+                        reply unless the support team reopens it.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- =================================================
+         DEFAULT LOGIN SCREEN
+    ================================================== -->
+
+    <script>
+        if (!window.location.hash) {
+            history.replaceState(
+                null,
+                "",
+                window.location.pathname +
+                window.location.search +
+                "#login"
+            );
+        }
+    </script>
+
+    
+
+<!-- =================================================
+     SUPABASE LIBRARY
+     Load before all NEXUS application scripts.
+================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- =================================================
+     EXCEL EXPORT LIBRARY
+================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+
+<!-- =================================================
+     NEXUS WEBAUTHN BROWSER LIBRARY
+     Passkey and biometric registration.
+================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13/dist/bundle/index.umd.min.js"></script>
+
+<!-- =================================================
+     NEXUS MAIN JAVASCRIPT
+     Load last so all required libraries are available.
+================================================== -->
+
+<script src="main.js"></script>
+
+
+
+    <!-- =================================================
+         WALLET QUICK ACTIONS CONTROLLER
+
+         Connects the top Deposit and Withdrawal buttons
+         to the existing wallet action tabs.
+
+         Insurance and Loan remain unavailable.
+    ================================================== -->
+
+    <script>
+    (function () {
+        "use strict";
+
+        const quickActions = document.querySelector(
+            ".nexus-quick-actions"
+        );
+
+        const depositTab = document.getElementById(
+            "depositTabButton"
+        );
+
+        const withdrawTab = document.getElementById(
+            "withdrawTabButton"
+        );
+
+        const depositPanel = document.getElementById(
+            "depositFunds"
+        );
+
+        const withdrawPanel = document.getElementById(
+            "withdrawFunds"
+        );
+
+        const walletCard = document.getElementById(
+            "walletActionsCard"
+        );
+
+        if (
+            !quickActions ||
+            !depositTab ||
+            !withdrawTab ||
+            !depositPanel ||
+            !withdrawPanel ||
+            !walletCard
+        ) {
+            console.error(
+                "NEXUS: Wallet Quick Actions could not be initialized."
+            );
+            return;
+        }
+
+        function activateWalletTab(action, shouldScroll) {
+            const showDeposit = action === "deposit";
+
+            depositPanel.hidden = !showDeposit;
+            withdrawPanel.hidden = showDeposit;
+
+            depositTab.classList.toggle(
+                "active",
+                showDeposit
+            );
+
+            withdrawTab.classList.toggle(
+                "active",
+                !showDeposit
+            );
+
+            depositTab.setAttribute(
+                "aria-selected",
+                String(showDeposit)
+            );
+
+            withdrawTab.setAttribute(
+                "aria-selected",
+                String(!showDeposit)
+            );
+
+            if (shouldScroll) {
+                walletCard.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        }
+
+        /*
+         * Handle clicks on the existing wallet tabs.
+         */
+
+        depositTab.addEventListener("click", function () {
+            activateWalletTab("deposit", false);
+        });
+
+        withdrawTab.addEventListener("click", function () {
+            activateWalletTab("withdraw", false);
+        });
+
+        /*
+         * Handle the four dashboard Quick Actions.
+         */
+
+        quickActions.addEventListener("click", function (event) {
+            const button = event.target.closest(
+                "[data-wallet-action]"
+            );
+
+            if (!button || button.disabled) {
+                return;
+            }
+
+            const action = button.dataset.walletAction;
+
+            if (action === "deposit") {
+                activateWalletTab("deposit", true);
+            }
+
+            if (action === "withdraw") {
+                activateWalletTab("withdraw", true);
+            }
+
+            /*
+             * Insurance and Loan intentionally have no action.
+             */
+        });
+
+        /*
+         * Deposit is the default wallet panel.
+         */
+
+        activateWalletTab("deposit", false);
+
+        console.log(
+            "NEXUS: Wallet Quick Actions initialized."
+        );
+    })();
+    </script>
+
+    <!-- =================================================
+         PENSION PAYMENT FIELD VALIDATION
+
+         Pension payment fields are required only when
+         Pension is selected and its payment section is visible.
+
+         This does not credit balances or process payments.
+    ================================================== -->
+
+    <script>
+    (function () {
+        "use strict";
+
+        const destination = document.getElementById(
+            "depositDestination"
+        );
+
+        const pensionDetails = document.getElementById(
+            "depositPensionDetails"
+        );
+
+        const pensionMethod = document.getElementById(
+            "pensionDepositMethod"
+        );
+
+        const pensionPhone = document.getElementById(
+            "pensionDepositPhone"
+        );
+
+        if (
+            !destination ||
+            !pensionDetails ||
+            !pensionMethod ||
+            !pensionPhone
+        ) {
+            console.error(
+                "NEXUS: Pension payment form controls could not be found."
+            );
+            return;
+        }
+
+        function updatePensionValidation() {
+            const pensionSelected =
+                destination.value === "pension";
+
+            const pensionSectionVisible =
+                !pensionDetails.hidden;
+
+            const pensionActive =
+                pensionSelected && pensionSectionVisible;
+
+            pensionMethod.disabled = !pensionActive;
+            pensionPhone.disabled = !pensionActive;
+
+            pensionMethod.required = pensionActive;
+            pensionPhone.required = pensionActive;
+
+            if (!pensionActive) {
+                pensionMethod.setCustomValidity("");
+                pensionPhone.setCustomValidity("");
+            }
+        }
+
+        destination.addEventListener(
+            "change",
+            updatePensionValidation
+        );
+
+        /*
+         * Observe changes made by main.js when it shows
+         * or hides the Pension payment details.
+         */
+
+        const observer = new MutationObserver(
+            updatePensionValidation
+        );
+
+        observer.observe(
+            pensionDetails,
+            {
+                attributes: true,
+                attributeFilter: [
+                    "hidden",
+                    "style",
+                    "class"
+                ]
+            }
+        );
+
+        updatePensionValidation();
+
+        console.log(
+            "NEXUS: Pension payment validation initialized."
+        );
+    })();
+    </script>
+
+    
+<!-- =================================================
+     NEXUS PROFILE SETTINGS NAVIGATION
+================================================= -->
 
 <script>
-(function(){
-  var copy={
-    home:["Good afternoon, Ama","Here is where your money stands today."],
-    wallet:["Wallet","Deposit or withdraw using mobile money or bank transfer."],
-    savings:["Savings","Money set aside, earning interest."],
-    pension:["Pension","Your retirement account, kept separate from everything else."]
-  };
-  var mode="deposit", hidden=false;
-  function fmt(n){return Number(n).toLocaleString("en-GH",{minimumFractionDigits:2,maximumFractionDigits:2})}
-  function show(name){
-    if(!copy[name])name="home";
-    document.querySelectorAll(".view").forEach(function(v){v.hidden=v.id!=="v-"+name});
-    document.querySelectorAll(".nav a,.tabbar a").forEach(function(a){
-      if(a.getAttribute("href")==="#"+name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+(function () {
+    "use strict";
+
+    const profileMenu = document.getElementById("nwpProfileMenu");
+
+    const views = {
+        personal: document.getElementById("nwpProfilePersonal"),
+        security: document.getElementById("nwpProfileSecurity"),
+        fingerprint: document.getElementById("nwpProfileFingerprint"),
+        legal: document.getElementById("nwpProfileLegal")
+    };
+
+    if (
+        !profileMenu ||
+        !views.personal ||
+        !views.security ||
+        !views.fingerprint ||
+        !views.legal
+    ) {
+        console.error("NEXUS: Profile settings could not initialize.");
+        return;
+    }
+
+    function closeProfileViews() {
+        Object.values(views).forEach(function (view) {
+            view.hidden = true;
+        });
+
+        profileMenu.hidden = false;
+    }
+
+    function openProfileView(name) {
+        if (!views[name]) return;
+
+        profileMenu.hidden = true;
+
+        Object.values(views).forEach(function (view) {
+            view.hidden = true;
+        });
+
+        views[name].hidden = false;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    profileMenu.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-profile-view]");
+
+        if (!button) return;
+
+        openProfileView(button.dataset.profileView);
     });
-    document.getElementById("title").textContent=copy[name][0];
-    document.getElementById("lede").textContent=copy[name][1];
-    window.scrollTo(0,0);
-  }
-  function setMode(m){
-    mode=m;
-    ["deposit","withdraw"].forEach(function(k){document.getElementById("t-"+k).setAttribute("aria-selected",k===m)});
-    document.getElementById("submit").textContent=m==="deposit"?"Deposit money":"Withdraw money";
-    document.getElementById("methodLabel").textContent=m==="deposit"?"Pay from":"Send to";
-    document.getElementById("msg").textContent="";
-  }
-  var siteEl=document.getElementById("site"),appEl=document.getElementById("app");
-  function route(){
-    var h=location.hash.slice(1),inApp=h==="member"||!!copy[h];
-    siteEl.hidden=inApp;appEl.hidden=!inApp;
-    if(inApp){show(h==="member"?"home":h)}
-    else{var t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
-  }
-  window.addEventListener("hashchange",route);route();
-  document.querySelector(".side .out").addEventListener("click",function(){location.hash="#top"});
-  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){
-    var p=b.dataset.go.split(":");location.hash="#"+p[0];show(p[0]);setMode(p[1]);
-  })});
-  document.getElementById("t-deposit").onclick=function(){setMode("deposit")};
-  document.getElementById("t-withdraw").onclick=function(){setMode("withdraw")};
-  document.querySelectorAll(".chips button").forEach(function(c){c.onclick=function(){
-    document.getElementById("amount").value=c.textContent.replace(",","");
-  }});
-  document.getElementById("walletForm").addEventListener("submit",function(e){
-    e.preventDefault();
-    var v=parseFloat(document.getElementById("amount").value.replace(/,/g,"")),msg=document.getElementById("msg");
-    msg.className="msg";
-    if(!(v>0)){msg.className="msg err";msg.textContent="Enter an amount greater than zero.";return}
-    if(mode==="withdraw"&&v>3420.5){msg.className="msg err";msg.textContent="That is more than your wallet balance of GH₵ 3,420.50.";return}
-    msg.textContent=(mode==="deposit"?"Deposit":"Withdrawal")+" of GH₵ "+fmt(v)+" requested. Approve it on your phone.";
-    document.getElementById("amount").value="";
-  });
-  document.getElementById("eye").addEventListener("click",function(){
-    hidden=!hidden;this.setAttribute("aria-pressed",hidden);this.textContent=hidden?"Show balances":"Hide balances";
-    document.querySelectorAll(".m").forEach(function(el){
-      if(!el.dataset.orig)el.dataset.orig=el.textContent;
-      el.textContent=hidden?"••••••":el.dataset.orig;
+
+    Object.values(views).forEach(function (view) {
+        view.addEventListener("click", function (event) {
+            const backButton = event.target.closest("[data-profile-back]");
+
+            if (!backButton) return;
+
+            closeProfileViews();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
     });
-  });
+
+    closeProfileViews();
+
+    console.log("NEXUS: Professional Profile Settings initialized.");
 })();
 </script>
 </body>
