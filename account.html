@@ -1,154 +1,697 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nexus Wealth Partners | Save daily, retire well</title>
-<meta name="description" content="Nexus Wealth Partners: a wallet, flexible savings plans and a separate pension account in one place.">
-<meta name="theme-color" content="#101b3b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="account.css">
-</head>
-<body>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- ================= PUBLIC SITE ================= -->
-<div class="site" id="site">
-<header>
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Nexus Wealth Partners home"><i>N</i><span>Nexus<small>Wealth Partners</small></span></a>
-    <nav class="main" aria-label="Main">
-      <a href="#about">About</a><a href="#why">Why Nexus</a><a href="#plans">Savings plans</a><a href="#faq">FAQ</a>
-    </nav>
-    <div class="btns"><a class="btn l" href="#member">Log in</a><a class="btn g" href="#join">Open an account</a></div>
-  </div>
-</header>
+    <meta
+        name="description"
+        content="Nexus Wealth Partners - Manage your wallet, Savings and separate Pension account."
+    >
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Save a little each day. <em>Retire on your terms.</em></h1>
-        <p class="lead">One membership with a wallet for everyday money, savings plans that fit your income, and a separate pension nobody can dip into by accident.</p>
-        <div class="btns">
-          <a class="btn g" href="#join">Open an account</a>
-          <a class="btn o" href="#plans">See savings plans</a>
-        </div>
-        <div class="trust">Free to join. Deposit and withdraw with mobile money.</div>
-      </div>
-      <div class="stack" aria-label="Your three accounts">
-        <div class="acct"><span class="n">👛</span><span><b>Wallet</b><small>Spend and move money</small></span><span class="v">GH₵ 3,420</span></div>
-        <div class="acct"><span class="n">🌱</span><span><b>Savings</b><small>Earning 8.5% a year</small></span><span class="v">GH₵ 12,800</span></div>
-        <div class="acct pen"><span class="n">🔒</span><span><b>Pension</b><small>Locked until retirement</small></span><span class="v">GH₵ 31,995</span></div>
-        <p>Example balances for illustration.</p>
-      </div>
-    </div>
-  </section>
+    <meta name="theme-color" content="#087443">
 
-  <section class="s w" id="about">
-    <div class="wrap">
-      <div class="head"><h2>Three accounts, each with one job</h2><p>Keeping them apart makes it easier to spend what you plan to spend and leave the rest alone.</p></div>
-      <div class="three">
-        <div class="card"><div class="ic">👛</div><h3>Wallet</h3><p>Top up from MTN, Telecel or AirtelTigo and withdraw back the same way, any time.</p></div>
-        <div class="card"><div class="ic">🌱</div><h3>Savings</h3><p>Move money from your wallet into a plan. Interest is added to your balance every month.</p></div>
-        <div class="card"><div class="ic">🔒</div><h3>Pension</h3><p>A separate account for retirement. It cannot be withdrawn early, so it keeps growing.</p></div>
-      </div>
-    </div>
-  </section>
+    <title>Member Account | Nexus Wealth Partners</title>
 
-  <section class="s" id="why">
-    <div class="wrap">
-      <div class="head"><h2>Why members choose Nexus</h2></div>
-      <div class="list">
-        <div><b>1</b><span><h3>Start with any amount</h3><p>No minimum deposit. Put in GH₵ 5 or GH₵ 500.</p></span></div>
-        <div><b>2</b><span><h3>Clear statements</h3><p>Every deposit, withdrawal and interest payment is listed in your account.</p></span></div>
-        <div><b>3</b><span><h3>Pension kept separate</h3><p>Your retirement money sits apart from daily spending.</p></span></div>
-        <div><b>4</b><span><h3>Help in plain language</h3><p>Ask a question and get an answer without the jargon.</p></span></div>
-      </div>
-    </div>
-  </section>
+    <link rel="stylesheet" href="style.css">
 
-  <section class="s w" id="plans">
-    <div class="wrap">
-      <div class="head"><h2>Pick the plan that matches your income</h2><p>Paid daily, weekly or monthly? There is a plan for it.</p></div>
-      <div class="four">
-        <div class="card plan"><div class="ic">☀️</div><span class="fq">Daily</span><h3>Daily saver</h3><p>Set aside small amounts from daily trading income.</p><a class="btn l" href="#join">Start saving</a></div>
-        <div class="card plan"><div class="ic">📅</div><span class="fq">Weekly</span><h3>Weekly saver</h3><p>One steady deposit each week, timed to payday.</p><a class="btn l" href="#join">Start saving</a></div>
-        <div class="card plan"><div class="ic">🗓️</div><span class="fq">Monthly</span><h3>Monthly saver</h3><p>A larger monthly amount for salary earners.</p><a class="btn l" href="#join">Start saving</a></div>
-        <div class="card plan feat"><div class="ic">🔒</div><span class="fq">Long term</span><h3>Pension plan</h3><p>Regular contributions locked in for retirement.</p><a class="btn" href="#join">Plan for retirement</a></div>
-      </div>
-    </div>
-  </section>
+    <!-- Font Awesome icons used by Quick Actions -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
 
-  <section class="s" id="faq">
-    <div class="wrap">
-      <div class="head"><h2>Questions members ask</h2></div>
-      <div class="faq">
-        <details><summary>How do I add money?</summary><p>Choose Deposit in your wallet, enter an amount and approve the prompt on your phone.</p></details>
-        <details><summary>Can I withdraw from my pension?</summary><p>Not before retirement age. That is what keeps it separate from your wallet and savings.</p></details>
-        <details><summary>How often is interest paid?</summary><p>Interest on savings is added to your balance at the end of each month.</p></details>
-        <details><summary>Which mobile money networks work?</summary><p>MTN Mobile Money, Telecel Cash and AirtelTigo Money, plus bank transfer.</p></details>
-      </div>
-    </div>
-  </section>
+    <style>
+        [hidden] {
+            display: none !important;
+        }
 
-  <div class="wrap" id="join">
-    <div class="cta"><div><h2>Open your account in minutes</h2><p>All you need is your phone number and an ID.</p></div><a class="btn g" href="#join">Open an account</a></div>
-  </div>
-</main>
+        /* =================================================
+           DASHBOARD SUMMARY
+        ================================================= */
 
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div><a class="logo" href="#top"><i>N</i><span>Nexus<small>Wealth Partners</small></span></a><p style="margin-top:16px">Savings, a wallet and a separate pension for everyday people.</p></div>
-      <div><h3>Explore</h3><ul><li><a href="#about">About</a></li><li><a href="#plans">Savings plans</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h3>Members</h3><ul><li><a href="#member">Log in</a></li><li><a href="#join">Open an account</a></li><li><a href="#help">Help</a></li></ul></div>
-    </div>
-    <div class="legal">© 2026 Nexus Wealth Partners. All rights reserved.</div>
-  </div>
-</footer>
-</div>
+        .dashboard-summary-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            width: 100%;
+        }
 
-<!-- ================= MEMBER DASHBOARD ================= -->
-<div class="app" id="app" hidden>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h16a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h12"/><circle cx="16.5" cy="14" r="1.2"/></symbol>
-  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M17 7.5c-1-1.5-3-2-5-2s-4.5 1-4.5 3 2 2.5 4.5 3 4.5 1 4.5 3-2.500 3-4.500 3-4-.5-5-2"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></symbol>
-  <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/></symbol>
-  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a2 2 0 00-2 2v12a2 2 0 002 2h4M16 8l4 4-4 4M20 12H9"/></symbol>
-</svg>
+        .dashboard-summary-cards > .dashboard-card {
+            min-width: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
 
-<aside class="side" aria-label="Member navigation">
-  <div class="brand"><div class="mark">N</div><div><b>Nexus</b><span>Wealth Partners</span></div></div>
-  <nav class="nav">
-    <a href="#home"><svg><use href="#i-home"/></svg>Overview</a>
-    <a href="#wallet"><svg><use href="#i-wallet"/></svg>Wallet</a>
-    <a href="#savings"><svg><use href="#i-save"/></svg>Savings</a>
-    <a href="#pension"><svg><use href="#i-pen"/></svg>Pension</a>
-  </nav>
-  <button class="out" type="button"><svg><use href="#i-out"/></svg>Log out</button>
-</aside>
+        .dashboard-summary-cards > .balance-card {
+            grid-column: 1 / -1;
+        }
 
-<nav class="tabbar" aria-label="Member navigation">
-  <a href="#home"><svg><use href="#i-home"/></svg>Overview</a>
-  <a href="#wallet"><svg><use href="#i-wallet"/></svg>Wallet</a>
-  <a href="#savings"><svg><use href="#i-save"/></svg>Savings</a>
-  <a href="#pension"><svg><use href="#i-pen"/></svg>Pension</a>
-</nav>
+        /* =================================================
+           NEXUS QUICK ACTIONS
+        ================================================= */
 
-<main>
-  <header class="top">
-    <div><h1 id="title">Good afternoon, Ama</h1><p id="lede">Here is where your money stands today.</p></div>
-    <button class="eye" id="eye" type="button" aria-pressed="false">Hide balances</button>
-  </header>
+        .nexus-quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            width: 100%;
+            margin: 20px 0 26px;
+            box-sizing: border-box;
+        }
 
-  <!-- OVERVIEW -->
-  <section class="view" id="v-home">
+        .nexus-quick-actions .quick-action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            width: 100%;
+            min-width: 0;
+            min-height: 112px;
+
+            padding: 15px 8px;
+
+            background: #ffffff;
+            color: #102b46;
+
+            border: 1px solid #e4ebe7;
+            border-radius: 13px;
+
+            font: inherit;
+            cursor: pointer;
+
+            box-shadow: 0 3px 12px rgba(16, 43, 70, .05);
+
+            transition:
+                transform .2s ease,
+                border-color .2s ease,
+                box-shadow .2s ease,
+                background .2s ease;
+        }
+
+        .nexus-quick-actions .quick-action-item:hover:not(:disabled) {
+            transform: translateY(-3px);
+            border-color: #087443;
+            background: #f8fcf9;
+            box-shadow: 0 7px 18px rgba(8, 116, 67, .10);
+        }
+
+        .nexus-quick-actions .quick-action-item:focus-visible {
+            outline: 3px solid #80c9a4;
+            outline-offset: 3px;
+        }
+
+        .quick-action-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+
+            border-radius: 13px;
+            font-size: 20px;
+        }
+
+        .quick-action-icon i {
+            line-height: 1;
+        }
+
+        .deposit-icon {
+            color: #087443;
+            background: #e8f4ed;
+        }
+
+        .withdrawal-icon {
+            color: #245ca6;
+            background: #eaf1fc;
+        }
+
+        .insurance-icon {
+            color: #946200;
+            background: #fff5dc;
+        }
+
+        .loan-icon {
+            color: #7045a0;
+            background: #f2eafa;
+        }
+
+        .quick-action-name {
+            display: block;
+            max-width: 100%;
+            color: #102b46;
+            font-size: 13px;
+            font-weight: 750;
+            line-height: 1.3;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .nexus-quick-actions .quick-action-item:disabled {
+            opacity: .48;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* =================================================
+           WALLET ACTIONS
+        ================================================= */
+
+        .wallet-actions-card {
+            overflow: hidden;
+        }
+
+        .wallet-action-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            padding: 0;
+            margin: 20px 0 25px;
+            background: transparent;
+            border-radius: 12px;
+        }
+
+        .wallet-action-tab {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #087443;
+            border-radius: 9px;
+            padding: 14px 12px;
+            background: #ffffff;
+            color: #087443;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition:
+                background .2s ease,
+                color .2s ease,
+                border-color .2s ease,
+                box-shadow .2s ease;
+        }
+
+        .wallet-action-tab.active,
+        .wallet-action-tab[aria-selected="true"] {
+            background: #087443;
+            color: #ffffff;
+            border-color: #087443;
+            box-shadow: 0 3px 10px rgba(8, 116, 67, .12);
+        }
+
+        .wallet-action-tab:hover:not(.active) {
+            background: #f0f8f3;
+            color: #087443;
+        }
+
+        .wallet-action-tab:focus-visible {
+            outline: 3px solid #80c9a4;
+            outline-offset: 3px;
+        }
+
+        .wallet-action-panel {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .wallet-action-panel > h3 {
+            margin-top: 0;
+        }
+
+        /* =================================================
+           PENSION SUMMARY
+        ================================================= */
+
+        .pension-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            width: 100%;
+        }
+
+        .pension-summary-grid > .dashboard-card {
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .pension-summary-grid > .balance-card {
+            grid-column: 1 / -1;
+        }
+
+        .pension-page-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .pension-heading-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 54px;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: #e8f4ed;
+            font-size: 27px;
+        }
+
+        .pension-page-heading h3 {
+            margin: 4px 0;
+        }
+
+        .pension-page-heading p {
+            margin: 5px 0 0;
+        }
+
+        .nwp-pension-eyebrow {
+            color: #087443;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .pension-information-card,
+        .pension-history-panel,
+        .pension-contribution-panel {
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .pension-information-card {
+            margin-bottom: 20px;
+        }
+
+        .pension-history-panel {
+            margin-top: 20px;
+        }
+
+        .nwp-pension-history-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .nwp-pension-history-heading h3 {
+            margin: 5px 0;
+        }
+
+        .nwp-pension-history-heading p {
+            margin: 5px 0 0;
+        }
+
+        .nwp-pension-history-icon {
+            font-size: 27px;
+        }
+
+        .pension-dashboard-panel .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .pension-dashboard-panel table {
+            width: 100%;
+            min-width: 620px;
+            border-collapse: collapse;
+        }
+
+        .pension-dashboard-panel th,
+        .pension-dashboard-panel td {
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .pension-dashboard-panel form button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        /* =================================================
+           DESKTOP MEMBER SIDEBAR
+        ================================================= */
+
+        @media screen and (min-width: 1024px) {
+
+            :root {
+                --member-sidebar-width: 255px;
+            }
+
+            #memberDashboard {
+                box-sizing: border-box !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                padding: 35px 38px 65px calc(var(--member-sidebar-width) + 38px) !important;
+            }
+
+            #memberDashboard .member-navigation {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                bottom: 0 !important;
+                z-index: 99999 !important;
+
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+
+                width: var(--member-sidebar-width) !important;
+                min-width: var(--member-sidebar-width) !important;
+                max-width: var(--member-sidebar-width) !important;
+                height: 100vh !important;
+
+                box-sizing: border-box !important;
+
+                margin: 0 !important;
+                padding: 25px 16px 20px !important;
+
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+
+                background: #102b46 !important;
+                border: none !important;
+                border-radius: 0 !important;
+
+                box-shadow: 5px 0 24px rgba(0, 0, 0, .10) !important;
+            }
+
+            #memberDashboard .member-navigation::before {
+                content: none !important;
+                display: none !important;
+            }
+
+            #memberDashboard .member-sidebar-brand {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+
+                flex-wrap: nowrap !important;
+                gap: 10px !important;
+
+                width: 100% !important;
+                min-width: 0 !important;
+
+                padding: 8px 4px 22px !important;
+                margin-bottom: 25px !important;
+
+                border-bottom: 1px solid rgba(255, 255, 255, .15) !important;
+                box-sizing: border-box !important;
+            }
+
+            #memberDashboard .member-sidebar-logo {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+
+                flex: 0 0 42px !important;
+
+                width: 42px !important;
+                min-width: 42px !important;
+                height: 42px !important;
+
+                background: #087443 !important;
+                color: #ffffff !important;
+
+                border-radius: 11px !important;
+
+                font-size: 25px !important;
+                font-weight: 900 !important;
+            }
+
+            #memberDashboard .member-sidebar-brand-text {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                justify-content: center !important;
+
+                flex: 1 1 auto !important;
+                min-width: 0 !important;
+
+                gap: 3px !important;
+                white-space: nowrap !important;
+            }
+
+            #memberDashboard .member-sidebar-brand-text strong {
+                display: block !important;
+                color: #ffffff !important;
+                font-size: 16px !important;
+                font-weight: 850 !important;
+                letter-spacing: .7px !important;
+                line-height: 1.2 !important;
+            }
+
+            #memberDashboard .member-sidebar-brand-text small {
+                display: block !important;
+                color: #a9c8b9 !important;
+                font-size: 9px !important;
+                font-weight: 700 !important;
+                letter-spacing: .8px !important;
+                line-height: 1.3 !important;
+            }
+
+            #memberDashboard .member-sidebar-label {
+                display: block !important;
+                padding: 0 11px !important;
+                margin: 0 0 12px !important;
+                color: #91a8b8 !important;
+                font-size: 10px !important;
+                font-weight: 800 !important;
+                letter-spacing: 1.5px !important;
+                text-transform: uppercase !important;
+            }
+
+            #memberDashboard .member-navigation a {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+
+                width: 100% !important;
+                min-width: 0 !important;
+                min-height: 47px !important;
+
+                box-sizing: border-box !important;
+
+                padding: 11px 13px !important;
+                margin: 0 0 7px !important;
+
+                color: #d4e0e8 !important;
+                background: transparent !important;
+
+                border: none !important;
+                border-radius: 9px !important;
+
+                font-size: 13px !important;
+                font-weight: 650 !important;
+
+                text-align: left !important;
+                text-decoration: none !important;
+
+                transition: background .2s ease, color .2s ease !important;
+            }
+
+            #memberDashboard .member-navigation a > span {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+
+                flex: 0 0 24px !important;
+
+                width: 24px !important;
+                margin: 0 12px 0 0 !important;
+
+                font-size: 17px !important;
+                line-height: 1 !important;
+            }
+
+            #memberDashboard .member-navigation a > small {
+                display: inline-block !important;
+                color: inherit !important;
+                font-size: 13px !important;
+                font-weight: 650 !important;
+                line-height: 1.4 !important;
+            }
+
+            #memberDashboard .member-navigation a:hover,
+            #memberDashboard .member-navigation a.active {
+                color: #ffffff !important;
+                background: #087443 !important;
+            }
+
+            #memberDashboard .member-sidebar-footer {
+                display: block !important;
+                margin-top: auto !important;
+                padding-top: 18px !important;
+                border-top: 1px solid rgba(255, 255, 255, .15) !important;
+            }
+
+            #memberDashboard .member-sidebar-footer .member-logout-button {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+
+                width: 100% !important;
+                min-height: 46px !important;
+
+                padding: 11px 13px !important;
+
+                color: #ffffff !important;
+                background: rgba(255, 255, 255, .08) !important;
+
+                border: 1px solid rgba(255, 255, 255, .12) !important;
+                border-radius: 9px !important;
+
+                font-size: 13px !important;
+                font-weight: 700 !important;
+
+                cursor: pointer !important;
+            }
+
+            #memberDashboard .member-sidebar-footer .member-logout-button:hover {
+                background: #b42318 !important;
+                border-color: #b42318 !important;
+            }
+
+            #memberDashboard .member-sidebar-footer .logout-icon {
+                margin-right: 12px !important;
+                font-size: 18px !important;
+            }
+
+            #memberDashboard #mobileHomeHeader,
+            #memberDashboard #mobileScreenHeader,
+            #memberDashboard .mobile-screen-header,
+            #memberDashboard .mobile-inner-header {
+                display: none !important;
+            }
+
+            #memberDashboard .mobile-view-hidden {
+                display: revert !important;
+            }
+
+            #memberDashboard .dashboard-heading {
+                position: relative !important;
+            }
+
+            #memberDashboard .dashboard-account-actions {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-end !important;
+            }
+        }
+
+        /* =================================================
+           PHONE AND SMALL TABLET NAVIGATION
+        ================================================= */
+
+        @media screen and (max-width: 1023px) {
+
+            #memberDashboard .member-sidebar-brand,
+            #memberDashboard .member-sidebar-label,
+            #memberDashboard .member-sidebar-footer {
+                display: none !important;
+            }
+
+            #memberDashboard .desktop-sidebar-only {
+                display: none !important;
+            }
+        }
+
+        /* =================================================
+           SMALL PHONE LAYOUT
+        ================================================= */
+
+        @media (max-width: 480px) {
+
+            .dashboard-summary-cards,
+            .pension-summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .dashboard-summary-cards > .balance-card,
+            .pension-summary-grid > .balance-card {
+                grid-column: 1 / -1;
+            }
+
+            .dashboard-summary-cards > .dashboard-card,
+            .pension-summary-grid > .dashboard-card {
+                padding: 14px 10px;
+            }
+
+            .nexus-quick-actions {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 7px;
+                margin: 16px 0 22px;
+            }
+
+            .nexus-quick-actions .quick-action-item {
+                min-height: 92px;
+                padding: 10px 4px;
+                gap: 7px;
+                border-radius: 10px;
+            }
+
+            .quick-action-icon {
+                width: 38px;
+                height: 38px;
+                flex-basis: 38px;
+                border-radius: 10px;
+                font-size: 16px;
+            }
+
+            .quick-action-name {
+                font-size: 10px;
+            }
+
+            .wallet-action-tabs {
+                gap: 8px;
+            }
+
+            .wallet-action-tab {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+
+            .pension-page-heading {
+                align-items: flex-start;
+            }
+
+            .pension-heading-icon {
+                flex-basis: 44px;
+                width: 44px;
+                height: 44px;
+                font-size: 23px;
+            }
+
+            .nwp-pension-history-heading {
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .quick-action-name {
+                font-size: 9px;
+            }
+
+            .nexus-quick-actions {
+                gap: 5px;
+            }
+        }
+
+        
+/* =========================================
+   NEXUS QUICK ACTIONS - FINAL MOBILE DESIGN
+========================================= */
+
+.nexus-quick-actions .q class="view" id="v-home">
     <div class="hero">
       <small>Total across all accounts</small>
       <div class="amt"><span>GH₵</span><b class="m" data-v="48215.60">48,215.60</b></div>
