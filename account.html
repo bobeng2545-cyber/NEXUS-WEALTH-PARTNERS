@@ -1326,64 +1326,152 @@
             </form>
         </section>
 
-        <!-- LOGIN -->
+        
+<!-- =================================================
+     NEXUS NEW LOGIN INTERFACE
+================================================== -->
 
-        <section id="login" class="auth-screen">
+<section id="login" class="auth-screen nexus-login-screen">
 
-            <div class="auth-card-header">
-                <div class="auth-brand-icon">N</div>
+    <div class="nexus-login-background">
+        <div class="bg-circle bg1"></div>
+        <div class="bg-circle bg2"></div>
+        <div class="bg-circle bg3"></div>
+    </div>
 
-                <span class="auth-welcome-label">
-                    WELCOME TO NEXUS
-                </span>
+    <div class="nexus-login-wrapper">
 
-                <h2>Welcome Back</h2>
-                <p>Sign in to access your financial dashboard.</p>
+        <div class="nexus-login-card">
+
+            <div class="nexus-login-panel">
+
+                <!-- Logo -->
+                <div class="nexus-login-logo">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <div class="nexus-login-brand">
+                    NEXUS <span>WEALTH PARTNERS</span>
+                </div>
+
+                <h1>Welcome Back</h1>
+
+                <p class="nexus-login-subtitle">
+                    Login to your NEXUS account
+                </p>
+
+                <!-- Existing Supabase Login Form -->
+                <form id="loginForm">
+
+                    <!-- Email -->
+                    <div class="nexus-input-group">
+
+                        <div class="nexus-electric-glow"></div>
+                        <div class="nexus-electric-border"></div>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            name="email"
+                            placeholder=" "
+                            autocomplete="email"
+                            required
+                        >
+
+                        <label for="loginEmail">
+                            Email Address
+                        </label>
+
+                        <i class="fa-solid fa-envelope nexus-input-icon"></i>
+
+                    </div>
+
+                    <!-- Password -->
+                    <div class="nexus-input-group">
+
+                        <div class="nexus-electric-glow"></div>
+                        <div class="nexus-electric-border"></div>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder=" "
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+                        <button
+                            type="button"
+                            class="nexus-password-toggle"
+                            data-password-toggle="loginPassword"
+                            aria-label="Show password"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+
+                    </div>
+
+                    <!-- Login Options -->
+                    <div class="nexus-login-options">
+
+                        <span class="nexus-secure-note">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Secure Member Login
+                        </span>
+
+                        <a href="#forgotPassword">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+                    <!-- Submit -->
+                    <button
+                        type="submit"
+                        class="nexus-login-button"
+                    >
+                        <span>LOGIN TO YOUR ACCOUNT</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <!-- Registration link: existing registration screen -->
+                <div class="nexus-login-register">
+                    <span>Don't have an account?</span>
+                    <a href="#register">Create Account</a>
+                </div>
+
+                <div class="nexus-login-divider">
+                    <span>YOUR FINANCIAL FUTURE STARTS HERE</span>
+                </div>
+
+                <a href="index.html" class="nexus-back-home">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Website
+                </a>
+
             </div>
 
-            <form id="loginForm">
+        </div>
 
-                <label for="loginEmail">Email Address</label>
-                <input
-                    type="email"
-                    id="loginEmail"
-                    name="email"
-                    placeholder="Enter your email address"
-                    autocomplete="email"
-                    required
-                >
+        <p class="nexus-login-footer">
+            © 2026 NEXUS Wealth Partners. All rights reserved.
+        </p>
 
-                <label for="loginPassword">Password</label>
-                <input
-                    type="password"
-                    id="loginPassword"
-                    name="password"
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                    required
-                >
+    </div>
 
-                <p class="forgot-password-link">
-                    <a href="#forgotPassword">Forgot Password?</a>
-                </p>
+</section>
 
-                <button type="submit">Login to Your Account</button>
+<!-- =================================================
+     END NEXUS LOGIN INTERFACE
+================================================== -->
 
-                <p class="auth-switch-text">
-                    Don't have an account?
-                    <a href="#register" class="auth-switch-link">Sign Up</a>
-                </p>
-
-                <button
-                    type="button"
-                    class="back-home-btn"
-                    onclick="window.location.href='index.html'"
-                >
-                    Back to Home
-                </button>
-
-            </form>
-        </section>
 
         <!-- FORGOT PASSWORD -->
 
