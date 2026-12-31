@@ -7968,3 +7968,94 @@ hr {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* =====================================================
+   NEXUS LOGIN - PASSWORD FIELD DISPLAY FIX
+   Place at the VERY BOTTOM of style.css
+===================================================== */
+
+#login .nexus-input-group {
+    position: relative !important;
+    width: 100% !important;
+    height: 70px !important;
+    min-height: 70px !important;
+    margin-bottom: 22px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+#login .nexus-input-group input {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 70px !important;
+    min-height: 70px !important;
+    box-sizing: border-box !important;
+    padding: 20px 60px 12px 24px !important;
+    background: rgba(255, 255, 255, 0.65) !important;
+    color: #102b46 !important;
+    border: 1px solid rgba(8, 116, 67, 0.12) !important;
+    border-radius: 16px !important;
+    outline: none !important;
+    font-size: 16px !important;
+    z-index: 2 !important;
+}
+
+#login .nexus-input-group .nexus-password-toggle {
+    display: flex !important;
+    position: absolute !important;
+    top: 50% !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #087443 !important;
+
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+    z-index: 10 !important;
+}
+
+#login .nexus-input-group .nexus-password-toggle:hover,
+#login .nexus-input-group .nexus-password-toggle:focus {
+    background: rgba(8, 116, 67, 0.08) !important;
+    background-color: rgba(8, 116, 67, 0.08) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+#login .nexus-input-group .nexus-password-toggle i {
+    display: inline-block !important;
+    font-size: 18px !important;
+    color: #087443 !important;
+    pointer-events: none !important;
+}
+
+#login .nexus-input-group .nexus-electric-glow,
+#login .nexus-input-group .nexus-electric-border {
+    pointer-events: none !important;
+}
+
+#login .nexus-input-group label {
+    z-index: 3 !important;
+    pointer-events: none !important;
+}
