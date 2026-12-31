@@ -7377,3 +7377,594 @@ hr {
     }
 
 }
+
+   
+/* =====================================================
+   NEXUS WEALTH PARTNERS - NEW LOGIN INTERFACE
+   Scoped styles: login screen only
+===================================================== */
+
+#login.nexus-login-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 18px;
+    background: #e7ebf0;
+    font-family: "Poppins", sans-serif;
+    isolation: isolate;
+}
+
+#login.nexus-login-screen.active {
+    display: flex !important;
+}
+
+#login.nexus-login-screen *,
+#login.nexus-login-screen *::before,
+#login.nexus-login-screen *::after {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+.nexus-login-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#login .bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: #e7ebf0;
+    box-shadow:
+        15px 15px 30px rgba(163, 177, 198, .55),
+        -15px -15px 30px rgba(255, 255, 255, .9);
+    animation: nexusLoginFloating 6s ease-in-out infinite;
+}
+
+#login .bg1 {
+    width: 190px;
+    height: 190px;
+    top: 7%;
+    left: 7%;
+}
+
+#login .bg2 {
+    width: 130px;
+    height: 130px;
+    right: 8%;
+    bottom: 8%;
+    animation-delay: 1.5s;
+}
+
+#login .bg3 {
+    width: 55px;
+    height: 55px;
+    right: 20%;
+    top: 22%;
+    animation-delay: 3s;
+}
+
+@keyframes nexusLoginFloating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+/* Main wrapper */
+
+.nexus-login-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+    perspective: 1400px;
+}
+
+.nexus-login-card {
+    width: 100%;
+    border-radius: 35px;
+}
+
+.nexus-login-panel {
+    position: relative;
+    width: 100%;
+    padding: 38px 36px 30px;
+    border-radius: 35px;
+    background: #e7ebf0;
+    box-shadow:
+        20px 20px 40px rgba(163, 177, 198, .65),
+        -20px -20px 40px rgba(255, 255, 255, .95);
+}
+
+/* Logo */
+
+.nexus-login-logo {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e7ebf0;
+    color: #087443;
+    font-size: 29px;
+    box-shadow:
+        9px 9px 18px rgba(163, 177, 198, .65),
+        -9px -9px 18px rgba(255, 255, 255, .95);
+    transition: .4s ease;
+}
+
+.nexus-login-logo:hover {
+    transform: translateY(-5px) rotate(8deg);
+}
+
+.nexus-login-brand {
+    margin-bottom: 13px;
+    text-align: center;
+    color: #102b46;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nexus-login-brand span {
+    display: block;
+    margin-top: 3px;
+    color: #087443;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+/* Heading */
+
+#login .nexus-login-panel h1 {
+    margin: 0 0 7px;
+    text-align: center;
+    color: #102b46;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.nexus-login-subtitle {
+    margin: 0 0 30px;
+    text-align: center;
+    color: #7c858c;
+    font-size: 13px;
+}
+
+/* Input fields */
+
+.nexus-input-group {
+    position: relative;
+    width: 100%;
+    height: 59px;
+    margin-bottom: 20px;
+}
+
+.nexus-electric-border {
+    position: absolute;
+    inset: -2px;
+    overflow: hidden;
+    border-radius: 19px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+
+.nexus-electric-border::before {
+    content: "";
+    position: absolute;
+    width: 170%;
+    height: 170%;
+    left: -35%;
+    top: -35%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 30deg,
+        #c9a45c 45deg,
+        #087443 65deg,
+        #102b46 80deg,
+        transparent 105deg,
+        transparent 360deg
+    );
+    animation: nexusElectricRotate 1.5s linear infinite;
+}
+
+.nexus-electric-border::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 17px;
+    background: #e7ebf0;
+}
+
+.nexus-electric-glow {
+    position: absolute;
+    inset: -4px;
+    border-radius: 21px;
+    opacity: 0;
+    filter: blur(7px);
+    pointer-events: none;
+    background: rgba(8, 116, 67, .2);
+    transition: opacity .2s ease;
+}
+
+.nexus-input-group:focus-within .nexus-electric-border {
+    opacity: 1;
+}
+
+.nexus-input-group:focus-within .nexus-electric-glow {
+    opacity: .55;
+    animation: nexusElectricRotate 1.5s linear infinite;
+}
+
+@keyframes nexusElectricRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.nexus-input-group input {
+    position: absolute;
+    inset: 2px;
+    z-index: 2;
+    width: calc(100% - 4px);
+    height: 55px;
+    padding: 0 48px 0 18px;
+    border: none;
+    outline: none;
+    border-radius: 16px;
+    background: #e7ebf0;
+    color: #102b46;
+    font-size: 14px;
+    box-shadow:
+        inset 6px 6px 12px rgba(163, 177, 198, .55),
+        inset -6px -6px 12px rgba(255, 255, 255, .95);
+    transition: box-shadow .25s ease;
+}
+
+.nexus-input-group input:focus {
+    box-shadow:
+        inset 3px 3px 7px rgba(163, 177, 198, .55),
+        inset -3px -3px 7px rgba(255, 255, 255, .95);
+}
+
+.nexus-input-group label {
+    position: absolute;
+    top: 20px;
+    left: 18px;
+    z-index: 3;
+    color: #89929c;
+    font-size: 13px;
+    pointer-events: none;
+    transition: all .25s ease;
+}
+
+.nexus-input-group input:focus + label,
+.nexus-input-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    left: 13px;
+    padding: 2px 8px;
+    border-radius: 7px;
+    background: #e7ebf0;
+    color: #087443;
+    font-size: 10px;
+    line-height: 14px;
+    white-space: nowrap;
+}
+
+.nexus-input-icon {
+    position: absolute;
+    top: 21px;
+    right: 17px;
+    z-index: 4;
+    color: #829087;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+/* Password visibility */
+
+.nexus-password-toggle {
+    position: absolute;
+    top: 15px;
+    right: 13px;
+    z-index: 5;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #7d8790;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.nexus-password-toggle:hover {
+    color: #087443;
+    transform: scale(1.1);
+}
+
+/* Login options */
+
+.nexus-login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 5px 3px 24px;
+    font-size: 11px;
+}
+
+.nexus-secure-note {
+    color: #7d8790;
+}
+
+.nexus-secure-note i {
+    margin-right: 4px;
+    color: #087443;
+}
+
+.nexus-login-options a {
+    color: #087443;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nexus-login-options a:hover {
+    color: #c9a45c;
+}
+
+/* Login button */
+
+.nexus-login-button {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 18px;
+    overflow: hidden;
+    border: none;
+    border-radius: 17px;
+    background: #e7ebf0;
+    color: #087443;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    cursor: pointer;
+    box-shadow:
+        8px 8px 16px rgba(163, 177, 198, .65),
+        -8px -8px 16px rgba(255, 255, 255, .95);
+    transition: .3s ease;
+}
+
+.nexus-login-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        110deg,
+        #087443,
+        #102b46,
+        #c9a45c,
+        #087443
+    );
+    background-size: 250% 100%;
+    transform: translateY(100%);
+    transition: transform .3s ease;
+}
+
+.nexus-login-button:hover::before {
+    transform: translateY(0);
+    animation: nexusLoginButtonMove 2s linear infinite;
+}
+
+@keyframes nexusLoginButtonMove {
+    from {
+        background-position: 0 50%;
+    }
+
+    to {
+        background-position: 250% 50%;
+    }
+}
+
+.nexus-login-button:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(8, 116, 67, .25);
+}
+
+.nexus-login-button:active {
+    transform: scale(.97);
+}
+
+.nexus-login-button:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+}
+
+/* Registration link */
+
+.nexus-login-register {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 25px;
+    color: #7d8790;
+    font-size: 12px;
+}
+
+.nexus-login-register a {
+    color: #087443;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nexus-login-register a:hover {
+    color: #c9a45c;
+}
+
+/* Divider and footer links */
+
+.nexus-login-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 25px 0 18px;
+    color: #9aa3aa;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.nexus-login-divider::before,
+.nexus-login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(125, 135, 144, .25);
+}
+
+.nexus-back-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #718078;
+    font-size: 11px;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.nexus-back-home:hover {
+    color: #087443;
+}
+
+.nexus-login-footer {
+    margin: 22px 0 0;
+    color: #829087;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    #login.nexus-login-screen {
+        align-items: flex-start;
+        padding: 25px 16px;
+    }
+
+    .nexus-login-wrapper {
+        max-width: 420px;
+        margin: auto;
+    }
+
+    .nexus-login-panel {
+        padding: 30px 23px 25px;
+        border-radius: 28px;
+    }
+
+    .nexus-login-logo {
+        width: 72px;
+        height: 72px;
+        font-size: 25px;
+    }
+
+    #login .nexus-login-panel h1 {
+        font-size: 25px;
+    }
+
+    .nexus-login-subtitle {
+        margin-bottom: 25px;
+    }
+
+    .nexus-login-options {
+        font-size: 10px;
+    }
+
+    #login .bg1 {
+        width: 110px;
+        height: 110px;
+        top: 4%;
+        left: -25px;
+    }
+
+    #login .bg2 {
+        width: 90px;
+        height: 90px;
+        right: -20px;
+        bottom: 5%;
+    }
+
+    #login .bg3 {
+        width: 35px;
+        height: 35px;
+        right: 12%;
+        top: 15%;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .nexus-login-panel {
+        padding: 27px 18px 23px;
+    }
+
+    .nexus-login-options {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .nexus-login-register {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #login.nexus-login-screen *,
+    #login.nexus-login-screen *::before,
+    #login.nexus-login-screen *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
